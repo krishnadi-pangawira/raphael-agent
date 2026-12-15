@@ -30,7 +30,7 @@ _PER_TURN_THREAD_LOCALS = (
     ("agent.local_prompt_progress", "_reading"),
     ("raphael_cli.plugins", "_thread_tool_whitelist"),
     ("raphael_cli.observability.shared_metrics_events", "_compression_attempt"),
-    ("raphael_logging", "_session_context"),  # the log line's session tag + sanitizer-heal accounting key
+    ("raphael_agent.raphael_logging", "_session_context"),  # the log line's session tag + sanitizer-heal accounting key
 )
 
 

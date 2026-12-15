@@ -68,7 +68,7 @@ def test_current_installer_publishes_real_dependencies_and_warm_path(tmp_path, s
     source.mkdir()
     for name in ("pm", "raphael_cli", "raphael_platform", "raphael_agent", "utils"):
         shutil.copytree(ROOT / name, source / name, ignore=shutil.ignore_patterns("__pycache__"))
-    for name in ("raphael_constants.py", "raphael_dir_acl.py", "raphael_yaml.py", "raphael_bootstrap.py",
+    for name in ("raphael_constants.py", "raphael_bootstrap.py",
                  "setup-raphael.sh"):
         shutil.copy2(ROOT / name, source / name)
     # The CLI's user-facing text resolves through the i18n kernel (agent.i18n + the English catalog),

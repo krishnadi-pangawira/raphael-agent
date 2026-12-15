@@ -58,7 +58,7 @@ async def test_sigusr1_handler_installed_by_start_gateway_logs_graceful_restart(
         ("gateway.status.remove_pid_file", lambda: None),
         ("gateway.status.release_gateway_runtime_lock", lambda: None),
         ("tools.skills_sync.sync_skills", lambda quiet=True: None),
-        ("raphael_logging.setup_logging", lambda raphael_home, mode: None),
+        ("raphael_agent.raphael_logging.setup_logging", lambda raphael_home, mode: None),
         ("tools.mcp_tool_lifecycle.shutdown_mcp_servers", lambda: None),
     ):
         monkeypatch.setattr(target, value)

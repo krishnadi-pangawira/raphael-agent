@@ -25,12 +25,12 @@ _MAIN_LOGGER_NAMES = frozenset({
     "raphael_cli.backup_sqlite",
     "raphael_cli.session_lost_and_found",
     "raphael_cli.timefmt",
-    "raphael_state",
+    "raphael_agent.raphael_state",
     "raphael_state_health",
     "raphael_state_holders",
     "raphael_state_lockowners",
     "raphael_state_reconcile",
-    "raphael_state_registry",
+    "raphael_agent.raphael_state_registry",
     "tools.async_delegation",
 })
 

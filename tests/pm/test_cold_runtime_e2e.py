@@ -101,8 +101,7 @@ def test_cold_cli_builds_own_runtime_discovers_plugins_and_repairs_app(tmp_path,
     for name in ("pm", "raphael_cli", "raphael_agent", "utils"):
         shutil.copytree(source / name, repo / name,
                         ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-    for name in ("raphael_constants.py", "raphael_yaml.py",
-                 "raphael_bootstrap.py"):
+    for name in ("raphael_constants.py", "raphael_bootstrap.py"):
         shutil.copy2(source / name, repo / name)
     # No production application lock or metadata enters this source snapshot.
     recipe = tomllib.loads((repo / "pm" / "pyproject.toml").read_text())

@@ -36,7 +36,7 @@ _BACKEND = "persistence.sqlite"
 _OWNERS = ("persistence/", "persistence_assembly.py")
 _SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", "tests"}
 _ALLOWED: dict[str, str] = {
-    "raphael_state_loop_guard.py": "the debug loop guard wraps the backend holder's two choke points",
+    "raphael_agent/raphael_state_loop_guard.py": "the debug loop guard wraps the backend holder's two choke points",
     "tools/session_search_tool.py": "the browse-preview redactor recognises the backend's preview cut by its length",
 }
 _BACKEND_DIR = "persistence/sqlite"
@@ -123,9 +123,9 @@ def home_read_lines(source: str) -> list[tuple[int, str]]:
     found = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
-            found |= {(node.lineno, "raphael_state") for alias in node.names if alias.name.startswith("raphael_state")}
+            found |= {(node.lineno, "raphael_state") for alias in node.names if alias.name.startswith(("raphael_state", "raphael_agent.raphael_state"))}
         elif isinstance(node, ast.ImportFrom):
-            if node.level == 0 and (node.module or "").startswith("raphael_state"):
+            if node.level == 0 and (node.module or "").startswith(("raphael_state", "raphael_agent.raphael_state")):
                 found.add((node.lineno, "raphael_state"))
             found |= {(node.lineno, alias.name) for alias in node.names if alias.name in _HOME_READERS}
         elif isinstance(node, ast.Attribute) and node.attr in _HOME_READERS:

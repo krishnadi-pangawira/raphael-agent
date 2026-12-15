@@ -22,7 +22,7 @@ def test_loop_guard_attributes_storage_calls_to_external_caller(tmp_path, alias_
             pytest.skip(f"Directory symlinks unavailable: {exc}")
         root = alias
     spec = importlib.util.spec_from_file_location(
-        "loop_guard_attribution_probe", root / "raphael_state_loop_guard.py"
+        "loop_guard_attribution_probe", root / "raphael_agent" / "raphael_state_loop_guard.py"
     )
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
@@ -32,8 +32,8 @@ def test_loop_guard_attributes_storage_calls_to_external_caller(tmp_path, alias_
         caller = FrameSummary(str(root / "gateway/session_authority.py"), 100, function)
         stack = [
             caller,
-            FrameSummary(str(root / "raphael_state.py"), 300, "_read_ctx"),
-            FrameSummary(str(root / "raphael_state_loop_guard.py"), 90, "wrapped"),
+            FrameSummary(str(root / "raphael_agent" / "raphael_state.py"), 300, "_read_ctx"),
+            FrameSummary(str(root / "raphael_agent" / "raphael_state_loop_guard.py"), 90, "wrapped"),
         ]
         assert module._caller(stack) is caller
         callers.append(module._caller(stack).name)
@@ -44,7 +44,7 @@ def test_loop_guard_attributes_storage_calls_to_external_caller(tmp_path, alias_
         caller,
         FrameSummary(str(root / "persistence/sqlite/conversation/sessions.py"), 680, "get"),
         FrameSummary(str(root / "persistence/sqlite/_holder.py"), 950, "_read_retrying_ioerr"),
-        FrameSummary(str(root / "raphael_state_loop_guard.py"), 90, "_read_ctx"),
+        FrameSummary(str(root / "raphael_agent" / "raphael_state_loop_guard.py"), 90, "_read_ctx"),
     ]
     assert module._caller(stack) is caller
     # An unrelated file sharing a storage-module basename or package path remains attributable.

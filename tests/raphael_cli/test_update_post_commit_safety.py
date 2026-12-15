@@ -44,7 +44,7 @@ _CHILD = textwrap.dedent('''
     if mode.startswith("sqlite"):
         # The selected interpreter is the shim: its SQLite probe is the runtime-safety fact.
         sys.executable = os.environ["PROBE_SHIM"]
-    import raphael_yaml as yaml
+    from raphael_agent import raphael_yaml as yaml
     from raphael_cli.config import DEFAULT_CONFIG, ensure_raphael_home
     home = Path(os.environ["RAPHAEL_HOME"])
     home.mkdir(parents=True, exist_ok=True)

@@ -29,7 +29,7 @@ _PRELUDE = f"""
 import faulthandler, gc, os, shutil, sys, threading, time, warnings
 from pathlib import Path
 warnings.simplefilter("ignore", DeprecationWarning)
-import raphael_state
+from raphael_agent import raphael_state
 import persistence_assembly
 from persistence.sqlite import _registry as holders
 from persistence.sqlite._state import lockguard

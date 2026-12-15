@@ -101,6 +101,8 @@ def test_each_offending_line_is_named(tmp_path):
     "def config():\n    from raphael_cli.config import load_config_readonly\n    return load_config_readonly()\n",
     "from raphael_state import SessionDB\n",
     "import raphael_state\n",
+    "from raphael_agent.raphael_state import SessionDB\n",
+    "import raphael_agent.raphael_state\n",
 ])
 def test_a_backend_module_reading_the_process_home_or_the_stand_in_fails(tmp_path, source):
     _write(tmp_path, {"persistence/sqlite/conversation/_store/turns.py": source})

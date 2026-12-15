@@ -17,15 +17,15 @@ import session_rules
 ROOT = Path(__file__).resolve().parents[2]
 
 TOP_LEVEL_NEUTRAL = (
-    "lineage_adoption",
-    "process_identity",
-    "session_keys",
-    "session_rescue",
-    "session_retention",
-    "sqlite_support",
-    "storage_errors",
-    "storage_limits",
-    "storage_user_copy",
+    "raphael_agent.lineage_adoption",
+    "raphael_agent.process_identity",
+    "raphael_agent.session_keys",
+    "raphael_agent.session_rescue",
+    "raphael_agent.session_retention",
+    "raphael_agent.sqlite_support",
+    "raphael_agent.storage_errors",
+    "raphael_agent.storage_limits",
+    "raphael_agent.storage_user_copy",
 )
 
 NEUTRAL_MODULES = (
@@ -36,14 +36,20 @@ NEUTRAL_MODULES = (
 
 # Non-application modules the neutral modules import at load (``session_rescue``, ``session_retention``,
 # ``sqlite_support`` and every module importing one of them).
-ALLOWED_AT_LOAD = ("raphael_constants", "raphael_dir_acl", "raphael_startup_watchdog")
+ALLOWED_AT_LOAD = ("raphael_constants", "raphael_agent.raphael_dir_acl", "raphael_agent.raphael_startup_watchdog")
 
 # Runs in the fresh interpreter: refuse and record every import outside the allowed roots, and a database driver
 # when argv[1] is a session_rules module, then import argv[1].
 _IMPORT_BLOCKED = """
 import importlib, os, sys, sysconfig
 
-ALLOWED = {"persistence", "psutil", "session_rules", *sys.stdlib_module_names, *sys.argv[2].split(",")}
+_ENTRIES = sys.argv[2].split(",")
+ALLOWED = {"persistence", "psutil", "session_rules", *sys.stdlib_module_names, *(e for e in _ENTRIES if "." not in e)}
+EXACT = {e for e in _ENTRIES if "." in e}
+
+
+def _allowed(name):
+    return name.partition(".")[0] in ALLOWED or name in EXACT or any(e.startswith(name + ".") for e in EXACT)
 # An import made by standard-library code is the interpreter's own: Python 3.11's ``copy`` probes Jython's
 # ``org.python.core`` under ``except ImportError``. Only imports a neutral module makes itself are judged.
 STDLIB_DIRS = [os.path.realpath(sysconfig.get_paths()[key]) + os.sep for key in ("stdlib", "platstdlib")]
@@ -61,8 +67,8 @@ class RefuseApplicationPackages:
     drivers = ("sqlite3", "_sqlite3", "persistence.sqlite") if sys.argv[1].partition(".")[0] == "session_rules" else ()
 
     def find_spec(self, name, path=None, target=None):
-        if name.partition(".")[0] not in ALLOWED or any(name == d or name.startswith(d + ".") for d in self.drivers):
-            if name.partition(".")[0] not in ALLOWED and _importer_is_stdlib():
+        if not _allowed(name) or any(name == d or name.startswith(d + ".") for d in self.drivers):
+            if not _allowed(name) and _importer_is_stdlib():
                 return None
             refused.append(name)
             raise ImportError(f"{name} is not a neutral import")

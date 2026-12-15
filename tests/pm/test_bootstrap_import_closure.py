@@ -43,8 +43,10 @@ def _constants_stage(tmp_path, *, with_acl: bool) -> Path:
     repo = Path(__file__).resolve().parents[2]
     stage = tmp_path / "stage"
     stage.mkdir()
-    names = ["raphael_constants.py", "raphael_dir_acl.py"] if with_acl else ["raphael_constants.py"]
+    names = ["raphael_constants.py", "raphael_agent/__init__.py", "raphael_agent/raphael_dir_acl.py"] if with_acl \
+        else ["raphael_constants.py"]
     for name in names:
+        (stage / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(repo / name, stage / name)
     return stage
 
