@@ -18,6 +18,7 @@ README = ROOT / "README.md"
 
 _LINK = re.compile(r"(\]\(\s*)(?![a-z]+:|#|/)([^)\s]+)(\s*\))", re.IGNORECASE)
 _IMG = re.compile(r'(<img[^>]*\bsrc=")(?![a-z]+:|//|data:|/)([^"]+)(")', re.IGNORECASE)
+_HREF = re.compile(r'(<a[^>]*\bhref=")(?![a-z]+:|//|#|/)([^"]+)(")', re.IGNORECASE)
 
 
 def rewrite(text: str) -> str:
@@ -32,7 +33,7 @@ def rewrite(text: str) -> str:
         path = match.group(2)
         return f"{match.group(1)}https://raw.githubusercontent.com/{REPO}/main/{path}{match.group(3)}"
 
-    return _IMG.sub(img, _LINK.sub(link, text))
+    return _HREF.sub(link, _IMG.sub(img, _LINK.sub(link, text)))
 
 
 def git(*args: str, input_text: str | None = None) -> str:
