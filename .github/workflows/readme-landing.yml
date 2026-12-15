@@ -1,0 +1,31 @@
+name: README landing branch
+
+# GitHub shows the README after the root file listing. The repository's default branch
+# (`readme`) holds only README.md with absolute links to main; this keeps it in sync.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'README.md'
+      - 'scripts/ci/render_readme_landing.py'
+      - '.github/workflows/readme-landing.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-landing
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: useblacksmith/checkout@25227e61ff9dafe400e22fa487b673eac4e4409a  # v1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Regenerate the landing branch
+        run: python3 scripts/ci/render_readme_landing.py
