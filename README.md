@@ -35,6 +35,23 @@ Use any model you want — OpenRouter, OpenAI, Anthropic, Google, Nous Portal, y
 
 ## Quickstart
 
+### Install (one line)
+
+Linux / macOS / WSL2:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/lw-xiong/raphael-agent/main/scripts/install.sh | bash
+```
+
+Windows (PowerShell):
+
+```powershell
+iex (irm https://raw.githubusercontent.com/lw-xiong/raphael-agent/main/scripts/install.ps1)
+```
+
+The installer clones the repository, provisions the runtime under `~/.raphael/`, and puts `raphael` on `PATH`.
+Prefer a downloadable archive? Every [release](https://github.com/lw-xiong/raphael-agent/releases/latest) carries the source tarball `raphael-agent-vX.Y.Z.tar.gz`, its `SHA256SUMS` file and the install scripts.
+
 ### From a source checkout
 
 ```bash
@@ -42,6 +59,8 @@ source ./activate        # bash/zsh — provisions and activates the dev environ
 raphael setup            # pick a provider and model (wizard)
 raphael                  # start chatting
 ```
+
+From a downloaded release tarball, extract it first: `tar xzf raphael-agent-vX.Y.Z.tar.gz && cd raphael-agent-vX.Y.Z`.
 
 State lives in `~/.raphael/` (`config.yaml`, `.env`, sessions, skills, plugins).
 `raphael --help` lists everything; `raphael doctor` diagnoses a broken setup.
