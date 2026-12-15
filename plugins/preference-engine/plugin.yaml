@@ -1,0 +1,9 @@
+name: preference-engine
+version: 1.0.0
+description: "Wires the Lean-verified preference/desire engine (preferences/) into the harness: state loads on session start and persists atomically on session end; `raphael prefs` exposes status/step/roundtrip. Never raises into the agent loop (SafeEngine)."
+provides_tools:
+  - prefs_choose
+  - prefs_step
+provides_hooks:
+  - on_session_start
+  - on_session_end

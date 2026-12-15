@@ -1,0 +1,12 @@
+# Minimal Raphael config block — merge into ~/.raphael/config.yaml.
+approvals:
+  mode: governance
+  governance:
+    # 0 observer | 1 advisor | 2 assistant (default) | 3 operator | 4 delegate
+    level: 2
+    auto_publish: false
+    deny: []          # extra hard-block substrings, never lifted by a level
+
+plugins:
+  enabled:
+    - preference-engine

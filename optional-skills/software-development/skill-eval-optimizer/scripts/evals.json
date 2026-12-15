@@ -1,0 +1,32 @@
+[
+  {
+    "prompt": "The description on my obsidian skill isn't triggering reliably, help me tune it",
+    "expected_skill": "skill-eval-optimizer",
+    "should_load": true
+  },
+  {
+    "prompt": "Benchmark whether my skill loads on the right tasks and not on adjacent ones",
+    "expected_skill": "skill-eval-optimizer",
+    "should_load": true
+  },
+  {
+    "prompt": "Validate the frontmatter and 60-char description budget on a SKILL.md before I commit it",
+    "expected_skill": "skill-eval-optimizer",
+    "should_load": true
+  },
+  {
+    "prompt": "Fix a TypeError in my Flask web server route handler",
+    "expected_skill": "skill-eval-optimizer",
+    "should_load": false
+  },
+  {
+    "prompt": "Write a SKILL.md inside the hermes-agent repo for a new git workflow, follow the hardline authoring standards",
+    "expected_skill": "skill-eval-optimizer",
+    "should_load": false
+  },
+  {
+    "prompt": "Update 9router-go to the latest experimental build and restart the daemon",
+    "expected_skill": "skill-eval-optimizer",
+    "should_load": false
+  }
+]
