@@ -9,9 +9,8 @@ target by the first key that names it, so the oldest one is listed first.
 """
 
 MOVES: dict[str, str] = {
-    "tools.plugin_guard": "raphael_cli.plugins_install_scan",
-    # Folded into session_rules.turns by the storage interface (#149567); the OpenViking and raphael-council pins import it.
     "agent.message_content": "session_rules.turns",
-    # Folded into sqlite_support by the storage interface (#151855); the holographic 0.29.x pin imports it.
+    "raphael_launcher": "raphael_agent.raphael_launcher",
     "raphael_state_wal": "sqlite_support",
+    "tools.plugin_guard": "raphael_cli.plugins_install_scan",
 }
