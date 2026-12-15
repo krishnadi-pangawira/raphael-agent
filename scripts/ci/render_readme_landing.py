@@ -45,8 +45,11 @@ def git(*args: str, input_text: str | None = None) -> str:
 def main() -> int:
     content = rewrite(README.read_text(encoding="utf-8"))
     blob = git("hash-object", "-w", "--stdin", input_text=content)
-    tree = git("mktree", input_text=f"100644 blob {blob}\tREADME.md\n")
-    commit = git("commit-tree", tree, "-m", "docs: README landing view (generated from main)")
+    # .github rides along so Actions can still list and dispatch every workflow from the default branch.
+    github_tree = git("rev-parse", "HEAD:.github")
+    tree = git("mktree", input_text=f"040000 tree {github_tree}\t.github\n100644 blob {blob}\tREADME.md\n")
+    commit = git("-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+                 "commit-tree", tree, "-m", "docs: README landing view (generated from main)")
     git("push", "--force", "origin", f"{commit}:refs/heads/{BRANCH}")
     print(f"pushed {BRANCH} ({commit[:12]})")
     return 0
