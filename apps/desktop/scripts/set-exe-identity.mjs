@@ -88,8 +88,8 @@ async function stampExeIdentity(
     'version-string': {
       ProductName: 'Raphael',
       FileDescription: 'Raphael',
-      CompanyName: 'Nous Research',
-      LegalCopyright: 'Copyright (c) 2026 Nous Research'
+      CompanyName: 'Alexander Davin Kristanto',
+      LegalCopyright: 'Copyright (c) 2026 Alexander Davin Kristanto'
     }
   }
 

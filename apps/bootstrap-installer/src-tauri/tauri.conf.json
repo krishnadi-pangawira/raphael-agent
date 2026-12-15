@@ -36,8 +36,8 @@
     "category": "DeveloperTool",
     "shortDescription": "Raphael",
     "longDescription": "Installs Raphael on your machine. Drives scripts/install.ps1 (Windows) and scripts/install.sh (macOS/Linux).",
-    "publisher": "Nous Research",
-    "copyright": "Copyright © 2026 Nous Research",
+    "publisher": "Alexander Davin Kristanto",
+    "copyright": "Copyright © 2026 Alexander Davin Kristanto",
     "targets": [
       "app",
       "dmg",

@@ -176,4 +176,4 @@ Contributions follow the same shape as upstream: behaviour-contract tests, no ne
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Built on the Hermes agent, © 2025 Nous Research; Raphael = d/dx Ciel, made and modified by lw-xiong and Ciel.
+MIT — see [LICENSE](LICENSE). © 2026 Alexander Davin Kristanto; built on the Hermes agent by Nous Research; Raphael = d/dx Ciel, made and modified by lw-xiong and Ciel.

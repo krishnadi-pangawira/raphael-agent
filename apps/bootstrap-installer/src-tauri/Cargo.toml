@@ -2,7 +2,7 @@
 name = "raphael-bootstrap"
 version = "0.0.0"
 description = "Raphael Setup — signed installer that drives scripts/install.ps1"
-authors = ["Nous Research <info@nousresearch.com>"]
+authors = ["Alexander Davin Kristanto"]
 edition = "2021"
 rust-version = "1.77"
 
