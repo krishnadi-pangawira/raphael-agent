@@ -195,7 +195,7 @@ let
           "AGENTS.md"
           "CONTRIBUTING.md"
           "SECURITY.md"
-          "README.zh-CN.md"
+          "locales/README.zh-CN.md"
           ".gitignore"
           "setup-raphael.sh"
         ];

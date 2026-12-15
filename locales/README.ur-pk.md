@@ -4,7 +4,7 @@ Raphael ایک اوپن سورس انٹیلیجنس فریم ورک ہے جو Ci
 
 مکمل دستاویزات انگریزی میں ہیں:
 
-- [README.md](README.md)
-- [CUSTOMIZE.md](CUSTOMIZE.md)
-- [CONTRIBUTING.md](CONTRIBUTING.md)
-- `website/docs/`
+- [README.md](../README.md)
+- [CUSTOMIZE.md](../CUSTOMIZE.md)
+- [CONTRIBUTING.md](../CONTRIBUTING.md)
+- `../website/docs/`
