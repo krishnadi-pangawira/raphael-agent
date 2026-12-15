@@ -55,6 +55,8 @@ Prefer a downloadable archive? Every [release](https://github.com/lw-xiong/rapha
 ### From a source checkout
 
 ```bash
+git clone -b main https://github.com/lw-xiong/raphael-agent.git
+cd raphael-agent
 source ./activate        # bash/zsh — provisions and activates the dev environment (fish: source ./activate.fish)
 raphael setup            # pick a provider and model (wizard)
 raphael                  # start chatting
