@@ -46,7 +46,7 @@ async def _target_id(bot):
 @pytest.mark.asyncio
 async def test_renamed_or_deleted_bot_chat_gets_a_fresh_replacement(bot):
     from gateway.session_ingress_media import native_inputs_root
-    from session_retention import after_sessions_removed
+    from raphael_agent.session_retention import after_sessions_removed
     db = bot.authority.persistence
     first = await _target_id(bot)
     assert await _target_id(bot) == first  # converges: resolved by title, never re-created

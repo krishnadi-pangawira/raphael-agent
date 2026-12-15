@@ -10,7 +10,7 @@ from raphael_cli.nous_account import (
 from raphael_cli.nous_subscription import get_nous_subscription_features
 from tools.tool_backend_helpers import managed_nous_tools_enabled
 from raphael_cli import config
-from raphael_time import safe_strftime
+from raphael_agent.raphael_time import safe_strftime
 
 
 def _format_iso_timestamp(value) -> str:

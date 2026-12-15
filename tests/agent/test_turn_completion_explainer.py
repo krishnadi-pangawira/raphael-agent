@@ -398,7 +398,7 @@ def test_classify_persistence_error_fts_provenance_order():
     import sqlite3
 
     from persistence.sqlite._state.errors import classify_persistence_error
-    from storage_errors import SQLITE_CORRUPT_VTAB, is_fts_scoped_corruption_error
+    from raphael_agent.storage_errors import SQLITE_CORRUPT_VTAB, is_fts_scoped_corruption_error
     from tests.fixtures.storage_holder import is_fts_write_corruption
 
     def _err(text, code=None, cls=sqlite3.DatabaseError):

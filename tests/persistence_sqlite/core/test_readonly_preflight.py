@@ -22,7 +22,7 @@ from pathlib import Path
 
 import pytest
 
-import storage_user_copy
+from raphael_agent import storage_user_copy
 from persistence.sqlite._holder import StoreHolder
 from persistence.sqlite._state.repair import preflight_db_writability
 

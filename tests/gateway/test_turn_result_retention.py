@@ -32,7 +32,7 @@ from gateway.session_results import admission_result, finish_result
 
 
 from persistence.core.errors import AuthorityRefusal
-from session_retention import after_sessions_removed
+from raphael_agent.session_retention import after_sessions_removed
 from tests.fixtures.storage_seed import seed_session
 
 

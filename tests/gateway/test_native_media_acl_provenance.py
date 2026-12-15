@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-import raphael_dir_acl
+from raphael_agent import raphael_dir_acl
 from gateway import session_ingress_media as media
 
 

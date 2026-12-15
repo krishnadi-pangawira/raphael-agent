@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from raphael_constants import get_raphael_home
-from raphael_time import now as _raphael_now
+from raphael_agent.raphael_time import now as _raphael_now
 from utils import atomic_json_write
 
 logger = logging.getLogger(__name__)

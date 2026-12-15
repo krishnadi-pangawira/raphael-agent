@@ -303,7 +303,7 @@ class TestOneTurnNeverPersisted:
 
     @staticmethod
     def _runner_with_store(tmp_path, monkeypatch):
-        import raphael_yaml as _yaml
+        import raphael_agent.raphael_yaml as _yaml
 
         import gateway.run as gateway_run
         from gateway.run import GatewayRunner

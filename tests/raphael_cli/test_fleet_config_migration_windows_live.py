@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 WORKTREE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(WORKTREE))

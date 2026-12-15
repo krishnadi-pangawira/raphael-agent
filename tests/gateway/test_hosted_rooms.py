@@ -12,7 +12,7 @@ import pytest
 
 from gateway import hosted_room_driver as driver
 from gateway import hosted_rooms as rooms
-import sqlite_support
+from raphael_agent import sqlite_support
 from gateway.hosted_room_policy_checkpoint import HostedRoomPolicyCheckpoint
 from persistence.core.errors import PersistenceError
 from persistence.sqlite.gateway import _hosted_rooms_schema as backend_schema

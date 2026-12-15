@@ -186,7 +186,7 @@ def _scope(store, target, lineage):
     lacks a slot (a legacy segment, or a rewrite since the last backfill cleared one), so a page would skip
     that row: ``_whole_lineage`` backfills it, a write, outside any snapshot."""
     from persistence.conversation.messages import ResumeTooLarge
-    from storage_limits import resolved_max_resume_messages
+    from raphael_agent.storage_limits import resolved_max_resume_messages
     if len(lineage) > 1:
         try:
             store.messages.assert_resume_safe(target, max_messages=resolved_max_resume_messages())

@@ -25,7 +25,7 @@ def test_is_zeroed_state_db_and_quarantine(tmp_path):
 
 def test_the_backend_and_the_backup_share_one_zeroed_file_detector():
     import raphael_cli.backup
-    import sqlite_support
+    from raphael_agent import sqlite_support
 
     assert dbfile_module.is_zeroed_sqlite_file is raphael_cli.backup.is_zeroed_sqlite_file
     assert raphael_cli.backup.is_zeroed_sqlite_file is sqlite_support.is_zeroed_sqlite_file

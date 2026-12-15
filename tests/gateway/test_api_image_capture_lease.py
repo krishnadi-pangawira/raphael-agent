@@ -18,7 +18,7 @@ async def test_api_image_survives_a_sweep_before_its_admission_commits(api, owne
     from tests.fixtures.storage_holder import admission_store_operation
     from gateway.session_api_turn import admit_api_turn, admit_api_turn_async
     from gateway.session_ingress_media import collect_unheld_api_images, native_inputs_root, restore_native_media
-    from session_retention import after_sessions_removed
+    from raphael_agent.session_retention import after_sessions_removed
     _, _, older = admit_api_turn(api, session_id='older', request_id='older', user_message=_image(),
                                  conversation_history=[])
     started = owner.persistence.admissions.claim(epoch=owner.epoch, session_id='older')

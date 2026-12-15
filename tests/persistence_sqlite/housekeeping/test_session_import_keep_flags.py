@@ -17,8 +17,8 @@ import time
 
 import pytest
 
-import lineage_adoption
-import session_retention
+from raphael_agent import lineage_adoption
+from raphael_agent import session_retention
 from persistence.conversation.sessions import CANONICAL_BOT_CHAT_TITLE
 from persistence.sqlite.conversation._store.messages import append_message
 from persistence.sqlite.conversation._store.sessions import (

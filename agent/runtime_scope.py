@@ -16,7 +16,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterator, Mapping, Optional
 
-from raphael_scope import (
+from raphael_agent.raphael_scope import (
     LOCAL_OWNER,
     LOCAL_TENANT,
     BoundSecrets,

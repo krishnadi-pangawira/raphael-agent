@@ -1,4 +1,4 @@
-"""Archive and pin in the conversation store on a backend store's StoreHolder: archived sessions leave the default listing, pinning un-hides an ordinary session but not the canonical Bot Chat, pins survive the page window, and the idle auto-archive sweep (``session_retention.run_auto_archive`` over the maintenance repository) spares pinned sessions."""
+"""Archive and pin in the conversation store on a backend store's StoreHolder: archived sessions leave the default listing, pinning un-hides an ordinary session but not the canonical Bot Chat, pins survive the page window, and the idle auto-archive sweep (``raphael_agent.session_retention.run_auto_archive`` over the maintenance repository) spares pinned sessions."""
 
 import time
 
@@ -16,7 +16,7 @@ from persistence.sqlite.conversation._store.sessions import (
     set_session_pinned,
 )
 from persistence.sqlite.conversation._store.titles import set_session_title
-from session_retention import run_auto_archive
+from raphael_agent.session_retention import run_auto_archive
 
 
 @pytest.fixture

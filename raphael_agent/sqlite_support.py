@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
 from raphael_constants import get_raphael_home
-from storage_errors import is_sqlite_lock_error
+from raphael_agent.storage_errors import is_sqlite_lock_error
 
 try:  # Hard dependency, but tolerate scaffold-phase imports before pip install.
     import psutil
@@ -27,7 +27,7 @@ except ImportError:  # pragma: no cover - stripped/scaffold installs only
 
 
 # caplog tests pin the "raphael_state" logger name.
-logger = logging.getLogger("raphael_state")
+logger = logging.getLogger("raphael_agent.raphael_state")
 
 
 # WAL needs mmap shared memory + fcntl byte-range locks. Network filesystems (NFS, SMB/CIFS, some FUSE, WSL1) raise

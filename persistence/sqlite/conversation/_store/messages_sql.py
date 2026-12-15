@@ -15,7 +15,7 @@ from persistence.sqlite.conversation._store.rules import (
 )
 
 
-logger = logging.getLogger("raphael_state")  # caplog tests pin the origin module's name
+logger = logging.getLogger("raphael_agent.raphael_state")  # caplog tests pin the origin module's name
 
 
 _INSERT_MESSAGE_SQL = """INSERT INTO messages (session_id, role, content, tool_call_id,
@@ -131,5 +131,5 @@ def _scrub_surrogates(value: Any) -> Any:
 
 def _stale_holder(row, now: float) -> bool:
     """A lock/lease row whose holder is expired or a provably dead local process."""
-    from process_identity import holder_process_is_dead
+    from raphael_agent.process_identity import holder_process_is_dead
     return float(row["expires_at"]) <= now or holder_process_is_dead(row["holder"])

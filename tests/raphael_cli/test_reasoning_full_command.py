@@ -7,7 +7,7 @@ These assert the toggle sets the instance flag, persists to config.yaml,
 and that the clamp gate honours the flag.
 """
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli.cli_commands_mixin import CLICommandsMixin
 

@@ -1201,7 +1201,7 @@ def _session_to_resume(args):
     if not wanted:
         return None  # a new chat: a new profile has no session store to open yet
     from raphael_constants import get_raphael_home
-    from raphael_state import SessionDB
+    from raphael_agent.raphael_state import SessionDB
 
     db = SessionDB(db_path=get_raphael_home() / "state.db", read_only=True)
     try:

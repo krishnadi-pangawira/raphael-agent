@@ -8,7 +8,7 @@ import time
 from unittest.mock import patch
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 
 def _write_auth_store(tmp_path, payload: dict) -> None:
@@ -889,7 +889,7 @@ def test_seed_from_singletons_respects_raphael_pkce_suppression(tmp_path, monkey
     raphael_home.mkdir(parents=True, exist_ok=True)
     monkeypatch.setenv("RAPHAEL_HOME", str(raphael_home))
 
-    import raphael_yaml as yaml
+    import raphael_agent.raphael_yaml as yaml
     (raphael_home / "config.yaml").write_text(yaml.safe_dump({"model": {"provider": "anthropic", "model": "claude"}}))
     (raphael_home / "auth.json").write_text(json.dumps({
         "version": 1,

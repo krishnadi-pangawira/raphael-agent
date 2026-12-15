@@ -11,7 +11,7 @@ runtime resolver then makes of it.
 
 import os
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 import raphael_cli.runtime_provider as rp
 from raphael_cli.model_setup_flows_bedrock import _model_flow_bedrock_api_key

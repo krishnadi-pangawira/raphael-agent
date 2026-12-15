@@ -21,7 +21,7 @@ from datetime import datetime
 from typing import Any, Dict, Optional
 
 from cron import extra_fire
-from raphael_time import now as _raphael_now, safe_strftime
+from raphael_agent.raphael_time import now as _raphael_now, safe_strftime
 
 logger = logging.getLogger("cron.scheduler")
 

@@ -19,7 +19,7 @@ import types
 from typing import Any, Dict, List
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 
 @pytest.fixture(autouse=True)

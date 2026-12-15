@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 import subprocess
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli import venv_sync
 from pm.environments import install_state_dir, selected_venv

@@ -628,7 +628,7 @@ def extract_profiles_main(path: str, module_name: str) -> int:
 def main() -> int:
     reader, writer = _take_protocol_streams()
     import raphael_bootstrap
-    from raphael_logging import DisplayNameFormatter
+    from raphael_agent.raphael_logging import DisplayNameFormatter
     stderr_handler = logging.StreamHandler(sys.stderr)
     stderr_handler.setFormatter(DisplayNameFormatter("%(levelname)s %(name)s: %(message)s"))
     logging.basicConfig(handlers=[stderr_handler], level=os.environ.get("RAPHAEL_PLUGIN_HOST_LOG_LEVEL", "WARNING"))

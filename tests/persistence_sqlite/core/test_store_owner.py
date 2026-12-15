@@ -38,8 +38,8 @@ def test_a_failing_root_lookup_answers_none_and_logs_at_debug(monkeypatch, caplo
         raise RuntimeError("no default root")
 
     monkeypatch.setattr(raphael_constants, "get_default_raphael_root", no_root)
-    with caplog.at_level(logging.DEBUG, logger="raphael_state"):
+    with caplog.at_level(logging.DEBUG, logger="raphael_agent.raphael_state"):
         # CONTRACT: a failure answers None, never raises.
         assert (store_owner_name(folder), _backend_copy(folder)) == (None, None)
-    messages = [record.getMessage() for record in caplog.records if record.name == "raphael_state"]
+    messages = [record.getMessage() for record in caplog.records if record.name == "raphael_agent.raphael_state"]
     assert messages == ["own-profile derivation failed"] * 2

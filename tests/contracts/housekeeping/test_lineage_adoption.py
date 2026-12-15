@@ -1,4 +1,4 @@
-"""``lineage_adoption.adopt_session_lineage`` over two reference stores: the donor's compression lineage imported into the adopting store and the donor segments retired.
+"""``raphael_agent.lineage_adoption.adopt_session_lineage`` over two reference stores: the donor's compression lineage imported into the adopting store and the donor segments retired.
 """
 
 from __future__ import annotations
@@ -8,7 +8,7 @@ import time
 
 import pytest
 
-from lineage_adoption import adopt_session_lineage
+from raphael_agent.lineage_adoption import adopt_session_lineage
 from persistence import SessionId
 from persistence.conversation.messages import NewMessage, TranscriptRead, TranscriptView
 
@@ -68,11 +68,11 @@ def test_a_donor_ahead_of_the_local_copy_is_not_retired(stores, caplog):
     local, donor = stores
     adopt_session_lineage(local, donor, "s-atip")
     donor.messages.append(SessionId("s-atip"), NewMessage(role="user", content="more"))
-    caplog.set_level(logging.DEBUG, logger="raphael_state")
+    caplog.set_level(logging.DEBUG, logger="raphael_agent.raphael_state")
     assert adopt_session_lineage(local, donor, "s-atip") == {
         "ok": True, "imported": 0, "skipped": 1, "detached": 0, "imported_ids": [], "skipped_ids": ["s-atip"], "errors": [],
         "adopted": True, "donor_retired": False}
-    assert [(r.levelname, r.getMessage()) for r in caplog.records if r.name == "raphael_state" and r.levelname != "DEBUG"] == [
+    assert [(r.levelname, r.getMessage()) for r in caplog.records if r.name == "raphael_agent.raphael_state" and r.levelname != "DEBUG"] == [
         ("WARNING", "adoption divergence: donor segment s-atip has 3 messages, local copy has 2 — donor will NOT be retired")]
 
 

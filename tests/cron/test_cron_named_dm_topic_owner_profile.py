@@ -10,7 +10,7 @@ def test_shared_bot_named_topic_is_persisted_in_the_bot_owners_config(tmp_path, 
     """A credentialless satellite's cron job delivers through the primary's bot (exact profile route).
     The topic that bot creates, and the one the router recreates after thread-not-found, belong to the
     bot's profile: the satellite's config.yaml must not gain Telegram dm_topics."""
-    import raphael_yaml as yaml
+    import raphael_agent.raphael_yaml as yaml
     from cron.scheduler_preflight import SharedRouteAdapters
     from gateway.profile_routing import ProfileRoute
     from raphael_constants import reset_raphael_home_override, set_raphael_home_override

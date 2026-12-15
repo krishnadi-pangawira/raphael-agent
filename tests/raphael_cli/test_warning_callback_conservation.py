@@ -2,7 +2,7 @@
 from types import SimpleNamespace
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from agent.status_output import StatusOutputMixin
 from raphael_cli.cli_stream_mixin import CLIStreamMixin

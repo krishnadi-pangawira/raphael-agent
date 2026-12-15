@@ -44,7 +44,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone, UTC
 from pathlib import Path
 from typing import Any, Optional, Sequence
-from raphael_dir_acl import make_user_dir
+from raphael_agent.raphael_dir_acl import make_user_dir
 
 from utils import atomic_json_write
 

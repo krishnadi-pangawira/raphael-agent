@@ -17,7 +17,7 @@ import pytest
 
 pytest.importorskip("croniter")
 
-import raphael_time
+from raphael_agent import raphael_time
 from cron import jobs
 from raphael_cli.profile_distribution import (
     DistributionError, DistributionManifest, install_distribution, update_distribution,

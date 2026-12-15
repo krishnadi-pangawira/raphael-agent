@@ -10,7 +10,7 @@ from __future__ import annotations
 from unittest.mock import patch
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli.dashboard_auth import clear_providers, list_providers
 from raphael_cli.plugins import PluginManager, discover_plugins

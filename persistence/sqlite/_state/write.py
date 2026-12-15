@@ -6,7 +6,7 @@ import sys
 import threading
 import time
 
-logger = logging.getLogger("raphael_state")
+logger = logging.getLogger("raphael_agent.raphael_state")
 
 # One holder line per database per window: under a real stall every queued writer times out at
 # once, and N identical lines would bury the one that names the holder.

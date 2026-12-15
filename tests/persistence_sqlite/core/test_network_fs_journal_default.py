@@ -1,4 +1,4 @@
-"""Network-filesystem journal-mode policy of ``sqlite_support.apply_wal_with_fallback``.
+"""Network-filesystem journal-mode policy of ``raphael_agent.sqlite_support.apply_wal_with_fallback``.
 
 On an nfs/cifs/smb/sshfs mount every WAL ``-shm`` lock and unlock is a server round trip, and several
 connections in one process can park in ``fcntl(F_SETLK)`` on the ``-shm`` for tens of seconds. So:
@@ -16,9 +16,9 @@ import sqlite3
 
 import pytest
 
-import raphael_yaml as yaml
-import sqlite_support
-from sqlite_support import apply_wal_with_fallback
+import raphael_agent.raphael_yaml as yaml
+from raphael_agent import sqlite_support
+from raphael_agent.sqlite_support import apply_wal_with_fallback
 
 
 def _detect_network_fs(directory, mountinfo_path):

@@ -14,7 +14,7 @@ import threading
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli.config import get_raphael_home
 from raphael_cli.plugin_isolation import import_user_code

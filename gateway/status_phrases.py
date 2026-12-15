@@ -13,7 +13,7 @@ from collections.abc import Mapping, MutableSequence
 from pathlib import Path
 from typing import Any
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_constants import get_raphael_home
 

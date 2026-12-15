@@ -4,7 +4,7 @@ on a gateway serving two profiles: the plugin belongs to the secondary one."""
 import os
 import sys
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 
 from raphael_cli import plugins as plugins_mod

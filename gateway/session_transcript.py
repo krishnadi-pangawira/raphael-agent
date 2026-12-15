@@ -219,7 +219,7 @@ class SessionTranscriptMixin:
                     exc_info=True)
         try:
             from raphael_constants import get_raphael_home
-            from session_rescue import divert_session_transcript_jsonl
+            from raphael_agent.session_rescue import divert_session_transcript_jsonl
             divert_session_transcript_jsonl(session_id, remaining, sessions_dir=get_raphael_home() / "sessions")
         except Exception:
             logger.warning(

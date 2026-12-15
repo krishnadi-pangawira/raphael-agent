@@ -28,7 +28,7 @@ from persistence.sqlite.conversation._store.portability import _compact_session_
 from persistence.sqlite.conversation._store.write_guards import _guarded_ids
 
 
-logger = logging.getLogger("raphael_state")
+logger = logging.getLogger("raphael_agent.raphael_state")
 
 
 def _delegate_from_json(col: str = "model_config") -> str:

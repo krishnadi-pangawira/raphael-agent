@@ -1,6 +1,6 @@
 """The slash worker and everything it starts in its group die with the gateway that owns it.
 
-``_SlashWorker`` is started through ``process_identity.spawn_owned``: the worker leads its own process
+``_SlashWorker`` is started through ``raphael_agent.process_identity.spawn_owned``: the worker leads its own process
 group and that group goes to the gateway's owner-death supervisor. Before, the worker only had a ppid
 watchdog of its own, so a gateway SIGKILL / OOM left whatever the worker had started (a running quick
 command's shell, its children) alive forever, and a normal close signalled the worker alone.

@@ -8,7 +8,7 @@ import sqlite3
 from typing import Any, Optional
 
 from persistence.core.identity import JsonValue
-from sqlite_support import schema_not_built
+from raphael_agent.sqlite_support import schema_not_built
 
 from .._backend import SQLiteStore, register_repository
 from ._errors import refusals

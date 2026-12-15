@@ -871,7 +871,7 @@ def _dispatch_admitted(
             result = run_with_notify_lease(lease, runner) or {}
             status = classify(result)
         except Exception as exc:
-            from storage_user_copy import error_type_name
+            from raphael_agent.storage_user_copy import error_type_name
             logger.exception(f"Async delegation{label} %s crashed", delegation_id)
             result = crash_result(f"{error_type_name(exc)}: {exc}", round(time.time() - dispatched_at, 2))
         finally:

@@ -19,14 +19,14 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 import raphael_constants
-import raphael_dir_acl
-import raphael_state
+from raphael_agent import raphael_dir_acl
+from raphael_agent import raphael_state
 import persistence
-import process_identity
-import sqlite_support
-import storage_errors
-import storage_limits
-import storage_user_copy
+from raphael_agent import process_identity
+from raphael_agent import sqlite_support
+from raphael_agent import storage_errors
+from raphael_agent import storage_limits
+from raphael_agent import storage_user_copy
 from raphael_cli.session_export import to_legacy_export_dict
 from persistence.conversation.messages import ConversationRequest, ResumeTooLarge, TranscriptRead, TranscriptView
 from persistence.conversation.search import SearchSort
@@ -291,7 +291,7 @@ def test_the_backend_writer_and_read_pool_helpers_are_their_homes_objects(quiet)
 
     for name in ("WriterMutexTimeout", "maintain_after_commit", "write_site", "writer_mutex_until"):
         assert getattr(raphael_state, name) is getattr(write, name), name
-    from raphael_state import note_read_pool_exhausted
+    from raphael_agent.raphael_state import note_read_pool_exhausted
 
     assert note_read_pool_exhausted is readpool.note_read_pool_exhausted
 
@@ -323,7 +323,7 @@ def test_validate_flags_a_name_the_stand_in_does_not_carry(tmp_path):
 
 
 def test_the_registry_stand_in_lends_a_session_db_that_reads_gateway_sessions(monkeypatch, store):
-    import raphael_state_registry
+    from raphael_agent import raphael_state_registry
 
     seed_session(store, "g1", "telegram", session_key="agent:main:telegram:dm:42", chat_id="42", chat_type="dm")
     seed_messages(store, "g1", {"role": "user", "content": "hello from telegram"})
@@ -359,7 +359,7 @@ def test_the_plugin_api_lists_the_registry_stand_ins_names():
 
 
 def test_the_registry_stand_in_is_silent_once_the_stand_in_has_warned(quiet, tmp_path):
-    import raphael_state_registry
+    from raphael_agent import raphael_state_registry
 
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
@@ -404,8 +404,8 @@ def test_a_fresh_process_warns_once_for_its_imports():
     script = ("import warnings\n"
               "with warnings.catch_warnings(record=True) as caught:\n"
               "    warnings.simplefilter('always')\n"
-              "    from raphael_state import SessionDB, StateDbCorruptError\n"
-              "    from raphael_state import AsyncSessionDB\n"
+              "    from raphael_agent.raphael_state import SessionDB, StateDbCorruptError\n"
+              "    from raphael_agent.raphael_state import AsyncSessionDB\n"
               "print(len(caught), caught[0].category.__name__, 'raphael_state.SessionDB' in str(caught[0].message))\n")
     out = subprocess.run([sys.executable, "-c", script], cwd=REPO_ROOT, capture_output=True, text=True, timeout=120,
                          check=False)
@@ -424,7 +424,7 @@ def test_a_name_outside_the_list_points_at_the_migration_guide(quiet, store, leg
     with pytest.raises(AttributeError, match="raphael_state-deprecated-use-the-storage-interface"):
         _ = raphael_state.load_fts5_cjk_extension
     with pytest.raises(ImportError):
-        from raphael_state import SessionSessionsMixin
+        from raphael_agent.raphael_state import SessionSessionsMixin
     with pytest.raises(AttributeError, match="raphael_state-deprecated-use-the-storage-interface"):
         legacy.get_session_title("s1")
     assert not [name for name in dir(raphael_state) if not name.startswith("_") and name not in raphael_state.__all__]
@@ -442,7 +442,7 @@ def sole(quiet, tmp_path):
 def test_a_write_after_close_opens_the_store_again_with_a_warning(sole, caplog):
     sole.append_message("s1", "user", content="hello")
     sole.close()
-    with caplog.at_level(logging.WARNING, logger="raphael_state"):
+    with caplog.at_level(logging.WARNING, logger="raphael_agent.raphael_state"):
         message_id = sole.append_message("s1", "assistant", content="flushed after teardown")
     assert isinstance(message_id, int) and message_id > 0
     rows = sole.get_messages("s1")

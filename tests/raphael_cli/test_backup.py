@@ -1996,7 +1996,7 @@ class TestRunPreUpdateBackup:
 
     @staticmethod
     def _set_mode(raphael_home, value):
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
         (raphael_home / "config.yaml").write_text(yaml.safe_dump({
             "_config_version": 22,
             "updates": {"pre_update_backup": value},
@@ -2344,7 +2344,7 @@ class TestRestoreConfigModelSettingsIfRewritten:
         return cfg
 
     def test_restores_rewritten_provider_and_dropped_moa(self, tmp_path):
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
         from raphael_cli.backup import restore_config_model_settings_if_rewritten
 
         raphael_home = tmp_path / ".raphael"
@@ -2395,7 +2395,7 @@ class TestRestoreConfigModelSettingsIfRewritten:
     def test_preserves_legitimate_update_writes(self, tmp_path):
         """Only protected keys are restored — a version bump or a new section
         the migration legitimately wrote must survive the restore."""
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
         from raphael_cli.backup import restore_config_model_settings_if_rewritten
 
         raphael_home = tmp_path / ".raphael"

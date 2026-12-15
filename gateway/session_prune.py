@@ -47,7 +47,7 @@ async def _apply(authority, filters, never_active):
     from gateway.session_mutations import retire_live_sessions
     from gateway.session_persistence import authority_persistence
     from persistence.housekeeping.maintenance import PruneCriteria
-    from session_retention import after_sessions_removed
+    from raphael_agent.session_retention import after_sessions_removed
     store = authority_persistence(authority)
     # Same transcript dir the CLI's local prune unlinks under (dispatch runs in the owner's scope).
     sessions_dir = Path(get_raphael_home()) / 'sessions'

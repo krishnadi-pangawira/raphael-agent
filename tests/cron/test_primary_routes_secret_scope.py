@@ -9,7 +9,7 @@ tick, and a satellite key of the same name was substituted into the primary's co
 
 import logging
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 
 from agent.secret_scope import reset_secret_scope, set_secret_scope

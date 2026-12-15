@@ -9,7 +9,7 @@ import pytest
 
 from persistence import CorruptStoreError
 from persistence.sqlite.admin import SQLiteStoreAdmin
-from storage_errors import is_malformed_db_error
+from raphael_agent.storage_errors import is_malformed_db_error
 from tests.persistence_sqlite.admin.test_doctor_parity import _held, _seed
 
 # The markers the doctor's malformed-store branch tests on the typed error's text.

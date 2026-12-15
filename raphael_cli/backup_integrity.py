@@ -9,7 +9,7 @@ from typing import Optional
 
 from persistence.core.admin import AdminUnsupported
 from persistence_assembly import open_store_admin
-from sqlite_support import read_only_db_uri
+from raphael_agent.sqlite_support import read_only_db_uri
 
 from raphael_cli.backup_restore import _is_store_file
 from raphael_cli.backup_sqlite import _close_quietly

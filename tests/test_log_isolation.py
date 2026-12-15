@@ -51,7 +51,7 @@ def _all_file_destinations() -> list[str]:
     collect(logging.getLogger().handlers)
 
     try:
-        import raphael_logging
+        from raphael_agent import raphael_logging
 
         listener = getattr(raphael_logging, "_queue_listener", None)
         if listener is not None:

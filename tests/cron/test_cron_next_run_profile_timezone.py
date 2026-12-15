@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-import raphael_time
+from raphael_agent import raphael_time
 
 
 @pytest.fixture(autouse=True)

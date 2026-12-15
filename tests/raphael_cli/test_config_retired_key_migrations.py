@@ -1,6 +1,6 @@
 """Config migrations that retire or rewrite obsolete keys (v43 / v44 / v51, stamp-independent steps)."""
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 
 class TestRetiredMultiplexAllowlist:

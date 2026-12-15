@@ -39,7 +39,7 @@ def test_bulk_delete_sessiondb_work_runs_off_event_loop(monkeypatch):
     def _after_removed(store, store_home, removed_ids, **kwargs):
         db_threads.append(threading.get_ident())
 
-    import session_retention
+    from raphael_agent import session_retention
 
     store = SimpleNamespace(sessions=SimpleNamespace(delete_many=_delete_many), scope=SimpleNamespace(profile_dir=None),
                             close=lambda: db_threads.append(threading.get_ident()))

@@ -1,4 +1,4 @@
-"""Automatic prune and VACUUM on a SQLite backend store: ``session_retention.run_auto_prune_and_vacuum`` over the store's maintenance repository and its writable admin handle (the time throttles, the freelist-ratio gate, a failed VACUUM retried, transcript files of pruned sessions removed), the admin's real freelist ratio, a bounded WAL, and VACUUM leaving the WAL truncated."""
+"""Automatic prune and VACUUM on a SQLite backend store: ``raphael_agent.session_retention.run_auto_prune_and_vacuum`` over the store's maintenance repository and its writable admin handle (the time throttles, the freelist-ratio gate, a failed VACUUM retried, transcript files of pruned sessions removed), the admin's real freelist ratio, a bounded WAL, and VACUUM leaving the WAL truncated."""
 
 import time
 from pathlib import Path
@@ -8,7 +8,7 @@ import pytest
 from persistence.housekeeping.maintenance import PruneResult
 from persistence.sqlite.conversation._store.messages import append_message
 from persistence.sqlite.conversation._store.sessions import create_session, delete_session, end_session, get_session
-from session_retention import run_auto_prune_and_vacuum
+from raphael_agent.session_retention import run_auto_prune_and_vacuum
 from tests.contracts._scopes import MEDIA_ROOT
 
 
@@ -133,7 +133,7 @@ class TestVacuum:
 
     def test_auto_maintenance_freelist_ratio_exactly_at_threshold_skips(self, db, store, admin, monkeypatch):
         """Gate is strictly greater-than: 25.0% reclaimable does not VACUUM."""
-        from session_retention import AUTO_VACUUM_MIN_FREELIST_RATIO
+        from raphael_agent.session_retention import AUTO_VACUUM_MIN_FREELIST_RATIO
 
         monkeypatch.setattr(store.maintenance, "prune_sessions", lambda **_kwargs: PruneResult(1))
         monkeypatch.setattr(admin, "freelist_ratio", lambda: AUTO_VACUUM_MIN_FREELIST_RATIO)
@@ -173,7 +173,7 @@ class TestVacuum:
 
     def test_freelist_ratio_reads_real_pragmas(self, db, admin):
         """Real-DB check: freeing most of the file pushes the ratio past the gate."""
-        from session_retention import AUTO_VACUUM_MIN_FREELIST_RATIO
+        from raphael_agent.session_retention import AUTO_VACUUM_MIN_FREELIST_RATIO
 
         create_session(db, session_id="keep", source="cli")
         append_message(db, session_id="keep", role="user", content="hi")

@@ -14,7 +14,7 @@ import os
 from pathlib import Path
 from typing import Any, Dict
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 
 def _write_plugin(

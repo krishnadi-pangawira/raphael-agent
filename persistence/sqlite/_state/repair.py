@@ -24,17 +24,17 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from raphael_constants import get_raphael_home
-from raphael_startup_watchdog import report_startup_progress
+from raphael_agent.raphael_startup_watchdog import report_startup_progress
 from persistence.core.admin import HealthCheckUnavailable
 from persistence.sqlite._state.holders import read_only_db_uri
 from persistence.sqlite._state.common import (
     _acquire_db_flock, _clear_lock_holder_record, _describe_lock_holder, _read_lock_holder_record,
     is_advisory_lock_contention,
 )
-from storage_errors import is_disk_full_error
+from raphael_agent.storage_errors import is_disk_full_error
 
 # Tests pin the "raphael_state" logger name.
-logger = logging.getLogger("raphael_state")
+logger = logging.getLogger("raphael_agent.raphael_state")
 
 # Auto-repair at most once per DB path per process (no repair loops; serialises concurrent
 # web_server / gateway opens on the same malformed file).
@@ -624,7 +624,7 @@ def _reapply_durability_barriers(conn: sqlite3.Connection) -> bool:
     """Best-effort (re)application of the macOS write barriers; True if accepted.
     Call before ``VACUUM``/``REINDEX`` once the schema parses: a connection opened
     on a malformed schema could not take them at open time. Never raises."""
-    from sqlite_support import _apply_macos_checkpoint_barrier, _enforce_macos_synchronous_full
+    from raphael_agent.sqlite_support import _apply_macos_checkpoint_barrier, _enforce_macos_synchronous_full
     try:
         _apply_macos_checkpoint_barrier(conn)
         _enforce_macos_synchronous_full(conn)
@@ -995,7 +995,7 @@ def _probe_journal_mode_for_repair(db_path: Path) -> Optional[str]:
     """Best-effort journal-mode probe: ``wal``/``delete``, or ``None`` when the file cannot be opened or
     probed (malformed header, concurrent opener's locks — both expected on the repair path); callers then
     fall back to ``database.journal_mode``."""
-    from sqlite_support import _on_disk_journal_mode
+    from raphael_agent.sqlite_support import _on_disk_journal_mode
     try:
         with _repair_conn(db_path) as conn:
             return _on_disk_journal_mode(conn)
@@ -1022,7 +1022,7 @@ def _restore_journal_mode_after_repair(db_path: Path, before_mode: Optional[str]
     The transactional promotion already leaves the destination in its pre-repair mode, so on that path this
     is mostly the WAL-companion re-assertion; the reopen is the hazard, not the mode. See #101064.
     """
-    from sqlite_support import apply_wal_with_fallback
+    from raphael_agent.sqlite_support import apply_wal_with_fallback
     try:
         if conn is None:
             with _repair_conn(db_path) as owned:

@@ -356,7 +356,7 @@ async def test_unserve_releases_gateway_held_log_and_mcp_handles(tmp_path, monke
     ``logs/.__agent.lock`` / ``logs/.__errors.lock`` / ``mcp-stderr.log`` (WinError 32)."""
     import logging as _logging
 
-    import raphael_logging
+    from raphael_agent import raphael_logging
     from raphael_constants import (
         raphael_home_key,
         mark_named_profile_deleted,

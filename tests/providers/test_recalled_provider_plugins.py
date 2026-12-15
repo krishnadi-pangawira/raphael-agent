@@ -14,7 +14,7 @@ import sys
 import textwrap
 from pathlib import Path
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 
 _PROFILE_SOURCE = textwrap.dedent(

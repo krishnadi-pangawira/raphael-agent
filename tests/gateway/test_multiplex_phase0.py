@@ -12,7 +12,7 @@ import pytest
 from datetime import datetime
 from types import SimpleNamespace
 from unittest.mock import patch
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_constants import reset_raphael_home_override, set_raphael_home_override
 from gateway.config import GatewayConfig, Platform

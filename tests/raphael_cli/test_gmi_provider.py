@@ -273,7 +273,7 @@ class TestGmiMainFlow:
 
             _model_flow_api_key_provider(load_config(), "gmi", "old-model")
 
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
         from raphael_constants import get_raphael_home
 
         config = yaml.safe_load((get_raphael_home() / "config.yaml").read_text()) or {}

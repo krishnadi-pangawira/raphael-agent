@@ -21,7 +21,7 @@ from agent.secret_scope import (
     set_secret_scope,
 )
 from raphael_constants import get_raphael_home, raphael_home_key, reset_raphael_home_override, set_raphael_home_override
-from raphael_scope import (
+from raphael_agent.raphael_scope import (
     LOCAL_OWNER,
     Fence,
     Group,
@@ -269,7 +269,7 @@ def test_a_cross_profile_terminal_switch_keeps_the_callers_overlay(two_profiles)
 
 
 def test_setters_whose_tokens_are_discarded_do_not_grow_the_state(two_profiles):
-    import raphael_scope
+    from raphael_agent import raphael_scope
     a, _b = two_profiles
 
     def depth() -> int:
@@ -389,13 +389,13 @@ def test_home_reads_during_another_threads_first_scope_import_see_no_override(mo
     import sys
     import types
     from raphael_constants import get_raphael_home_override
-    monkeypatch.setitem(sys.modules, "raphael_scope", types.ModuleType("raphael_scope"))
+    monkeypatch.setitem(sys.modules, "raphael_agent.raphael_scope", types.ModuleType("raphael_agent.raphael_scope"))
     assert get_raphael_home_override() is None
 
 
 def test_a_reassigned_token_variable_does_not_grow_the_state(two_profiles):
     import contextvars
-    import raphael_scope
+    from raphael_agent import raphael_scope
     a, _b = two_profiles
 
     def run() -> int:

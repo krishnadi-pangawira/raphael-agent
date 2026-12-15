@@ -1,4 +1,4 @@
-"""Behavior tests for sqlite_support.wal_reset_repair_hint.
+"""Behavior tests for raphael_agent.sqlite_support.wal_reset_repair_hint.
 
 The WAL-reset corruption warning's repair hint must match what the user's
 install can actually do: source checkouts get the venv-setup step, packaged
@@ -7,7 +7,7 @@ installs get their steward's update command (#75153).
 
 from unittest.mock import patch
 
-from sqlite_support import wal_reset_repair_hint
+from raphael_agent.sqlite_support import wal_reset_repair_hint
 
 
 def _hint_for(method):

@@ -6,9 +6,9 @@ turns; from the middle, summarize only as many turns as needed (never splitting 
 <tool_call>/<tool_response> pair) and replace them with one human summary turn.
 
 Usage:
-    python trajectory_compressor.py --input=data/my_run            # directory
-    python trajectory_compressor.py --input=data/trajectories.jsonl --sample_percent=15
-    python trajectory_compressor.py --input=data/trajectories.jsonl --output=out.jsonl --target_max_tokens=16000
+    python raphael_agent/trajectory_compressor.py --input=data/my_run            # directory
+    python raphael_agent/trajectory_compressor.py --input=data/trajectories.jsonl --sample_percent=15
+    python raphael_agent/trajectory_compressor.py --input=data/trajectories.jsonl --output=out.jsonl --target_max_tokens=16000
 """
 
 import json
@@ -17,7 +17,7 @@ import random
 import shutil
 import tempfile
 import time
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import logging
 import asyncio
 from pathlib import Path

@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 
 # ---------------------------------------------------------------------------

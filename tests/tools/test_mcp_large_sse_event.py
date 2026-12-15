@@ -15,7 +15,7 @@ import sys
 
 import pytest
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 from raphael_constants import get_raphael_home
 from tests.waiting import wait_until
 

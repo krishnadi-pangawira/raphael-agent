@@ -16,7 +16,7 @@ import pytest
 
 from persistence.sqlite._holder import StoreHolder
 from persistence.sqlite._state.errors import StateDbCorruptError
-from sqlite_support import _on_disk_journal_mode
+from raphael_agent.sqlite_support import _on_disk_journal_mode
 from persistence.sqlite.conversation._store.sessions import create_session, list_sessions_rich
 
 

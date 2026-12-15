@@ -272,7 +272,7 @@ def test_profiles_list_reuses_its_disk_scan_until_a_profile_changes(tmp_path, mo
     import os
 
     from raphael_cli import profiles
-    import raphael_yaml
+    from raphael_agent import raphael_yaml
     home = _roster_home(tmp_path, monkeypatch)
     scans, parses = [], []
     real_iter, real_load = profiles._iter_named_profile_dirs, raphael_yaml.safe_load

@@ -7,7 +7,7 @@ import time
 
 import pytest
 
-import raphael_constants_scratch as scratch
+import raphael_agent.raphael_constants_scratch as scratch
 
 pytestmark = [
     pytest.mark.platforms("posix"),

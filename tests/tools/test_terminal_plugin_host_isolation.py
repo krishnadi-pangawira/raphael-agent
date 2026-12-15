@@ -6,7 +6,7 @@ or clean up. Real plugin, real host process, real loader against a temp RAPHAEL_
 
 from __future__ import annotations
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 
 from raphael_cli import plugins as plugins_mod

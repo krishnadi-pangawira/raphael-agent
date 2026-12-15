@@ -293,7 +293,7 @@ def test_local_scope_tilde_still_expands_to_the_profile_home(monkeypatch, host_h
     import contextlib
     from agent.runtime_scope import bind_state
     from raphael_constants import get_raphael_home
-    from raphael_scope import Principal, Scope
+    from raphael_agent.raphael_scope import Principal, Scope
     from tools.file_tools_paths import _expand_tilde
 
     monkeypatch.setattr("raphael_constants.get_subprocess_home", lambda: host_home)

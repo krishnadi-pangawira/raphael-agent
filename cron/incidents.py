@@ -22,7 +22,7 @@ from typing import Any, Dict, Iterator, List, Optional
 
 from cron import executions as _executions
 from raphael_constants import get_raphael_home
-from raphael_time import now as _raphael_now
+from raphael_agent.raphael_time import now as _raphael_now
 
 # Optional test override (mirrors ``cron.executions.EXECUTIONS_FILE``).
 EXECUTIONS_FILE: Optional[Path] = None

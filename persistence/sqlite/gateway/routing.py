@@ -35,7 +35,7 @@ from ._routes import (
 __all__ = ["SQLiteRoutingRepository"]
 
 # caplog tests pin the "raphael_state" logger name.
-logger = logging.getLogger("raphael_state")
+logger = logging.getLogger("raphael_agent.raphael_state")
 
 
 class SQLiteRoutingRepository:

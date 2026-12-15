@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from process_identity import persistent_record_pidns_checkable, pid_namespace_id
+from raphael_agent.process_identity import persistent_record_pidns_checkable, pid_namespace_id
 from session_rules.turns import SKILL_EXCERPT_JOINT, describe_skill_invocation
 
 
@@ -141,7 +141,7 @@ FTS_REBUILD_DEFERRAL_KEY = "fts_rebuild_deferral"
 # `<db>.repair.lock`: schema surgery runs on an EXCLUSIVE offline connection and can legitimately take
 # minutes in VACUUM, while runtime rebuilds run on live connections. The timeout is sized for a full
 # 'rebuild' of both indexes on a large DB.
-logger = logging.getLogger("raphael_state")
+logger = logging.getLogger("raphael_agent.raphael_state")
 
 _FTS_REBUILD_LOCK_TIMEOUT_SECONDS = 120.0
 _FTS_REBUILD_LOCK_POLL_SECONDS = 0.1

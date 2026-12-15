@@ -31,7 +31,7 @@ from gateway.config import GatewayConfig, Platform, PlatformConfig
 from gateway.platforms.api_server import APIServerAdapter
 from gateway.session import SessionEntry, SessionSource, SessionStore
 from gateway.session_ingress_media import native_inputs_root
-from session_retention import after_sessions_removed
+from raphael_agent.session_retention import after_sessions_removed
 from tests.fixtures.storage_read import session_row
 
 

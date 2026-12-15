@@ -10,8 +10,8 @@ import sqlite3
 
 import pytest
 
-import sqlite_support
-from sqlite_support import apply_wal_with_fallback
+from raphael_agent import sqlite_support
+from raphael_agent.sqlite_support import apply_wal_with_fallback
 
 
 def _detect_network_fs(directory, mountinfo_path):

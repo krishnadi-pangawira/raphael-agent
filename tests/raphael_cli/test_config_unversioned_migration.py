@@ -7,7 +7,7 @@ import shutil
 from pathlib import Path
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 TEMPLATE = Path(__file__).resolve().parents[2] / "cli-config.yaml.example"
 

@@ -603,7 +603,7 @@ def _ensure_session_db_row(session: dict) -> bool:
     # list mis-tags the row and resume 404s ("session not found").
     profile_home = session.get("profile_home")
     from persistence.conversation.sessions import NewSession
-    from session_retention import emit_session_deleted
+    from raphael_agent.session_retention import emit_session_deleted
     with _workdir_owner_db(session, "failed to open profile db for session row") as db, \
             _persistence_for(db) as persistence:
         if db is _WORKDIR_DB_OPEN_FAILED:
@@ -678,7 +678,7 @@ def _store_error_text(exc: BaseException) -> str:
 
 def _workdir_reraise_disk_full(exc: BaseException, log_msg: str) -> None:
     """Re-raise a disk-full write error (the caller must surface it); debug-log the rest."""
-    from storage_errors import is_disk_full_error
+    from raphael_agent.storage_errors import is_disk_full_error
     if is_disk_full_error(exc):
         raise exc
     logger.debug(log_msg, exc_info=True)

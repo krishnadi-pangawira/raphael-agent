@@ -2666,7 +2666,7 @@ class APIServerAdapter(OpenAICompatRoutesMixin, BasePlatformAdapter):
         # wins over an explicit hidden (same order as the dashboard's _RENAME_FLAG_SETTERS).
         if "archived" in body:
             change = await sessions.set_archived(session_id, body["archived"])
-            from session_retention import emit_session_deleted
+            from raphael_agent.session_retention import emit_session_deleted
             await asyncio.to_thread(emit_session_deleted, store.scope.profile_dir, change.archived_ids,
                                     reason="archive", primary=session_id)
         for flag, setter in (("hidden", sessions.set_hidden), ("pinned", sessions.set_pinned)):

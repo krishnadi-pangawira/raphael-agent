@@ -307,7 +307,7 @@ def _delete_unfinished_chat(db, session_id: str, *, sessions_dir, media_root: st
     store = writer_interface(persistence, db)
     if store is None:
         return db.delete_session(session_id, sessions_dir=sessions_dir, exclude_active_write_guards=True)
-    from session_retention import after_sessions_removed
+    from raphael_agent.session_retention import after_sessions_removed
     removed = store.sessions.delete(session_id, refuse_guarded=True, media_root=media_root)
     after_sessions_removed(store, store.scope.profile_dir, removed, reason="delete", primary=session_id,
                            sessions_dir=sessions_dir)

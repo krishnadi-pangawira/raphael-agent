@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from agent.onboarding import (
     BUSY_INPUT_FLAG,

@@ -507,7 +507,7 @@ def _zone_bits(now: Any, tz: Any) -> list[str]:
     """IANA key, abbreviation (if different) and UTC offset — all constant for
     the day, so the byte-stable date line stays cacheable."""
     _iana = getattr(tz, "key", None)
-    from raphael_time import safe_strftime
+    from raphael_agent.raphael_time import safe_strftime
     _abbrev = safe_strftime(now, "%Z")
     _offset = safe_strftime(now, "%z")  # '-0400' -> 'UTC-04:00'
     bits = [_iana] if _iana else []
@@ -522,7 +522,7 @@ def _timestamp_line(agent: Any) -> str:
     """Date-only so the prompt is byte-stable for the day; zone + offset so
     tools needn't guess EST vs EDT. Long-lived sessions get an "as of" line on
     rebuild days (the cache prefix is already invalidated at that boundary)."""
-    from raphael_time import get_timezone as _raphael_tz, now as _raphael_now, safe_strftime
+    from raphael_agent.raphael_time import get_timezone as _raphael_tz, now as _raphael_now, safe_strftime
     now = _raphael_now()
     _bits = _zone_bits(now, _raphael_tz())
     _zone_suffix = f" ({', '.join(_bits)})" if _bits else ""

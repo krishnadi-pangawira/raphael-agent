@@ -9,7 +9,7 @@ import importlib
 import sys
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 
 @pytest.fixture()

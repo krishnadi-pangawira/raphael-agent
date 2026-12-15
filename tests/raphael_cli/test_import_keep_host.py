@@ -93,7 +93,7 @@ def _undo_point(dst: Path) -> Path:
 
 
 def _yaml(path: Path) -> dict:
-    import raphael_yaml as yaml
+    import raphael_agent.raphael_yaml as yaml
     return yaml.safe_load(path.read_text())
 
 

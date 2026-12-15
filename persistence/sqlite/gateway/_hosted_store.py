@@ -16,7 +16,7 @@ from typing import Callable, TypeVar
 from persistence import PermanentStoreError, StoreContention
 from persistence.gateway.hosted_rooms import HostedPlacement
 from session_rules.hosted_rooms import _JOURNAL_MODE_LOCK_RETRIES
-from sqlite_support import open_db, read_only_db_uri
+from raphael_agent.sqlite_support import open_db, read_only_db_uri
 
 from .._backend import SQLiteStore
 

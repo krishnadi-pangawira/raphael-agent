@@ -12,7 +12,7 @@ import sqlite3
 
 import pytest
 
-from sqlite_support import is_sqlite_wal_reset_vulnerable
+from raphael_agent.sqlite_support import is_sqlite_wal_reset_vulnerable
 from tests.conftest import _wal_is_usable
 
 

@@ -37,7 +37,7 @@ sys.stdin.read()
 
 
 def _seed(path: Path, *, rows: int = 120) -> Path:
-    from raphael_state import SessionDB
+    from raphael_agent.raphael_state import SessionDB
 
     path.parent.mkdir(parents=True, exist_ok=True)
     db = SessionDB(db_path=path)
@@ -343,7 +343,7 @@ def test_repair_schema_on_a_read_only_handle_refuses(store_pair):
 
 
 def test_integrity_check_claims_and_renews_the_startup_lease_as_the_legacy_check(store_pair, monkeypatch):
-    import raphael_startup_watchdog
+    from raphael_agent import raphael_startup_watchdog
     from persistence.sqlite.admin import _doctor
 
     calls: list[tuple[float, str]] = []

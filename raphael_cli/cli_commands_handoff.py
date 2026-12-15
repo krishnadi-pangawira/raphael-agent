@@ -13,7 +13,7 @@ from raphael_cli.cli_commands_session_tools import _command_arg, _cp, _t
 
 
 def _db_unavailable_line() -> str:
-    from storage_user_copy import format_session_db_unavailable
+    from raphael_agent.storage_user_copy import format_session_db_unavailable
     return f"  {format_session_db_unavailable(details=True)}"
 
 

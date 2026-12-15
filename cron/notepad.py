@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional
 
 from raphael_constants import get_raphael_home
-from raphael_time import now as _raphael_now
+from raphael_agent.raphael_time import now as _raphael_now
 
 # Optional test override. Production resolves the path at transaction time so multiplexed profile
 # ticks (set_raphael_home_override) cannot leak one profile's notepad rows into the import-time home

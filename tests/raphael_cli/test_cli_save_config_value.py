@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 import pytest
 

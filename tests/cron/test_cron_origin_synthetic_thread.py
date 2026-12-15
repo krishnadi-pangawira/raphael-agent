@@ -25,7 +25,7 @@ import json
 from datetime import timedelta
 from unittest.mock import patch
 
-import raphael_time
+from raphael_agent import raphael_time
 from tools.cronjob_tools import _origin_from_env
 
 

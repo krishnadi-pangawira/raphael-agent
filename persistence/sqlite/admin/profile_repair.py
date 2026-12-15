@@ -22,7 +22,7 @@ from persistence.sqlite._state.common import _id_chunks, _placeholders as _sessi
 from persistence import SessionLedgered
 from persistence.conversation.sessions import MAX_TITLE_LENGTH
 from persistence.core.keys import session_key_profile
-from session_retention import emit_session_deleted
+from raphael_agent.session_retention import emit_session_deleted
 from session_rules.route_entries import _session_key_namespace
 
 from .._holder import StoreHolder

@@ -64,7 +64,7 @@ async def test_reset_lineage_lists_once_and_deleting_the_listed_row_deletes_it(r
 @pytest.mark.asyncio
 async def test_legacy_delete_of_either_segment_retires_the_whole_lineage(reset_lineage):
     from gateway.session_ingress_media import native_inputs_root
-    from session_retention import after_sessions_removed
+    from raphael_agent.session_retention import after_sessions_removed
     t = reset_lineage
     store = t.authority.persistence
     removed = store.sessions.delete(t.s0, refuse_guarded=True, media_root=str(native_inputs_root()))

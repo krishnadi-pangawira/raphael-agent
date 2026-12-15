@@ -8,7 +8,7 @@ from threading import Event
 from time import monotonic, sleep
 from types import MethodType
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 
 def _write_plugin(raphael_home: Path) -> None:

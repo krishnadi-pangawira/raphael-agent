@@ -5,7 +5,7 @@ import os
 import shutil
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 import raphael_cli.config as config_mod
 from raphael_cli.config import DEFAULT_CONFIG, load_config, migrate_config, read_raw_config, save_config

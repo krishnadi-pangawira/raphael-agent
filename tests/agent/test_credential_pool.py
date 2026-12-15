@@ -1291,7 +1291,7 @@ def test_custom_endpoint_pool_seeds_from_config(tmp_path, monkeypatch):
 
     # Write config.yaml with a custom_providers entry
     config_path = tmp_path / "raphael" / "config.yaml"
-    import raphael_yaml as yaml
+    import raphael_agent.raphael_yaml as yaml
     config_path.write_text(yaml.safe_dump({
         "custom_providers": [
             {
@@ -1317,7 +1317,7 @@ def test_custom_endpoint_pool_seeds_from_model_config(tmp_path, monkeypatch):
     monkeypatch.setenv("RAPHAEL_HOME", str(tmp_path / "raphael"))
     _write_auth_store(tmp_path, {"version": 1})
 
-    import raphael_yaml as yaml
+    import raphael_agent.raphael_yaml as yaml
     config_path = tmp_path / "raphael" / "config.yaml"
     config_path.write_text(yaml.safe_dump({
         "custom_providers": [

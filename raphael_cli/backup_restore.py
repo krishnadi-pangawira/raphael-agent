@@ -28,7 +28,7 @@ drop_stale_root_modules()
 
 from persistence.core.admin import AdminUnsupported
 from persistence_assembly import open_store_admin
-from sqlite_support import read_only_db_uri
+from raphael_agent.sqlite_support import read_only_db_uri
 from raphael_cli.config_backend import drop_other_access
 from utils import (
     atomic_replace, mkstemp_beside, preserve_file_mode, preserve_file_owner, restore_file_mode,

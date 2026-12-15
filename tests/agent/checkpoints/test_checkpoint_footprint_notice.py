@@ -8,7 +8,7 @@ never invokes. The notice fires only when checkpoints are enabled AND the store 
 
 import os
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_constants import get_raphael_home
 from agent.checkpoints.manager import CheckpointManager

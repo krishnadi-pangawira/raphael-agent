@@ -142,7 +142,7 @@ class CLILoopsMixin:
 
     def _cmd_title(self, cmd_original: str):
         from cli import _cprint
-        from storage_user_copy import format_session_db_unavailable
+        from raphael_agent.storage_user_copy import format_session_db_unavailable
         parts = cmd_original.split(maxsplit=1)
         # The title lives on the conversation's live segment (its compression tip).
         title_id = self._title_session_id()

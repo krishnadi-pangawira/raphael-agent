@@ -1310,12 +1310,12 @@ class TestCronRunHistoryFallback:
     def test_output_doc_timestamps_honor_configured_timezone(
         self, isolated_profiles, monkeypatch, no_session_rows
     ):
-        """The filename stem is written by save_job_output via raphael_time.now()
+        """The filename stem is written by save_job_output via raphael_agent.raphael_time.now()
         — the configured zone. Reading it back must use that zone, not the
         server's (review of #61403: a fixed-offset snapshot was off by hours
         when RAPHAEL_TIMEZONE differs from the server zone)."""
         from zoneinfo import ZoneInfo
-        from raphael_time import _tz_cache
+        from raphael_agent.raphael_time import _tz_cache
 
         job_id = "job-tz"
         home = isolated_profiles["default"]
@@ -1487,7 +1487,7 @@ class TestCronRunHistoryFallback:
         (both profiles configure config.yaml timezones, so a shared env var
         cannot mask the mix-up)."""
         from zoneinfo import ZoneInfo
-        from raphael_time import _tz_cache
+        from raphael_agent.raphael_time import _tz_cache
 
         job_id = "job-owner-tz"
         worker_home = isolated_profiles["worker_alpha"]

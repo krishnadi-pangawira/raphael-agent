@@ -11,7 +11,7 @@ Tokens are single FTS words (``TK`` + alnum) so the test can look every acknowle
 through ``messages`` and through the FTS indexes.
 
 Journal-mode seam: with ``RAPHAEL_E2E_SQLITE_VERSION_PIN`` set, the production version probe
-``sqlite_support.is_sqlite_wal_reset_vulnerable()`` reports that SQLite version instead of the linked one;
+``raphael_agent.sqlite_support.is_sqlite_wal_reset_vulnerable()`` reports that SQLite version instead of the linked one;
 the real range predicate and ``apply_wal_with_fallback`` then decide the journal mode as they would there.
 """
 
@@ -60,7 +60,7 @@ def _apply_sqlite_version_pin() -> None:
     pin = os.environ.get("RAPHAEL_E2E_SQLITE_VERSION_PIN")
     if not pin:
         return
-    import sqlite_support
+    from raphael_agent import sqlite_support
 
     pinned = tuple(int(p) for p in pin.split("."))
     probe = sqlite_support.is_sqlite_wal_reset_vulnerable

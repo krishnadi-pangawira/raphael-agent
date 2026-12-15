@@ -273,7 +273,7 @@ def _make_runner(adapter):
 
 
 async def _run_turn(monkeypatch, tmp_path, *, consumer_cls=None, session_id):
-    import raphael_yaml as yaml
+    import raphael_agent.raphael_yaml as yaml
 
     (tmp_path / "config.yaml").write_text(
         yaml.safe_dump(

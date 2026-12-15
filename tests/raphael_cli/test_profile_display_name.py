@@ -9,7 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli.profiles import (
     create_profile,
@@ -37,7 +37,7 @@ def profile_env(tmp_path, monkeypatch):
 
 def _get_api_profiles(profile_env, monkeypatch) -> list:
     """Rows of a real ``GET /api/profiles`` against the isolated home."""
-    import raphael_state
+    from raphael_agent import raphael_state
     from starlette.testclient import TestClient
     from raphael_cli.web_server import _SESSION_HEADER_NAME, _SESSION_TOKEN, app
     monkeypatch.setattr(raphael_state, "DEFAULT_DB_PATH", profile_env / "state.db")

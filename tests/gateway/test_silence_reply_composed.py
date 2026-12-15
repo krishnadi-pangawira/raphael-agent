@@ -8,7 +8,7 @@ from unittest.mock import MagicMock
 import pytest
 
 import gateway.run as gateway_run
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import run_agent
 from gateway.config import Platform
 from gateway.platforms.event import MessageEvent

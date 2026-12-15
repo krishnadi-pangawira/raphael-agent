@@ -6,7 +6,7 @@ a PATTERN: its own dumps were left behind and another session's could be matched
 
 from __future__ import annotations
 
-from session_retention import remove_session_files
+from raphael_agent.session_retention import remove_session_files
 
 
 def test_remove_session_files_escapes_glob_metacharacters(tmp_path):

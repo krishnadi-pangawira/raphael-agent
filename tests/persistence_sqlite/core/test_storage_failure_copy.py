@@ -9,7 +9,7 @@ import sqlite3
 
 import pytest
 
-from storage_user_copy import describe_storage_failure, storage_failure_details
+from raphael_agent.storage_user_copy import describe_storage_failure, storage_failure_details
 
 
 @pytest.mark.parametrize(

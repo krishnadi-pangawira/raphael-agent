@@ -131,7 +131,7 @@ def _mutate_offline_store(profile, actor, params):
     from fastapi import HTTPException
     from gateway.session_ingress_media import native_inputs_root
     from persistence.authority.runtime import HistoryActor, ImportControl, parse_mutation
-    from session_retention import emit_session_deleted
+    from raphael_agent.session_retention import emit_session_deleted
     from session_rules.imports import validate_import_payload
     from gateway.session_persistence import owner_rule
     from session_rules.legacy_local import login_label
@@ -340,7 +340,7 @@ def _open_session_db_at_path(db_path: Path, *, read_only: bool):
     from raphael_cli.web_routers._common import is_transient_store_error
     from persistence.core.errors import CorruptStoreError, DeclarativeDrift, PersistenceError, StoreReplaced
     from persistence_assembly import open_persistence, open_persistence_reader, open_store_admin, profile_scope
-    from storage_errors import is_malformed_db_error
+    from raphael_agent.storage_errors import is_malformed_db_error
 
     if not read_only:
         return open_persistence(profile_scope(home=db_path.parent))
@@ -490,7 +490,7 @@ def _maybe_auto_archive_for_profile(profile: Optional[str]) -> None:
         if _check_gateway_running(profile_home):
             return
         from persistence_assembly import open_persistence, profile_scope
-        from session_retention import run_auto_archive
+        from raphael_agent.session_retention import run_auto_archive
 
         store = open_persistence(profile_scope(home=profile_home))
         try:

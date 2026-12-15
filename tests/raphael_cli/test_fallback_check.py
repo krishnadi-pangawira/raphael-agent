@@ -8,7 +8,7 @@ import httpx
 import pytest
 from openai import OpenAI
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 from raphael_cli import fallback_check as fc
 
 _KEY = "sk-fbcheck" + "K" * 30

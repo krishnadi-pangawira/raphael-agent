@@ -2,7 +2,7 @@
 import os
 import subprocess
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 
 from raphael_cli import plugins_activation, plugins_cmd

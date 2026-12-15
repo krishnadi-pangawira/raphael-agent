@@ -21,7 +21,7 @@ from pathlib import Path
 
 import pytest
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 _FIXTURE = Path(__file__).parent / "fixtures" / "conformance_surface"
 _ROOT = Path(__file__).resolve().parents[3]

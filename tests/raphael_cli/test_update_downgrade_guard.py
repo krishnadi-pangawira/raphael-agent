@@ -161,7 +161,7 @@ def test_a_runtime_target_whose_state_modules_moved_into_the_package_is_not_refu
 
 
 def test_a_target_whose_ledger_is_only_in_the_backend_schema_is_not_refused(repo, tmp_path, monkeypatch):
-    """A checkout whose state-store modules no longer carry the ledger DDL (a stand-in ``raphael_state.py``
+    """A checkout whose state-store modules no longer carry the ledger DDL (a stand-in ``raphael_agent/raphael_state.py``
     without it) defines the runtime in ``persistence/sqlite/_schema_ddl.py``; the update moves to it."""
     monkeypatch.setattr("raphael_cli.backup._sibling_profile_homes", lambda h: [])
     _git(repo, "checkout", "-q", "-b", "backend-schema")

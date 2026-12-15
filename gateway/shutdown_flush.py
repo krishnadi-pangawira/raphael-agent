@@ -22,7 +22,7 @@ import time
 import uuid
 from pathlib import Path
 from typing import Any, Dict, Optional
-from raphael_dir_acl import make_user_dir
+from raphael_agent.raphael_dir_acl import make_user_dir
 from persistence.core.errors import PersistenceError
 
 logger = logging.getLogger(__name__)

@@ -272,7 +272,7 @@ async def write_mutation(authority, ref, params, editor_servers, *, principal_id
 
             def commit():
                 from gateway.session_ingress_media import native_inputs_root
-                from session_retention import emit_session_deleted
+                from raphael_agent.session_retention import emit_session_deleted
                 outcome = store.runtime.mutate(
                     authority.epoch, **fields, live_guard=guard, history=history,
                     prepared=None if prepared is None else PreparedMutation(
@@ -305,7 +305,7 @@ async def write_mutation(authority, ref, params, editor_servers, *, principal_id
     if operation == 'delete':
         # After the synchronous projections (no yield before retirement), off the loop: the
         # retired-media owner check is a messages-table pass (exact retries repeat it too).
-        from session_retention import collect_retired_media
+        from raphael_agent.session_retention import collect_retired_media
         await asyncio.to_thread(collect_retired_media, store, store.scope.profile_dir)
     return result
 

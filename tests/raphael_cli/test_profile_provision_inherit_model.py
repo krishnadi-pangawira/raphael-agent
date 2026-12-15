@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 
 from raphael_cli.config import DEFAULT_CONFIG, atomic_config_write, read_user_config_raw

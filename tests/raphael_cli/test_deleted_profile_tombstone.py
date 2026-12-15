@@ -31,7 +31,7 @@ from raphael_constants import (
     reset_raphael_home_override,
     set_raphael_home_override,
 )
-from raphael_logging import setup_logging
+from raphael_agent.raphael_logging import setup_logging
 
 
 @pytest.fixture()
@@ -473,7 +473,7 @@ class TestMkdirBoundaryNeverRecreatesNamedHome:
 class TestMkdirBoundaryElevatedGrantSelection:
     @pytest.fixture()
     def granted(self, monkeypatch):
-        import raphael_dir_acl
+        from raphael_agent import raphael_dir_acl
 
         calls = []
         monkeypatch.setattr(raphael_dir_acl, "process_is_elevated", lambda: True)
@@ -483,7 +483,7 @@ class TestMkdirBoundaryElevatedGrantSelection:
 
     @staticmethod
     def _forget_creation(granted):
-        import raphael_dir_acl
+        from raphael_agent import raphael_dir_acl
 
         granted.clear()
         raphael_dir_acl._granted.clear()

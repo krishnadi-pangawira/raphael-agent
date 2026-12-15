@@ -45,7 +45,7 @@ def _wire_common(main_mod, monkeypatch):
     monkeypatch.setitem(sys.modules, "uvicorn", types.SimpleNamespace())
     monkeypatch.setitem(
         sys.modules,
-        "raphael_logging",
+        "raphael_agent.raphael_logging",
         types.SimpleNamespace(setup_logging=lambda **_k: None),
     )
     monkeypatch.setitem(

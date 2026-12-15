@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli.plugin_validate import validate_plugin_dir
 from raphael_cli.plugin_validate_desktop import desktop_surface_hits, is_desktop_surface

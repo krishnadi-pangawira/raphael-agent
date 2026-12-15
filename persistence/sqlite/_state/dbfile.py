@@ -28,10 +28,10 @@ from persistence.sqlite._state.common import (
     FTS_REBUILD_DEFERRAL_KEY, path_is_under, stat_db_file_identity as _stat_db_file_identity
 )
 from persistence.sqlite._state.lockguard import own_descriptors
-from sqlite_support import is_zeroed_sqlite_file
+from raphael_agent.sqlite_support import is_zeroed_sqlite_file
 
 # Tests pin the "raphael_state" logger name.
-logger = logging.getLogger("raphael_state")
+logger = logging.getLogger("raphael_agent.raphael_state")
 
 
 def _prepare_connection_retirement():

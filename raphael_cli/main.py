@@ -66,7 +66,7 @@ def _argv_is_gateway_run(argv: list) -> bool:
 
 if _argv_is_gateway_run(sys.argv[1:]):
     try:
-        from raphael_startup_watchdog import arm_startup_watchdog as _arm_sw
+        from raphael_agent.raphael_startup_watchdog import arm_startup_watchdog as _arm_sw
 
         _arm_sw()
         del _arm_sw
@@ -586,7 +586,7 @@ if server_process_argv(sys.argv[1:]):
 # Centralized file logging for every subcommand (agent.log + errors.log).
 # Dashboard entrypoints use GUI mode so gui.log captures pre-dispatch failures.
 try:
-    from raphael_logging import setup_logging as _setup_logging
+    from raphael_agent.raphael_logging import setup_logging as _setup_logging
 
     _setup_logging(
         mode=(
@@ -2361,7 +2361,7 @@ def _dashboard_prepare_runtime(args, headless_backend) -> bool:
     # Attach gui.log early so dashboard startup/build failures are captured in
     # the same logs directory as every other Raphael surface.
     try:
-        from raphael_logging import setup_logging as _setup_logging_gui
+        from raphael_agent.raphael_logging import setup_logging as _setup_logging_gui
         _setup_logging_gui(mode="gui")
     except Exception:
         pass

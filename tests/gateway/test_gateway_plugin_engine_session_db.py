@@ -1,4 +1,4 @@
-"""The gateway binds a plugin context engine as main did: ``session_db`` is the deprecated ``raphael_state.SessionDB``
+"""The gateway binds a plugin context engine as main did: ``session_db`` is the deprecated ``raphael_agent.raphael_state.SessionDB``
 on the session's profile store, on a cold ``/compress`` and on session hygiene's rebind, plus the store itself as
 ``persistence`` when the engine's bind names that keyword; the ``SessionDB`` closes when the compress ends or the
 hygiene agent closes."""
@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 import pytest
 
-import raphael_state
+from raphael_agent import raphael_state
 from agent.context_engine import ContextEngine
 from gateway.run import GatewayRunner
 from persistence_assembly import open_persistence, profile_scope

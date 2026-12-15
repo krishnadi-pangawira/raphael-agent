@@ -15,7 +15,7 @@ to be older than the cutoff:
 * ``started_at`` alone would sweep a long-lived session that is still
   actively producing messages.
 
-The startup auto-maintenance pass (``session_retention.run_auto_prune_and_vacuum``) runs the
+The startup auto-maintenance pass (``raphael_agent.session_retention.run_auto_prune_and_vacuum``) runs the
 store's prune and this sweep under the store's auto-maintenance lock.
 """
 
@@ -25,7 +25,7 @@ import time
 
 import pytest
 
-import session_retention
+from raphael_agent import session_retention
 from persistence.sqlite.conversation._store.messages import append_message
 from persistence.sqlite.conversation._store.sessions import (
     create_session, end_session, get_session, set_session_pinned,

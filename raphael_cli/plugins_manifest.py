@@ -18,7 +18,7 @@ from utils import fast_safe_load
 from raphael_cli.plugin_capabilities import parse_declared_capabilities as _parse_declared_capabilities
 
 try:
-    import raphael_yaml as yaml
+    import raphael_agent.raphael_yaml as yaml
 except ImportError:  # pragma: no cover – yaml is optional at import time
     yaml = None  # type: ignore[assignment]
 

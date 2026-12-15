@@ -5,7 +5,7 @@ import itertools
 import json
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 
 SYNTHETIC = "SYNTHETIC_MCP_BEARER_NOT_A_SECRET_123456"

@@ -527,7 +527,7 @@ def test_real_fixture_plugins_thread_prompt_in_registration_order(
     import os
     from pathlib import Path
 
-    import raphael_yaml as yaml
+    import raphael_agent.raphael_yaml as yaml
 
     raphael_home = Path(os.environ["RAPHAEL_HOME"])
     plugin_dir = raphael_home / "plugins" / "stt_vocab"

@@ -6,7 +6,7 @@ import os
 from unittest.mock import patch
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli.config import migrate_config
 from raphael_cli.doctor_config import collect_relay_plugin_cutover_findings

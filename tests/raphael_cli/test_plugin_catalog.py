@@ -8,7 +8,7 @@ import os
 
 import pytest
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli import plugin_catalog as pc
 

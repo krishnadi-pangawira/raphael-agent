@@ -30,7 +30,7 @@ from persistence.authority.coordination import (
     RecordedOwner,
 )
 from persistence.authority.subagents import SubagentLimits, SubagentRecovery
-from process_identity import holder_process_is_dead
+from raphael_agent.process_identity import holder_process_is_dead
 
 from .._backend import SQLiteStore, register_repository, translated
 from ..conversation._store.compression import _session_turn_lease_key_on_conn
@@ -41,7 +41,7 @@ from .subagents import KEEP_WAITING_UNITS_SQL, SubagentLedgerVerbs, recover_suba
 __all__ = ["SQLiteCoordinationRepository"]
 
 # The log records keep main's logger names: the store's and the delegation tool's.
-logger = logging.getLogger("raphael_state")
+logger = logging.getLogger("raphael_agent.raphael_state")
 _delegation_logger = logging.getLogger("tools.async_delegation")
 
 # What the compression-lock writes log and answer as their empty value: a store failure (translated) or a torn-down

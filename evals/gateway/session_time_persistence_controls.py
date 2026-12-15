@@ -18,7 +18,7 @@ for key in list(os.environ):
         os.environ.pop(key, None)
 os.environ.update(HOME=str(home), RAPHAEL_HOME=str(home / ".raphael"), SESSION_IDLE_MINUTES="1", SESSION_RESET_HOUR="0")
 sys.path.insert(0, str(repo))
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 from gateway.config import load_gateway_config, GatewayConfig, Platform
 from gateway.session import SessionStore, SessionSource
 from gateway.run import GatewayRunner

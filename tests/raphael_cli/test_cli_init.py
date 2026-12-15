@@ -535,7 +535,7 @@ class TestRootLevelProviderOverride:
 
     def test_model_provider_wins_over_root_provider(self, tmp_path, monkeypatch):
         """model.provider takes priority — root-level provider is only a fallback."""
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
 
         raphael_home = tmp_path / ".raphael"
         raphael_home.mkdir()
@@ -558,7 +558,7 @@ class TestRootLevelProviderOverride:
 
     def test_root_provider_used_as_fallback_when_model_provider_missing(self, tmp_path, monkeypatch):
         """Legacy root-level provider still populates model.provider in the CLI loader."""
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
 
         raphael_home = tmp_path / ".raphael"
         raphael_home.mkdir()
@@ -581,7 +581,7 @@ class TestRootLevelProviderOverride:
 
     def test_root_base_url_used_as_fallback_when_model_base_url_missing(self, tmp_path, monkeypatch):
         """Legacy root-level base_url still populates model.base_url in the CLI loader."""
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
 
         raphael_home = tmp_path / ".raphael"
         raphael_home.mkdir()
@@ -603,7 +603,7 @@ class TestRootLevelProviderOverride:
 
     def test_terminal_vercel_runtime_bridged_to_env(self, tmp_path, monkeypatch):
         """Classic CLI must expose terminal.vercel_runtime to terminal_tool.py."""
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
 
         raphael_home = tmp_path / ".raphael"
         raphael_home.mkdir()
@@ -755,7 +755,7 @@ class TestRootLevelProviderOverride:
         import os
         from unittest.mock import patch
 
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
         from raphael_cli import config_providers
         from raphael_cli.config import load_config, save_config
 

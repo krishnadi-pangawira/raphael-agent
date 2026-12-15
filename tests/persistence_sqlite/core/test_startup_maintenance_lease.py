@@ -9,12 +9,12 @@ from __future__ import annotations
 
 import time
 
-import raphael_startup_watchdog as sw
+import raphael_agent.raphael_startup_watchdog as sw
 from persistence.housekeeping.maintenance import PruneResult
 from persistence.sqlite import _registry
 from persistence.sqlite.admin import SQLiteStoreAdmin
 from persistence.sqlite.housekeeping.maintenance import SQLiteSessionMaintenance
-from session_retention import run_auto_archive, run_auto_prune_and_vacuum
+from raphael_agent.session_retention import run_auto_archive, run_auto_prune_and_vacuum
 from tests.persistence_sqlite.core._lent_store import lent_store
 
 MEDIA_ROOT = "/nonexistent/native-inputs"

@@ -4,7 +4,7 @@ installer-owned install-metadata ``catalog`` record; the install endpoint has no
 from __future__ import annotations
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli import plugin_catalog as pc_cat
 

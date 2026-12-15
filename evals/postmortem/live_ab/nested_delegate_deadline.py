@@ -10,7 +10,7 @@ sys.path.insert(0, root)
 # run takes ~1.5 min instead of 8. The fix exempts delegate_task from this deadline entirely, so the shortened
 # value is exactly what main will hit.
 import shutil, tempfile
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 home = tempfile.mkdtemp(prefix="dl_home_"); os.environ["RAPHAEL_HOME"] = home
 real_home = os.environ.get("RAPHAEL_HOME_SOURCE", os.path.expanduser("~/.raphael"))  # credentials are copied from here into a temp home
 shutil.copy(f"{real_home}/auth.json", f"{home}/auth.json")

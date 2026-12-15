@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone, UTC
 from pathlib import Path
 from typing import Any, Callable, Iterable, NamedTuple, Optional
-from raphael_dir_acl import make_user_dir
+from raphael_agent.raphael_dir_acl import make_user_dir
 
 from gateway.status_inline_source import (
     command_line_runs_inline_source,
@@ -776,7 +776,7 @@ def _record_argv() -> list[str]:
 
 
 def _build_pid_record() -> dict:
-    from process_identity import pid_namespace_id  # ``pid`` is relative to its PID namespace (#123081)
+    from raphael_agent.process_identity import pid_namespace_id  # ``pid`` is relative to its PID namespace (#123081)
     return {
         "pid": os.getpid(), "kind": _GATEWAY_KIND, "argv": _record_argv(),
         "start_time": _get_process_start_time(os.getpid()),

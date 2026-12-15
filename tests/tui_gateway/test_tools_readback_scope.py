@@ -10,7 +10,7 @@ session's own profile would build with; the launch profile's session still sees 
 
 from __future__ import annotations
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 
 from tui_gateway import server

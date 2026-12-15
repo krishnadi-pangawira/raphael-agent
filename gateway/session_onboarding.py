@@ -230,7 +230,7 @@ def _discard_unfinished_runs(db, stored_ids, discards, *, persistence=None):
     ``replaced`` so it is never resumed. *persistence* is the storage interface handle the delete runs on."""
     from agent.onboarding_record import delete_chat
     from gateway.session_ingress_media import native_inputs_root
-    from session_retention import after_sessions_removed
+    from raphael_agent.session_retention import after_sessions_removed
     home = persistence.scope.profile_dir
     sessions_dir = home / 'sessions'
     deleted = []

@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any, Callable, Optional, Sequence
 
 from session_rules.session_ids import is_known_session_id  # every minted id shape: sentinel for schema-less rows
-from sqlite_support import is_sqlite_wal_reset_vulnerable as _wal_reset_vulnerable
+from raphael_agent.sqlite_support import is_sqlite_wal_reset_vulnerable as _wal_reset_vulnerable
 
 from ._recovery import (
     _AUXILIARY_TABLE_SCHEMAS, _AUXILIARY_TABLES, _CANONICAL_TABLES, _DANGLING_TOOL_PIN, _count_rows,

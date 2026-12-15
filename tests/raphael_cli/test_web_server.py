@@ -20,7 +20,7 @@ from tests.fixtures.storage_holder import drift_probe_seam, holder_type, raw_hol
 from tests.fixtures.storage_read import session_row, transcript_rows
 from tests.fixtures.storage_seed import seed_messages, seed_session
 from tests.gateway.fixtures.storage_handles import close_storage_handles, storage_handle
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli.config import (
     reload_env,
@@ -1821,7 +1821,7 @@ CONFIG_SCHEMA = ProviderConfigSchema(
         secret by the time Save sees it. Migrating it would duplicate the
         user's secret into a second env var they never asked for.
         """
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
 
         from raphael_cli.config import get_config_path, get_env_value
 

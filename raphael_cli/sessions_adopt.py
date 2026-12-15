@@ -98,8 +98,8 @@ def _refusal(exc) -> str:
 def _unreadable_store(exc: Exception, store: str) -> str:
     """One line for a store adopt cannot read: what is wrong and what to run. Adopt opens the store
     read-only, so it neither upgrades a store from an older release nor waits out another writer."""
-    from sqlite_support import schema_not_built
-    from storage_errors import is_lock_contention
+    from raphael_agent.sqlite_support import schema_not_built
+    from raphael_agent.storage_errors import is_lock_contention
 
     if is_lock_contention(exc):
         return f'Error: {store} is locked by another program. Close that program, then run this command again.'

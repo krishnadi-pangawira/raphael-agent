@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 
 @pytest.mark.platforms("posix")

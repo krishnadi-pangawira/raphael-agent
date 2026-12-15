@@ -6,7 +6,7 @@ from aiohttp import web
 from aiohttp.test_utils import TestClient, TestServer
 
 from gateway.session_ingress_media import native_inputs_root
-from session_retention import after_sessions_removed
+from raphael_agent.session_retention import after_sessions_removed
 
 
 @pytest.mark.asyncio

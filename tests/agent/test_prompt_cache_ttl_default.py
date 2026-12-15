@@ -5,7 +5,7 @@ pause over five minutes; a machine-paced one (cron, subagent, the API server, th
 
 from pathlib import Path
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 
 from agent.prompt_caching import AUTO_CACHE_TTL, auto_cache_ttl_for_source

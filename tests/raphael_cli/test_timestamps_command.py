@@ -12,7 +12,7 @@ import sys
 import time
 from datetime import datetime
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli.cli_commands_mixin import CLICommandsMixin
 

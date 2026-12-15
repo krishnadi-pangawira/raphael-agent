@@ -425,8 +425,8 @@ def _db_flush_failed(agent, e: Exception, batch_rows: list[dict[str, Any]], adop
     # explanation names the real cause.
     from agent.agent_init_session import agent_interface
     from persistence import CompressionClosed, StoreQuarantined, StoreReplaced
-    from session_rescue import divert_session_transcript_jsonl
-    from storage_errors import classify_persistence_error
+    from raphael_agent.session_rescue import divert_session_transcript_jsonl
+    from raphael_agent.storage_errors import classify_persistence_error
     agent._last_persistence_error_cause = classify_persistence_error(e)
     if agent._last_persistence_error_cause == "session_row_missing":
         # The session row was removed under this live agent (`raphael sessions delete`, the Desktop/web

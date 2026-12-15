@@ -22,7 +22,7 @@ import threading
 from pathlib import Path
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 
 A2A_CLIENT_TOOLS = {

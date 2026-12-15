@@ -18,7 +18,7 @@ import asyncio
 import dataclasses
 from pathlib import Path
 
-from storage_user_copy import error_type_name
+from raphael_agent.storage_user_copy import error_type_name
 from persistence.core.errors import AuthorityRefusal
 
 _CALLS = {

@@ -28,7 +28,7 @@ class TestUserConfigMerge:
     user didn't override)."""
 
     def test_existing_user_config_without_key_gets_default(self, tmp_path, monkeypatch):
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
 
         home = tmp_path / ".raphael"
         home.mkdir()

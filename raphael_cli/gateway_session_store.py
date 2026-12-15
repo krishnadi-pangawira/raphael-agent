@@ -600,7 +600,7 @@ class SurfaceLabelReader:
 
     def assert_resume_safe(self, session_id, max_messages=None, *, tip_only=False):
         if max_messages is None:
-            from storage_limits import resolved_max_resume_messages
+            from raphael_agent.storage_limits import resolved_max_resume_messages
             max_messages = resolved_max_resume_messages()
         return self.persistence.messages.assert_resume_safe(session_id, max_messages=max_messages, tip_only=tip_only)
 

@@ -248,10 +248,10 @@ async def test_start_gateway_replace_reaps_old_gateway_children_posix(
     monkeypatch.setattr("time.sleep", lambda _: None)
     monkeypatch.setattr("tools.skills_sync.sync_skills", lambda quiet=True: None)
     monkeypatch.setattr(
-        "raphael_logging.setup_logging", lambda raphael_home, mode: tmp_path
+        "raphael_agent.raphael_logging.setup_logging", lambda raphael_home, mode: tmp_path
     )
     monkeypatch.setattr(
-        "raphael_logging._add_rotating_handler", lambda *args, **kwargs: None
+        "raphael_agent.raphael_logging._add_rotating_handler", lambda *args, **kwargs: None
     )
     monkeypatch.setattr("gateway.run.GatewayRunner", _CleanExitRunner)
 

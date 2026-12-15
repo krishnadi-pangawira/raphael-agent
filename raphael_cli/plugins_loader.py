@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable, Dict, List, Mapping, Optional, Union
 
 from raphael_constants import get_raphael_home, reset_raphael_home_override, set_raphael_home_override
-from registration_lifecycle import replacement_coordinator
+from raphael_agent.registration_lifecycle import replacement_coordinator
 from raphael_cli.plugins_discovery import ENTRY_POINTS_GROUP, _select_entry_point_group
 from raphael_cli.plugins_manifest import PluginManifest, manifest_key, portable_mcp_server_name, validate_config_schema
 from raphael_cli.plugins_state import _plugin_settings_entry

@@ -16,7 +16,7 @@ import os
 from dataclasses import asdict, dataclass, fields
 from typing import Any, Optional
 
-from raphael_time import safe_strftime
+from raphael_agent.raphael_time import safe_strftime
 
 logger = logging.getLogger(__name__)
 

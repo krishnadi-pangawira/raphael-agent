@@ -10,7 +10,7 @@ import time
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli.plugins import PluginContext, PluginManager, PluginManifest
 from tui_gateway import server

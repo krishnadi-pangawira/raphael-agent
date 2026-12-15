@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-import raphael_dir_acl
+from raphael_agent import raphael_dir_acl
 
 
 @pytest.mark.platforms("posix")
@@ -107,7 +107,7 @@ def test_make_user_dir_refuses_an_existing_leaf_that_is_a_link(elevated_windows,
     (home / "cache").mkdir()
     planted = home / "cache" / "images"
     planted.symlink_to(outside, target_is_directory=True)
-    with caplog.at_level("WARNING", logger="raphael_dir_acl"):
+    with caplog.at_level("WARNING", logger="raphael_agent.raphael_dir_acl"):
         raphael_dir_acl.make_user_dir(planted, parents=True, exist_ok=True)
         raphael_dir_acl.make_user_dir(planted, parents=True, exist_ok=True)
     assert touched == []

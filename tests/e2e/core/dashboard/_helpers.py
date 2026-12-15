@@ -28,7 +28,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 import httpx
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from tests.fakes.fake_llm_provider import FakeLLMServer
 

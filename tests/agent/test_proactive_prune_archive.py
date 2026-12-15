@@ -121,7 +121,7 @@ def test_the_first_turn_is_never_shortened(home):
 def test_pruned_archive_follows_its_session(home):
     """Referenced archives survive the age sweep; deleting the session retires them."""
     from persistence.conversation.sessions import NewSession
-    from session_retention import after_sessions_removed
+    from raphael_agent.session_retention import after_sessions_removed
 
     db = open_persistence(profile_scope(home=home), eager=True)
     try:

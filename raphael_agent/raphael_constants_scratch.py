@@ -21,7 +21,7 @@ import time
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
-import raphael_constants_scratch_stuck as stuck
+import raphael_agent.raphael_constants_scratch_stuck as stuck
 
 logger = logging.getLogger(__name__)
 

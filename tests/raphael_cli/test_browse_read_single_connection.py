@@ -78,7 +78,7 @@ def _corrupt(home: Path) -> Path:
 @pytest.mark.parametrize("make, status", [(_lagging, None), (_corrupt, 503)])
 def test_browse_leaves_the_process_init_error_alone(tmp_path, make, status, request):
     """A browse reports its own failure in its 503; the process's session-history notice stays the owner's."""
-    import storage_user_copy
+    from raphael_agent import storage_user_copy
 
     home = tmp_path / "profiles" / "scribe"
     home.mkdir(parents=True)

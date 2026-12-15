@@ -1,4 +1,4 @@
-"""A plugin context engine binds the deprecated ``raphael_state.SessionDB`` over the agent's profile, the object main
+"""A plugin context engine binds the deprecated ``raphael_agent.raphael_state.SessionDB`` over the agent's profile, the object main
 handed it as ``session_db``, and gets the agent's store as ``persistence`` in each hook that accepts that keyword; the
 built-in compressor keeps the agent's store handle."""
 
@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import pytest
 
-import raphael_state
+from raphael_agent import raphael_state
 from agent.context_engine import ContextEngine
 from agent.conversation_compression import _adopt_live_compression_child
 from persistence_assembly import open_persistence, profile_scope

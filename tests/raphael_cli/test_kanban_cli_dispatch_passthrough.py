@@ -24,7 +24,7 @@ def isolated_kanban_home(monkeypatch):
     os.makedirs(os.path.join(test_home, "profiles", "default"), exist_ok=True)
     monkeypatch.setenv("RAPHAEL_HOME", test_home)
     for mod in list(sys.modules.keys()):
-        if mod.startswith("raphael_cli") or mod.startswith("raphael_state") or mod == "raphael_constants":
+        if mod.startswith("raphael_cli") or mod.startswith("raphael_agent.raphael_state") or mod == "raphael_constants":
             del sys.modules[mod]
     yield test_home
 

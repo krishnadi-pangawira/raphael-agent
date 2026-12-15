@@ -438,7 +438,7 @@ def _pnpm_graph(source):
 def test_selected_child_builds_and_finalizes_under_parent_lock(completion):
     from raphael_cli.config_defaults import DEFAULT_CONFIG
     from raphael_cli.update_lock import UpdateLock
-    import raphael_yaml
+    from raphael_agent import raphael_yaml
 
     source, home, request, context, result, run = completion
     node = _pnpm_graph(source)
@@ -486,7 +486,7 @@ def test_real_compiler_failure_is_owed_build_and_completion_continues(completion
     and the fleet restart still run, the exit is 0, and the tail stays pending until it builds."""
     from raphael_cli.config_defaults import DEFAULT_CONFIG
     from raphael_cli.venv_sync import completion_pending_path
-    import raphael_yaml
+    from raphael_agent import raphael_yaml
 
     source, home, request, context, result, run = completion
     _pnpm_graph(source)

@@ -278,7 +278,7 @@ class TestEmailConnectClassification:
 
 def _set_attention_after(value) -> None:
     """Write ``agent.reconnect_attention_after`` into the test's isolated RAPHAEL_HOME config."""
-    import raphael_yaml as yaml
+    import raphael_agent.raphael_yaml as yaml
     from raphael_constants import get_raphael_home
     (get_raphael_home() / "config.yaml").write_text(
         yaml.safe_dump({"agent": {"reconnect_attention_after": value}}), encoding="utf-8")

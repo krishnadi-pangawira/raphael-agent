@@ -329,7 +329,7 @@ class TestConfigPathTraversal:
     """terminal.credential_files in config.yaml must also reject traversal."""
 
     def _write_config(self, raphael_home: Path, cred_files: list):
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
         config_path = raphael_home / "config.yaml"
         config_path.write_text(yaml.safe_dump({"terminal": {"credential_files": cred_files}}))
 

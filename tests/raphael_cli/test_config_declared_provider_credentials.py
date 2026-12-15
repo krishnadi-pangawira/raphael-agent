@@ -13,7 +13,7 @@ import json
 import sys
 from unittest.mock import MagicMock
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 
 from agent import auxiliary_client as aux

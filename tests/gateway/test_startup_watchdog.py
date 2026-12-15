@@ -20,8 +20,8 @@ from pathlib import Path
 import pytest
 
 
-import raphael_startup_watchdog as sw
-from raphael_startup_watchdog import (
+import raphael_agent.raphael_startup_watchdog as sw
+from raphael_agent.raphael_startup_watchdog import (
     SERVICE_RESTART_EXIT_CODE,
     StartupWatchdogHandle,
     arm_startup_watchdog,

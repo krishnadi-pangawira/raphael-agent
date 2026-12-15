@@ -17,7 +17,7 @@ from persistence.authority.coordination import (
     OBLIGATION_RETENTION_SECONDS, OBLIGATION_STALE_AFTER_SECONDS, ClaimedObligation, FailedObligationRow, OwnerStamp,
     RecordedOwner, RetryCandidate, RetryDue, flood_not_before, is_flood_error,
 )
-from sqlite_support import add_column_if_missing
+from raphael_agent.sqlite_support import add_column_if_missing
 
 from .._backend import translated
 

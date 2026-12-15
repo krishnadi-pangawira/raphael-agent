@@ -87,7 +87,7 @@ def test_the_tree_probe_reads_the_checkout_on_disk(tmp_path):
 
 
 def test_the_tree_probe_reads_the_backend_schema(tmp_path):
-    """A checkout whose ledger DDL lives in ``persistence/sqlite/_schema_ddl.py`` beside a ``raphael_state.py``
+    """A checkout whose ledger DDL lives in ``persistence/sqlite/_schema_ddl.py`` beside a ``raphael_agent/raphael_state.py``
     stand-in without it has the runtime; the same checkout before the ledger does not."""
     (tmp_path / "raphael_state.py").write_text("from persistence_assembly import open_persistence\n")
     schema = tmp_path / "persistence" / "sqlite" / "_schema_ddl.py"

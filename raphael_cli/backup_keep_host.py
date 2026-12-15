@@ -258,7 +258,7 @@ def messaging_off(cfg: dict[str, Any], env_text: str,
 
 
 def _yaml_map(raw: bytes, what: str) -> dict[str, Any]:
-    import raphael_yaml as yaml
+    import raphael_agent.raphael_yaml as yaml
     text = raw.decode("utf-8-sig")
     data = yaml.safe_load(text) if text.strip() else None  # config-reader: ok — raw keep-host merge of one file
     if data is not None and not isinstance(data, dict):
@@ -457,7 +457,7 @@ class KeepHostImport:
     def publish(self, zf: zipfile.ZipFile, member: str, parts: tuple[str, ...], target: Path,
                 mode: Optional[int]) -> bool:
         """Write a host-owned member merged with the destination's copy; False for any other member."""
-        from raphael_yaml import YAMLError
+        from raphael_agent.raphael_yaml import YAMLError
         if parts == ("config.yaml",):
             handler = partial(_publish_config, policy=self)
         elif self.messaging_off and _home_parts(parts) == ("config.yaml",):
@@ -567,7 +567,7 @@ class KeepHostImport:
     def _clear_absent_host_files(self) -> list[str]:
         """A host file the archive does not carry keeps only its host-owned part."""
         from raphael_cli.config import _env_write_lock, atomic_config_replace
-        from raphael_yaml import YAMLError
+        from raphael_agent.raphael_yaml import YAMLError
         from utils import atomic_write_text
         config, env = self.root / "config.yaml", self.root / ".env"
         steps = [(f"profiles/{name}/auth.json", self.root / "profiles" / name / "auth.json")

@@ -328,7 +328,7 @@ def managed() -> bool:
 def decide(enable: bool, home: Optional[Path] = None) -> bool:
     """Persist the user's answer as an explicit ``sessions.auto_prune``; ends the prompt for good.
     False when the save failed or did not take effect (an administrator-managed value wins)."""
-    import raphael_yaml as yaml
+    import raphael_agent.raphael_yaml as yaml
     from raphael_cli.config_backend import ConfigWriteError, write_config_key
     from raphael_constants import mkdir_under_raphael_home
     if managed():

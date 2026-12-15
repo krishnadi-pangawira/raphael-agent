@@ -36,7 +36,7 @@ import threading
 from typing import Optional
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 import agent.auxiliary_client as aux
 

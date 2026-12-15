@@ -4,7 +4,7 @@ the onboarding run a deleted chat ends first (moved out of test_tui_gateway_serv
 from pathlib import Path
 
 import persistence_assembly
-import session_retention
+from raphael_agent import session_retention
 from persistence.conversation.sessions import NewSession
 from persistence_assembly import open_persistence, profile_scope
 from tui_gateway import server

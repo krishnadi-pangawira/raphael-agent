@@ -134,7 +134,7 @@ def test_transform_tool_result_runs_after_post_tool_call(monkeypatch):
 
 def test_transform_tool_result_integration_with_real_plugin(monkeypatch, tmp_path):
     """End-to-end: load a real plugin from RAPHAEL_HOME and verify it rewrites results."""
-    import raphael_yaml as yaml
+    import raphael_agent.raphael_yaml as yaml
 
     raphael_home = Path(os.environ["RAPHAEL_HOME"])
     plugins_dir = raphael_home / "plugins"

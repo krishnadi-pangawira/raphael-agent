@@ -398,7 +398,7 @@ because every Raphael process has the DB open. Look for that line in
 `~/.raphael/logs/errors.log` next to the `database is locked` failure.
 
 Lock contention is recognised by SQLite result code (`SQLITE_BUSY` /
-`SQLITE_LOCKED`, `storage_errors.is_sqlite_lock_error`), not by message
+`SQLITE_LOCKED`, `raphael_agent.storage_errors.is_sqlite_lock_error`), not by message
 text. In rollback-journal (`delete`) mode a lock lost inside FTS5's table
 constructor arrives as `SQLITE_BUSY` with the text `vtable constructor failed:
 messages_fts`; it is treated like `database is locked`. Opening a writable

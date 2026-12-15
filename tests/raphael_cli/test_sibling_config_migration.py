@@ -10,7 +10,7 @@ These tests use REAL config files on disk and the REAL migration pipeline —
 only the profile-root location is pointed at tmp_path.
 """
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 from pathlib import Path
 
 from raphael_cli import update_cmd

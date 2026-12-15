@@ -12,7 +12,7 @@ import logging
 import pytest
 
 import raphael_cli.web_server as ws_mod
-import raphael_logging
+from raphael_agent import raphael_logging
 from raphael_cli.web_server_lifecycle import build_listener_server
 from raphael_constants import reset_raphael_home_override, set_raphael_home_override
 

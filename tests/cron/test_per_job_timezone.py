@@ -21,7 +21,7 @@ import pytest
 
 pytest.importorskip("croniter")
 
-import raphael_time
+from raphael_agent import raphael_time
 from cron import jobs
 
 LA = ZoneInfo("America/Los_Angeles")

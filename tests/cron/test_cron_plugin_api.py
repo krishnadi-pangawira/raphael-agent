@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 from agent.secret_scope import current_secret_scope, get_secret, reset_secret_scope, set_secret_scope
 from cron import jobs
 from cron.execution_identity import enter_cron_execution, exit_cron_execution
@@ -300,7 +300,7 @@ def test_unknown_job_and_no_cron_run_answer_none():
 
 def test_a_hosted_activity_cannot_target_another_profile(target, registered):
     from agent.runtime_scope import bind_state
-    from raphael_scope import Principal, Scope, ScopeSwitchRefused
+    from raphael_agent.raphael_scope import Principal, Scope, ScopeSwitchRefused
 
     with bind_state(Scope("acme", "agent-7", Principal("u1"), owner=Principal("u1"), can_administer=True)):
         with pytest.raises(ScopeSwitchRefused):

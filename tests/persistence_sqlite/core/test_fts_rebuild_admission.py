@@ -451,7 +451,7 @@ class TestNonContentionErrnoFailsFast:
             raise OSError(errno.ENOTSUP, "no locks on this fs")
 
         monkeypatch.setattr(fcntl, "flock", _flock)
-        with caplog.at_level(logging.INFO, logger="raphael_state"):
+        with caplog.at_level(logging.INFO, logger="raphael_agent.raphael_state"):
             with state_common.fts_rebuild_admission(
                 tmp_path / "state.db"
             ) as admitted:

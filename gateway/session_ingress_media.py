@@ -18,7 +18,7 @@ import sqlite3
 import stat
 import tempfile
 import threading
-from raphael_dir_acl import make_user_dir
+from raphael_agent.raphael_dir_acl import make_user_dir
 
 from persistence.authority.vocabulary import ADMITTED_REQUEST_CONFLICT
 from persistence.core.errors import AuthorityRefusal

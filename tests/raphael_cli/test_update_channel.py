@@ -43,7 +43,7 @@ def _config_for(root: Path, channel: str) -> dict:
 
 def test_dynamic_channel_parser_and_per_install_round_trip(tmp_path, monkeypatch):
     import argparse
-    import raphael_yaml as yaml
+    import raphael_agent.raphael_yaml as yaml
     from raphael_cli.subcommands.update import build_update_parser
 
     monkeypatch.setenv("RAPHAEL_HOME", str(tmp_path / "home"))
@@ -156,7 +156,7 @@ class TestSetChannel:
 
     @pytest.mark.parametrize("channel", ["stable", "canary", "main"])
     def test_set_resolve_round_trip(self, tmp_path, monkeypatch, channel):
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
 
         home = self._home(tmp_path, monkeypatch)
         root = tmp_path / "install"
@@ -277,7 +277,7 @@ class TestSetChannelCLI:
     def test_metadata_commands_precede_managed_refusal_and_write_once(
         self, tmp_path, monkeypatch, capsys
     ):
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
         import utils
         from raphael_cli import config, main
 

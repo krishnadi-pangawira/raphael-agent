@@ -1036,7 +1036,7 @@ def _recover_turn_exception(sid: str, session: dict, st: _TurnRun, e: BaseExcept
     """Except-path of the turn: crash log, history restore, terminal error frame."""
     import traceback
 
-    from storage_user_copy import error_type_name
+    from raphael_agent.storage_user_copy import error_type_name
     with contextlib.suppress(Exception):
         os.makedirs(os.path.dirname(_CRASH_LOG), exist_ok=True)
         with open(_CRASH_LOG, "a", encoding="utf-8") as f:

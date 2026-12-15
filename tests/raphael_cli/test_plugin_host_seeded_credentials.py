@@ -4,7 +4,7 @@ ambient token it declares, exactly as it would in-process."""
 import os
 import sys
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 
 from raphael_cli import plugins as plugins_mod

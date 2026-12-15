@@ -5,7 +5,7 @@ import json
 import threading
 from unittest.mock import MagicMock, patch
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 
 

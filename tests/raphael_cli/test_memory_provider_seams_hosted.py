@@ -6,7 +6,7 @@ import contextlib
 import json
 import os
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 
 from raphael_cli import plugins as plugins_mod

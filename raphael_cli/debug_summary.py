@@ -22,7 +22,7 @@ from typing import Any
 
 logger = logging.getLogger(__name__)
 
-# ``raphael_logging._LOG_FORMAT``: ``<date> <time> LEVEL[ [session]] logger: message``.
+# ``raphael_agent.raphael_logging._LOG_FORMAT``: ``<date> <time> LEVEL[ [session]] logger: message``.
 _LOG_LINE_RE = re.compile(
     r"^\d{4}-\d{2}-\d{2}[ T][\d:,.]+\s+(?P<level>WARNING|ERROR|CRITICAL)"
     r"(?: \[[^\]]*\])?\s+(?P<logger>[A-Za-z_][\w.]{0,80}):")

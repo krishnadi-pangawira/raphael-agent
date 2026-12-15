@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 from fastapi.testclient import TestClient
 
 from raphael_cli.web_server import _SESSION_TOKEN, app

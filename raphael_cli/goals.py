@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from raphael_cli._subprocess_compat import noninteractive_git_env
-from raphael_time import safe_strftime
+from raphael_agent.raphael_time import safe_strftime
 
 logger = logging.getLogger(__name__)
 

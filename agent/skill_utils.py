@@ -63,7 +63,7 @@ def yaml_load(content: str):
     """Parse YAML with the shared safe loader, imported lazily."""
     global _yaml_load_fn
     if _yaml_load_fn is None:
-        from raphael_yaml import safe_load
+        from raphael_agent.raphael_yaml import safe_load
         _yaml_load_fn = safe_load
     return _yaml_load_fn(content)
 

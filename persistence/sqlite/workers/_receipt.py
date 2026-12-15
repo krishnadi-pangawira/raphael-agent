@@ -45,7 +45,7 @@ def _worker_turn(holder, conn, session_id, payload, operation):
     import time
     from ..authority.coordination import _claim_lease_row
     from ..conversation._store.compression import _session_turn_lease_key_on_conn
-    from process_identity import holder_process_is_dead
+    from raphael_agent.process_identity import holder_process_is_dead
     if set(payload) != {'holder', 'ttl_seconds'}:
         raise AuthorityRefusal('invalid_params')
     lease_holder = _text(payload['holder'])

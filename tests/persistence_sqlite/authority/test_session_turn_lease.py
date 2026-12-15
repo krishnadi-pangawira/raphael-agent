@@ -482,11 +482,11 @@ def test_non_expired_turn_lease_from_dead_pid_is_reclaimed(
 
     Stamped with this process's own PID namespace: same-namespace kernel proof
     is still proof (a foreign or unstamped holder would defer to TTL instead)."""
-    import process_identity
+    from raphael_agent import process_identity
     db, lease = store.holder(), store.coordination
     create_session(db, "shared", "test")
 
-    from process_identity import holder_namespace_token
+    from raphael_agent.process_identity import holder_namespace_token
     dead_holder = f"pid=424242{holder_namespace_token()}:turn=dead:platform=test"
     assert lease.try_acquire_turn_lease(
         session_id="shared", holder=dead_holder, ttl_seconds=300

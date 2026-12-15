@@ -30,7 +30,7 @@ _MIGRATION_GUIDE = (
     "https://hermes-agent.nousresearch.com/docs/developer-guide/plugins#raphael_state-deprecated-use-the-storage-interface"
 )
 
-_logger = _logging.getLogger("raphael_state")
+_logger = _logging.getLogger("raphael_agent.raphael_state")
 _warned = False
 
 # The SQLite backend's writer and read-pool helpers this module carries have no public replacement.
@@ -405,7 +405,7 @@ class _SessionDB:
         expected_display_messages: "Optional[dict[str, list[dict[str, Any]]]]" = None,
         exclude_active_write_guards: "bool" = False, include_compression_chain: "bool" = False,
     ) -> "bool":
-        from session_retention import after_sessions_removed
+        from raphael_agent.session_retention import after_sessions_removed
 
         removed = self._store.sessions.delete(
             session_id, expected_ids=expected_delete_ids, expected_display=expected_display_messages,
@@ -513,7 +513,7 @@ class _SessionDB:
         deleted_ids: "Optional[list]" = None, **filters: "Any",
     ) -> "int":
         from persistence.housekeeping.maintenance import PruneCriteria
-        from session_retention import after_sessions_removed
+        from raphael_agent.session_retention import after_sessions_removed
 
         outcome = self._store.maintenance.prune_sessions(
             older_than_days, source, criteria=PruneCriteria(**filters),
@@ -587,7 +587,7 @@ def _divert_session_transcript_jsonl(session_id: "str", messages: "Any") -> "Opt
     """Append pending messages to ``<RAPHAEL_HOME>/sessions/<id>.jsonl``; the path, or None when there is nothing to
     write."""
     from raphael_constants import get_raphael_home
-    from session_rescue import divert_session_transcript_jsonl
+    from raphael_agent.session_rescue import divert_session_transcript_jsonl
 
     return divert_session_transcript_jsonl(session_id, messages, sessions_dir=get_raphael_home() / "sessions")
 

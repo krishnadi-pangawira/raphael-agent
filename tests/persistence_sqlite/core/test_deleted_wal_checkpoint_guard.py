@@ -21,7 +21,7 @@ from persistence import DeletedWalGeneration
 from persistence.sqlite import _registry
 from persistence.sqlite._holder import StoreHolder
 from persistence.sqlite._schema import retry_deferred_fts_recovery
-import sqlite_support
+from raphael_agent import sqlite_support
 from persistence.sqlite._state.errors import DeletedWalGenerationError
 from persistence.sqlite.admin import SQLiteStoreAdmin
 from persistence.sqlite.conversation._store.messages import append_message

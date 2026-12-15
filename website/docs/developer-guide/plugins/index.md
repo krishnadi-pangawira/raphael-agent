@@ -328,7 +328,7 @@ Session storage sits behind a storage interface: typed contracts in `persistence
 | `DEFAULT_DB_PATH` | `persistence_assembly.store_location(profile_scope())` |
 | `create_session`, `end_session`, `reopen_session` | `store.sessions.create(NewSession(...))`, `store.sessions.end`, `store.sessions.reopen` |
 | `append_message` | `store.messages.append(session_id, NewMessage(...))` |
-| `raphael_state_registry.acquire(db_path=None)`, `release(db)`, `release_or_close(db)` | `open_persistence(profile_scope())` and the handle's `close()`; the stand-in's `acquire` opens a `SessionDB` of its own for each caller and both releases close it |
+| `raphael_agent.raphael_state_registry.acquire(db_path=None)`, `release(db)`, `release_or_close(db)` | `open_persistence(profile_scope())` and the handle's `close()`; the stand-in's `acquire` opens a `SessionDB` of its own for each caller and both releases close it |
 | `get_messages` | `store.messages.read_transcript(session_id)`; `as_wire_row()` gives the old dict |
 | `list_gateway_sessions(platform=None, active_only=True)` | `store.sessions.list_gateway_sessions(platform=..., active_only=...)`; `{**e.session.as_session_row(), "last_active": e.last_active}` gives each old dict |
 | `get_messages_as_conversation` | `store.messages.read_conversation(session_id)`; `as_openai_message()` gives each old dict |
@@ -350,9 +350,9 @@ Session storage sits behind a storage interface: typed contracts in `persistence
 | `format_session_db_unavailable`, `get_last_init_error` | the same names in `storage_user_copy` |
 | `resolved_max_resume_messages`, `resolved_max_export_messages` | the same names in `storage_limits` |
 | `preflight_db_writability`, `read_only_db_uri` | the same names in `sqlite_support`, for a plugin's own SQLite file |
-| `holder_pid_checkable`, `make_user_dir` | `process_identity.holder_pid_checkable`, `raphael_dir_acl.make_user_dir` |
+| `holder_pid_checkable`, `make_user_dir` | `raphael_agent.process_identity.holder_pid_checkable`, `raphael_agent.raphael_dir_acl.make_user_dir` |
 | `WriterMutexTimeout`, `maintain_after_commit`, `write_site`, `writer_mutex_until`, `note_read_pool_exhausted` | none: the SQLite backend's own writer and read-pool helpers, carried unchanged for the stand-in's life; a store's verbs do their own writes and reads |
-| `divert_session_transcript_jsonl(session_id, messages)` | `session_rescue.divert_session_transcript_jsonl(session_id, messages, sessions_dir=get_raphael_home() / "sessions")` |
+| `divert_session_transcript_jsonl(session_id, messages)` | `raphael_agent.session_rescue.divert_session_transcript_jsonl(session_id, messages, sessions_dir=get_raphael_home() / "sessions")` |
 | `session_db`, the `SessionDB` a context engine's `bind_session_state` and `on_session_start` receive | `persistence`, the agent's store handle, passed beside it to a hook that accepts that keyword ([Context engine plugins](../context-engine-plugin.md#session-storage)) |
 
 The old class's `get_compression_lineage(session_id)` is not carried by the stand-in. Read it from the handle instead: `store.lineage.lineage(session_id)` returns the ids of the compression chain the read walks as a tuple, root first, so `[0]` is the first id of the returned chain, not necessarily the original session. It is `(session_id,)` for a session with no compression chain, for a fork child or any `tool`-sourced session (the read treats `tool` sessions as forks, so a `tool` run that continued after compression returns only its own id), or for a session outside the oldest-continuation chain the lookup follows (such as a later sibling continuation). It is `()` for an unknown id, and works on a read-only handle.
@@ -361,7 +361,7 @@ The old class's `get_compression_lineage(session_id)` is not carried by the stan
 
 ```python
 # Before
-from raphael_state import SessionDB
+from raphael_agent.raphael_state import SessionDB
 
 db = SessionDB(read_only=True)
 try:
@@ -1401,11 +1401,11 @@ instead of keeping your own denylist:
 | `agent.file_safety.raise_if_read_blocked(path)` | The same check, raising `ValueError` on a block. |
 | `agent.file_safety.get_write_denied_error(path)` | An error string if Raphael's file tools would refuse to write `path`, else `None`. |
 | `agent.file_safety.is_write_denied(path)` | `True` when that write would be refused. |
-| `raphael_yaml.safe_load(text)` / `raphael_yaml.safe_dump(data)` | The YAML reader and writer Raphael uses for its own config. Raphael does not ship PyYAML, so `import yaml` fails unless your plugin declares it. |
+| `raphael_agent.raphael_yaml.safe_load(text)` / `raphael_agent.raphael_yaml.safe_dump(data)` | The YAML reader and writer Raphael uses for its own config. Raphael does not ship PyYAML, so `import yaml` fails unless your plugin declares it. |
 
 ```python
 from agent.file_safety import get_read_block_error
-from raphael_yaml import safe_load
+from raphael_agent.raphael_yaml import safe_load
 
 def load_recipe(path):
     if err := get_read_block_error(path):
@@ -1414,7 +1414,7 @@ def load_recipe(path):
         return safe_load(fh)
 ```
 
-Import the names themselves (`from raphael_yaml import safe_load`), as above: `raphael plugins
+Import the names themselves (`from raphael_agent.raphael_yaml import safe_load`), as above: `raphael plugins
 validate` accepts those spellings and reports a bare `import agent.file_safety` as a private import.
 To read Raphael's own settings, use `load_config_readonly()` from `raphael_cli.config` rather than
 parsing `config.yaml` yourself.
@@ -1804,7 +1804,7 @@ Every name in `raphael_cli.plugins.VALID_HOOKS` has at least one core fire site.
 | `on_session_end` | `agent/turn_finalizer.py` `finalize_turn`; interrupted exits: `raphael_cli/cli_shutdown.py` `_invoke_interrupted_session_end`, `tui_gateway/session_lifecycle.py` `_finalize_session` |
 | `on_session_finalize` | `raphael_cli/lifecycle.py` `finalize_session`, called from `raphael_cli/cli_session_mixin.py` `CLISessionMixin._notify_session_boundary`, `raphael_cli/cli_shutdown.py` `_notify_session_finalize`, `tui_gateway/session_lifecycle.py` `_notify_session_boundary` and `gateway/run_shutdown_session_end.py` `GatewaySessionEndMixin._finalize_session_off_loop` |
 | `on_session_reset` | `raphael_cli/cli_session_mixin.py` `CLISessionMixin._notify_session_boundary`; `tui_gateway/session_registry.py` `_start_session_services`; `gateway/slash_commands_session.py` `GatewaySessionCommandsMixin._handle_reset_command`; `gateway/run_shutdown_session_end.py` `GatewaySessionEndMixin._reset_session_off_loop` |
-| `on_session_delete` | `session_retention.py` `emit_session_deleted` |
+| `on_session_delete` | `raphael_agent/session_retention.py` `emit_session_deleted` |
 | `on_session_open` | `gateway/session_open.py` `_Open._deliver` |
 | `on_skill_lifecycle` | `tools/skill_usage.py` `_emit_skill_lifecycle` |
 | `subagent_start` | `tools/delegate_tool.py` `_build_child_agent` |

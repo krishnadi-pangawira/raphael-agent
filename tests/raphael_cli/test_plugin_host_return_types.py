@@ -7,7 +7,7 @@ return value that crosses the wire as a generic placeholder fails here the way i
 import os
 import sys
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 
 from raphael_cli import plugins as plugins_mod

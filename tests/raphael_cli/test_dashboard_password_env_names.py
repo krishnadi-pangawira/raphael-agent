@@ -8,7 +8,7 @@ import hashlib
 
 import pytest
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 from plugins.dashboard_auth.basic import _verify_password
 from tests.raphael_cli.live_gateway import home_env, run_cli, write_config
 

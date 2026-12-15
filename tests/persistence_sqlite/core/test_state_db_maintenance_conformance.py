@@ -47,7 +47,7 @@ from persistence.sqlite.admin._maintenance import _optimize_fts
 from persistence.sqlite.conversation._store.messages import append_message
 from persistence.sqlite.conversation._store.search import rebuild_fts
 from persistence.sqlite.conversation._store.sessions import create_session
-from session_retention import run_auto_prune_and_vacuum
+from raphael_agent.session_retention import run_auto_prune_and_vacuum
 from tests.persistence_sqlite.core._lent_store import lent_store
 
 MEDIA_ROOT = "/nonexistent/native-inputs"

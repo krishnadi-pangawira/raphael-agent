@@ -1992,5 +1992,5 @@ class RedactingFormatter(logging.Formatter):
         return "\n".join([first, *(_LOG_LINE_STAMP.sub("_", line) for line in rest)])
 
     def formatMessage(self, record: logging.LogRecord) -> str:
-        from raphael_logging import display_record  # lazy: raphael_logging imports this module lazily
+        from raphael_agent.raphael_logging import display_record  # lazy: raphael_logging imports this module lazily
         return super().formatMessage(display_record(record))

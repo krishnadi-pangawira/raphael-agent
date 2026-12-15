@@ -8,7 +8,7 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-import raphael_yaml
+from raphael_agent import raphael_yaml
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]

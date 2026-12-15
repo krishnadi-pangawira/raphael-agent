@@ -88,7 +88,7 @@ def test_submit_to_a_parked_worker_starts_no_thread_and_shutdown_releases_it(mon
 def test_a_reused_worker_does_not_log_as_the_previous_turns_session():
     import logging
 
-    import raphael_logging
+    from raphael_agent import raphael_logging
 
     ex = _UnboundedThreadExecutor("reuse-probe")
     try:

@@ -16,7 +16,7 @@ def cmd_set_journal_mode(args) -> int:
     from persistence import PersistenceError
     from persistence.core.admin import AdminUnsupported
     from persistence_assembly import open_store_admin, profile_scope, store_location
-    from sqlite_support import resolve_journal_mode
+    from raphael_agent.sqlite_support import resolve_journal_mode
 
     target = args.mode
     db_path = getattr(args, "db", None) or store_location(profile_scope())

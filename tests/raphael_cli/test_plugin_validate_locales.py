@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli.plugin_validate import validate_plugin_dir
 

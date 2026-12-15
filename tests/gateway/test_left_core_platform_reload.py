@@ -41,7 +41,7 @@ async def test_a_platform_installed_by_this_start_is_in_the_runners_config(tmp_p
     monkeypatch.setattr("gateway.status.write_pid_file", lambda: None)
     monkeypatch.setattr("gateway.status.remove_pid_file", lambda: None)
     monkeypatch.setattr("gateway.status.release_gateway_runtime_lock", lambda: None)
-    monkeypatch.setattr("raphael_logging.setup_logging", lambda raphael_home, mode: None)
+    monkeypatch.setattr("raphael_agent.raphael_logging.setup_logging", lambda raphael_home, mode: None)
     monkeypatch.setattr("gateway.run.GatewayRunner", Runner)
 
     with pytest.raises(SystemExit):
@@ -97,7 +97,7 @@ async def test_a_named_launch_stays_standalone_across_the_reload(tmp_path, monke
     monkeypatch.setattr("gateway.status.remove_pid_file", lambda: None)
     monkeypatch.setattr("gateway.status.release_gateway_runtime_lock", lambda: None)
     monkeypatch.setattr("gateway.run._write_runtime_status_quiet", lambda **kw: None)
-    monkeypatch.setattr("raphael_logging.setup_logging", lambda raphael_home, mode: None)
+    monkeypatch.setattr("raphael_agent.raphael_logging.setup_logging", lambda raphael_home, mode: None)
     monkeypatch.setattr("gateway.run.GatewayRunner", Runner)
 
     try:
@@ -144,7 +144,7 @@ async def test_a_default_launch_keeps_its_reserved_homes_across_the_reload(tmp_p
     monkeypatch.setattr("gateway.status.remove_pid_file", lambda: None)
     monkeypatch.setattr("gateway.status.release_gateway_runtime_lock", lambda: None)
     monkeypatch.setattr("gateway.run._write_runtime_status_quiet", lambda **kw: None)
-    monkeypatch.setattr("raphael_logging.setup_logging", lambda raphael_home, mode: None)
+    monkeypatch.setattr("raphael_agent.raphael_logging.setup_logging", lambda raphael_home, mode: None)
     monkeypatch.setattr("gateway.run.GatewayRunner", Runner)
 
     try:

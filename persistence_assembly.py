@@ -133,7 +133,7 @@ def store_owner_name(profile_dir: Path) -> Optional[str]:
         if folder.parent == root / "profiles" and re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,63}", folder.name):
             return folder.name
     except Exception:  # health: allow BLE001 -- an underivable owner is None, never a fabricated one
-        logging.getLogger("raphael_state").debug("own-profile derivation failed", exc_info=True)
+        logging.getLogger("raphael_agent.raphael_state").debug("own-profile derivation failed", exc_info=True)
     return None
 
 

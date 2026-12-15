@@ -12,7 +12,7 @@ import sys
 import xml.etree.ElementTree as ET
 import zipfile
 
-import raphael_yaml
+from raphael_agent import raphael_yaml
 import pytest
 
 from raphael_cli.release_channels import canonical_json

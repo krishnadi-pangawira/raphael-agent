@@ -1,7 +1,7 @@
 """Plain-language contracts for the store's user-facing errors (CLI UX message campaign, cluster D)."""
 
-import storage_user_copy
-from storage_user_copy import format_session_db_unavailable
+from raphael_agent import storage_user_copy
+from raphael_agent.storage_user_copy import format_session_db_unavailable
 
 
 

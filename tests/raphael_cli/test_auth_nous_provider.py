@@ -460,7 +460,7 @@ class TestLoginNousSkipKeepsCurrent:
     """
 
     def _setup_home_with_openrouter(self, tmp_path, monkeypatch):
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
         raphael_home = tmp_path / "raphael"
         raphael_home.mkdir(parents=True, exist_ok=True)
         monkeypatch.setenv("RAPHAEL_HOME", str(raphael_home))
@@ -529,7 +529,7 @@ class TestLoginNousSkipKeepsCurrent:
     def test_skip_keep_current_preserves_provider_and_model(self, tmp_path, monkeypatch):
         """User picks Skip → config.yaml untouched, Nous creds still saved."""
         import argparse
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
         from raphael_cli.auth import PROVIDER_REGISTRY, _login_nous
 
         _raphael_home, config_path, auth_path = self._setup_home_with_openrouter(
@@ -560,7 +560,7 @@ class TestLoginNousSkipKeepsCurrent:
     def test_picking_model_switches_to_nous(self, tmp_path, monkeypatch):
         """User picks a Nous model → provider flips to nous with that model."""
         import argparse
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
         from raphael_cli.auth import PROVIDER_REGISTRY, _login_nous
 
         _raphael_home, config_path, auth_path = self._setup_home_with_openrouter(
@@ -587,7 +587,7 @@ class TestLoginNousSkipKeepsCurrent:
         """Fresh install (no prior active_provider) → Skip clears active_provider
         instead of leaving it as nous."""
         import argparse
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
         from raphael_cli.auth import PROVIDER_REGISTRY, _login_nous
 
         raphael_home = tmp_path / "raphael"

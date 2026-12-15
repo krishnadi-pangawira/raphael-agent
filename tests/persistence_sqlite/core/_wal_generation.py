@@ -20,7 +20,7 @@ import pytest
 
 import persistence
 from persistence.sqlite._holder import StoreHolder
-import sqlite_support
+from raphael_agent import sqlite_support
 from persistence.sqlite.conversation._store.messages import append_message
 from persistence.sqlite.conversation._store.sessions import create_session
 

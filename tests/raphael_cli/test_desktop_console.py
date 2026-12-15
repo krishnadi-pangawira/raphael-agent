@@ -49,7 +49,7 @@ def test_stderr_survives_logging_threshold(caplog, level):
 @pytest.mark.platforms("windows")
 @pytest.mark.parametrize("stream", ["stdout", "stderr"])
 def test_complete_records_reach_redacted_logs(tmp_path, monkeypatch, caplog, stream):
-    import raphael_logging
+    from raphael_agent import raphael_logging
 
     monkeypatch.setenv("RAPHAEL_HOME", str(tmp_path))
     raphael_logging._reset_queued_handlers()

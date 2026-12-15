@@ -17,7 +17,7 @@ import threading
 
 import httpx
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from plugins.dashboard_auth.basic import _verify_password, hash_password
 from tests.raphael_cli.live_gateway import REPO_ROOT, free_port, home_env, live_gateway, run_cli, write_config

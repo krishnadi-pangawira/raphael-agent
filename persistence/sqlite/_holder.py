@@ -59,9 +59,9 @@ from persistence.sqlite._state.dbfile import (
 from persistence.sqlite._state.repair import _claim_repair_attempt, preflight_db_writability, repair_state_db_schema
 from persistence.conversation.messages import ReadCheck
 from persistence.core.errors import CompressionInProgress, DeclarativeDrift
-from sqlite_support import _on_disk_journal_mode, apply_database_pragmas, apply_wal_with_fallback
-from storage_errors import is_malformed_db_error, is_sqlite_lock_error
-from storage_user_copy import set_last_init_error
+from raphael_agent.sqlite_support import _on_disk_journal_mode, apply_database_pragmas, apply_wal_with_fallback
+from raphael_agent.storage_errors import is_malformed_db_error, is_sqlite_lock_error
+from raphael_agent.storage_user_copy import set_last_init_error
 
 from ._schema import (
     _enter_fts_fail_open, _fts_table_probe, _init_schema, _is_fts_write_corruption_error,
@@ -69,7 +69,7 @@ from ._schema import (
 )
 
 # Pre-split logger identity so log filtering/capture is unchanged.
-logger = logging.getLogger("raphael_state")
+logger = logging.getLogger("raphael_agent.raphael_state")
 
 T = TypeVar("T")
 

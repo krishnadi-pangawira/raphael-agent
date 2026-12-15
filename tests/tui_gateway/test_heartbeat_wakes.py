@@ -13,7 +13,7 @@ import threading
 from types import SimpleNamespace
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from tui_gateway import server
 

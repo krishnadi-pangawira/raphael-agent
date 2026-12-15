@@ -221,7 +221,7 @@ def _warn_windows_lock_timeout_once() -> None:
         if _windows_lock_timeout_warned:
             return
         _windows_lock_timeout_warned = True
-    logging.getLogger("raphael_logging").warning(
+    logging.getLogger("raphael_agent.raphael_logging").warning(
         "concurrent-log-handler timed out acquiring the cross-process log "
         "lock; this and later records were dropped (the Desktop slash-worker "
         "surface stays clean, but file logging is degraded)."
@@ -436,7 +436,7 @@ def setup_logging(
         # One-shot, and the file handlers above are already live, so this lands
         # in errors.log/agent.log — the fallback must never be invisible again.
         _fallback_warned = True
-        logging.getLogger("raphael_logging").warning(
+        logging.getLogger("raphael_agent.raphael_logging").warning(
             "concurrent-log-handler unavailable on this Windows install (%s); "
             "file logging fell back to stdlib rotation without rollover.",
             _WINDOWS_CLH_FALLBACK_REASON or "portalocker probe failed",

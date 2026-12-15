@@ -1,4 +1,4 @@
-"""process_identity.release_process_group_once_empty: release only an empty group, waiting for reaps."""
+"""raphael_agent.process_identity.release_process_group_once_empty: release only an empty group, waiting for reaps."""
 
 import os
 import signal

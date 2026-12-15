@@ -198,6 +198,6 @@ async def test_refused_image_capture_is_released_without_masking_the_refusal(tmp
     assert len(authority.persistence.admissions.list(session_id='s')) == 1
     # The failed collection stays a durable obligation the next retirement sweep honours.
     monkeypatch.setattr(session_ingress_media, 'release_unheld_media', release)
-    from session_retention import collect_retired_media
+    from raphael_agent.session_retention import collect_retired_media
     collect_retired_media(authority.persistence, authority.persistence.scope.profile_dir)
     assert retained() == accepted

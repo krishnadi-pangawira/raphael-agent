@@ -10,7 +10,7 @@ from persistence.conversation.sessions import END_REASON_ADOPTED
 from persistence.housekeeping.maintenance import ImportResult, SessionExport
 
 # caplog tests pin the "raphael_state" logger name.
-logger = logging.getLogger("raphael_state")
+logger = logging.getLogger("raphael_agent.raphael_state")
 
 _EVERY_ROW = TranscriptRead(view=TranscriptView.ALL)
 

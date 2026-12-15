@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from persistence.gateway.hosted_rooms import EventAttachmentConflictError
-from raphael_dir_acl import make_user_dir
+from raphael_agent.raphael_dir_acl import make_user_dir
 
 import base64
 import binascii
@@ -408,7 +408,7 @@ class HostedRoomAttachmentStore:
         )
 
     def _connect(self) -> sqlite3.Connection:
-        from sqlite_support import apply_wal_with_fallback
+        from raphael_agent.sqlite_support import apply_wal_with_fallback
 
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         conn = sqlite3.connect(self.db_path, timeout=10)

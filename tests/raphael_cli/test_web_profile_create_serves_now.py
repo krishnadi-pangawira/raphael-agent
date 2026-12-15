@@ -14,7 +14,7 @@ import pytest
 def client(monkeypatch, _isolate_raphael_home):
     from starlette.testclient import TestClient
 
-    import raphael_state
+    from raphael_agent import raphael_state
     from raphael_constants import get_raphael_home
     from raphael_cli import profiles
     from raphael_cli.web_server import _SESSION_HEADER_NAME, _SESSION_TOKEN, app

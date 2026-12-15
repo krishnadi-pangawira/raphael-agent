@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from agent.secret_scope import build_profile_secret_scope, reset_secret_scope, set_secret_scope
 from raphael_constants import reset_raphael_home_override, set_raphael_home_override

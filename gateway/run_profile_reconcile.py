@@ -574,7 +574,7 @@ class GatewayProfileReconcileMixin:
                     from tools.mcp_tool_lifecycle import shutdown_mcp_servers
                     await asyncio.to_thread(shutdown_mcp_servers, scope=raphael_home_key(home))
                 with _log_suppressed(logging.DEBUG, "profile log handler release failed", exc_info=True):
-                    from raphael_logging import release_profile_log_handlers
+                    from raphael_agent.raphael_logging import release_profile_log_handlers
                     await asyncio.to_thread(release_profile_log_handlers, home)
             finally:
                 release_profile_home(self, home)
@@ -621,7 +621,7 @@ def _profile_lifecycle_verb(runner, *, serve: bool):
             # Keep running: the client must not interpret an incomplete teardown as stopped.
             return {"pending": True, "served_profiles": runner.served_profile_names()}
         except Exception as exc:
-            from storage_user_copy import error_type_name
+            from raphael_agent.storage_user_copy import error_type_name
             logger.warning("Profile lifecycle request failed", exc_info=True)
             return {"error": f"{error_type_name(exc)}: {exc}"}
 
@@ -704,7 +704,7 @@ def _identity_verb_error(exc: Exception) -> str:
     """``<class>: <message>`` for a failed identity verb, naming the class the store raised underneath: a
     collision is a ``ValueError``, a store failure the SQLite error the contract error chains."""
     from persistence.housekeeping.profile_identity import ProfileIdentityCollision
-    from storage_user_copy import error_type_name
+    from raphael_agent.storage_user_copy import error_type_name
     name = ValueError.__name__ if isinstance(exc, ProfileIdentityCollision) else error_type_name(exc)
     return f"{name}: {exc}"
 

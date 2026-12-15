@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pytest
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 REAL = "sk-proj-" + "a1B2c3D4" * 6
 

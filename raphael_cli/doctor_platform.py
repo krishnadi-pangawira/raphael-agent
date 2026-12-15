@@ -106,7 +106,7 @@ def _report_database_holders(name: str, db_path: Path) -> None:
     an all-clear (the scan is the same fail-closed authority repair/VACUUM/checkpoint admission uses)."""
     from persistence.core.admin import AdminUnsupported
     from persistence_assembly import open_store_admin
-    from sqlite_support import describe_holder_pid
+    from raphael_agent.sqlite_support import describe_holder_pid
     admin = open_store_admin(db_path)
     if isinstance(admin, AdminUnsupported):
         return
@@ -130,7 +130,7 @@ def _report_database_journal_modes(raphael_home: Path | None = None, version_inf
     """List each database's journal mode; warn on WAL under a vulnerable SQLite, and on a configured
     ``database.journal_mode: delete`` that never took effect."""
     from raphael_cli.doctor import RAPHAEL_HOME
-    from sqlite_support import (
+    from raphael_agent.sqlite_support import (
         _path_on_network_fs, is_sqlite_wal_reset_vulnerable, path_on_cross_vm_fs, resolve_journal_mode,
         wal_reset_repair_hint,
     )
@@ -454,7 +454,7 @@ def _check_python_environment(should_fix: bool, f: Finding) -> None:
     # python-build-standalone can keep a vulnerable SQLite across upgrades).
     with warn_on_error("SQLite version probe failed: {e}", ""):
         import sqlite3
-        from sqlite_support import is_sqlite_wal_reset_vulnerable, sqlite_source_id
+        from raphael_agent.sqlite_support import is_sqlite_wal_reset_vulnerable, sqlite_source_id
         src = sqlite_source_id()
         # Warn-only: Raphael already refuses WAL on fresh DBs and runtime repair is best-effort.
         check_bool(not is_sqlite_wal_reset_vulnerable(), f"SQLite {sqlite3.sqlite_version}",

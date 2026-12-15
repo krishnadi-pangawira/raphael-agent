@@ -10,7 +10,7 @@ from types import SimpleNamespace
 
 import httpx
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli.version_info import get_version_info
 from raphael_constants import reset_raphael_home_override, set_raphael_home_override

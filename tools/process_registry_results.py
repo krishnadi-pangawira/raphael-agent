@@ -9,7 +9,7 @@ import json
 import logging
 import re
 import time
-from raphael_dir_acl import make_user_dir
+from raphael_agent.raphael_dir_acl import make_user_dir
 
 from raphael_constants import get_raphael_home
 from persistence import STORE_FAILURES

@@ -24,7 +24,7 @@ from datetime import datetime
 from typing import Any, Dict, Optional
 
 from cron.constants import is_recurring
-from raphael_time import now as _raphael_now
+from raphael_agent.raphael_time import now as _raphael_now
 
 logger = logging.getLogger("cron.scheduler")
 

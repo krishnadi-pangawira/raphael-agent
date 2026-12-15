@@ -500,7 +500,7 @@ class TestFallbackExtraBodyReResolution:
 
 def _write_moa_home(tmp_path, monkeypatch):
     """Real config.yaml with a MoA preset under a temp RAPHAEL_HOME (genuine preset resolution)."""
-    import raphael_yaml as yaml
+    import raphael_agent.raphael_yaml as yaml
 
     home = tmp_path / ".raphael"
     home.mkdir(exist_ok=True)

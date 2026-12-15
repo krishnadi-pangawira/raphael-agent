@@ -19,7 +19,7 @@ from pathlib import Path
 
 import httpx
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from tests.gateway.fixtures.local_recovery_probe import child_env
 

@@ -5,7 +5,7 @@ browser.backend is dropped (``off`` gets a one-time notice); AGENT_BROWSER_* fro
 default core let the env override.
 """
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 
 from raphael_cli.config_defaults import DEFAULT_CONFIG

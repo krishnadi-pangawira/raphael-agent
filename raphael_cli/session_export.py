@@ -16,7 +16,7 @@ from typing import Any, Dict, Iterable, Iterator, List, Literal, Optional, Tuple
 
 from raphael_cli.timefmt import coerce_epoch
 from persistence.housekeeping.maintenance import SessionExport, SessionLineageExport
-from storage_limits import resolved_max_export_messages
+from raphael_agent.storage_limits import resolved_max_export_messages
 
 
 ExportFormat = Literal["jsonl", "markdown"]

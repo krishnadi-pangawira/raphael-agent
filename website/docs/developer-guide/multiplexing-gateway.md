@@ -121,8 +121,8 @@ via `copy_context()` and unwind deterministically — nothing is written to
 ### One scope value
 
 The scope, the home override, the secret scope and the terminal policy are one
-immutable value, `raphael_scope.ScopeState`, in a single contextvar. The scope is
-`raphael_scope.Scope(tenant, agent, actor, owner=, can_administer=)`:
+immutable value, `raphael_agent.raphael_scope.ScopeState`, in a single contextvar. The scope is
+`raphael_agent.raphael_scope.Scope(tenant, agent, actor, owner=, can_administer=)`:
 
 - `actor` is `Principal(id)` (a person) or `System(reason)` (cron, kanban,
   housekeeping).

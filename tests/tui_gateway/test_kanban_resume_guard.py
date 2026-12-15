@@ -30,7 +30,7 @@ def server():
         "raphael_constants": MagicMock(get_raphael_home=MagicMock(return_value="/tmp/raphael_test")),
         "raphael_cli.env_loader": MagicMock(),
         "raphael_cli.banner": MagicMock(),
-        "raphael_state": MagicMock(),
+        "raphael_agent.raphael_state": MagicMock(),
     }):
         import importlib
         mod = importlib.import_module("tui_gateway.server")

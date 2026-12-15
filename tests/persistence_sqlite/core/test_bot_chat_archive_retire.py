@@ -8,7 +8,7 @@ from persistence.authority.runtime import Sidebar
 from persistence.conversation.sessions import CANONICAL_BOT_CHAT_TITLE
 from persistence.housekeeping.maintenance import PruneCriteria
 from persistence_assembly import open_persistence, profile_scope
-from session_retention import archive_sessions
+from raphael_agent.session_retention import archive_sessions
 from tests.fixtures.storage_read import session_row
 from tests.fixtures.storage_seed import seed_messages, seed_session
 

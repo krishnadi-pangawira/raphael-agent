@@ -35,7 +35,7 @@ from persistence.core.errors import CorruptStoreError, PersistenceError, SearchI
 from persistence.core.health import StorageState
 from persistence.housekeeping.maintenance import PruneCriteria
 from persistence_assembly import profile_scope, storage_health, store_location
-from storage_errors import is_malformed_db_error
+from raphael_agent.storage_errors import is_malformed_db_error
 
 list_router = APIRouter()
 search_router = APIRouter()
@@ -119,7 +119,7 @@ def _prune_sessions(body: SessionPrune):
                 "newest_started_at": max(r.started_at for r in rows) if rows else None,
                 "sessions": [{k: getattr(r, "session_id" if k == "id" else k) for k in _PRUNE_ROW_KEYS}
                              for r in rows]}
-        from session_retention import after_sessions_removed
+        from raphael_agent.session_retention import after_sessions_removed
 
         sessions_dir = profile_home / "sessions"
         outcome = store.maintenance.prune_sessions(
@@ -517,7 +517,7 @@ async def bulk_delete_sessions_endpoint(body: BulkDeleteSessions):
     profile = destructive_profile(body.profile, "POST /api/sessions/bulk-delete")
 
     def _delete(store):
-        from session_retention import after_sessions_removed
+        from raphael_agent.session_retention import after_sessions_removed
 
         unique_ids = list({sid for sid in body.ids or () if isinstance(sid, str) and sid})
         if not unique_ids:
@@ -575,7 +575,7 @@ async def delete_empty_sessions_endpoint(profile: Optional[str] = None):
     profile = destructive_profile(profile, "DELETE /api/sessions/empty")
 
     def _delete_empty(store):
-        from session_retention import after_sessions_removed
+        from raphael_agent.session_retention import after_sessions_removed
 
         removed = store.sessions.delete_empty(media_root=_media_root())
         after_sessions_removed(store, store.scope.profile_dir, removed, reason="empty_sweep",
@@ -918,7 +918,7 @@ async def delete_session_endpoint(session_id: str, request: Request, profile: Op
                                   request_id: Optional[str] = None, expected_revision: Optional[int] = None,
                                   expected_generation: Optional[int] = None):
     from raphael_cli.web_server_sessions import _mutate_session_request
-    from session_retention import remove_session_files
+    from raphael_agent.session_retention import remove_session_files
     try:
         result = await _mutate_session_request(request, profile, session_id,
             request_id=request_id, expected_revision=expected_revision,

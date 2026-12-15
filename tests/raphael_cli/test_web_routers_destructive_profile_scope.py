@@ -19,7 +19,7 @@ import json
 import zipfile
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 
 @pytest.fixture(autouse=True)

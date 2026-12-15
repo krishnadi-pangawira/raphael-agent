@@ -5,7 +5,7 @@ from threading import Thread
 from typing import Any
 from unittest.mock import Mock
 
-import raphael_yaml
+from raphael_agent import raphael_yaml
 import pytest
 
 from raphael_cli import config, models_validate, profiles

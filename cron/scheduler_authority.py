@@ -56,7 +56,7 @@ def run_canonical_job(job, *, extra_prompt=None, cancel_event=None, execution_id
     from gateway.session_cron import owner_for_home, operation
     from raphael_cli.gateway_client import connect_gateway
     from raphael_constants import get_raphael_home
-    from storage_user_copy import error_type_name
+    from raphael_agent.storage_user_copy import error_type_name
     from utils import atomic_json_write
 
     request_id = execution_id or job.get('execution_id')

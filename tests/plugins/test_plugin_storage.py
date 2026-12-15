@@ -43,7 +43,7 @@ def test_hostile_names_are_rejected(raphael_home, bad):
 def test_plugin_db_journal_mode_is_the_shared_fallback_verdict(raphael_home):
     """Plugin DBs take the journal mode the core WAL helper decides for this SQLite build and
     filesystem (WAL normally; DELETE on WAL-reset-bug builds or network FS) — never a raw PRAGMA."""
-    from sqlite_support import is_sqlite_wal_reset_vulnerable
+    from raphael_agent.sqlite_support import is_sqlite_wal_reset_vulnerable
 
     conn = plugin_db("board")
     try:

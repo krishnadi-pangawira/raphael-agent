@@ -14,7 +14,7 @@ import time
 
 import raphael_cli.providers as providers_mod
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 from raphael_cli.model_switch import list_authenticated_providers, switch_model
 from raphael_cli.model_switch_providers import (
     _fetch_picker_live_models,

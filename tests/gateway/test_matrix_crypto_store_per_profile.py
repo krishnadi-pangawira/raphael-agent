@@ -102,7 +102,7 @@ def test_e2ee_setup_refuses_a_store_under_a_deleted_or_renamed_profile_home(tmp_
 @pytest.mark.parametrize("where", ("outside", "profiles-root"))
 def test_recovery_key_dir_outside_every_named_home_gets_no_elevated_grant(tmp_path, monkeypatch, where):
     """An operator-chosen key path outside every named home stays a plain mkdir: no elevated ACL repair."""
-    import raphael_dir_acl
+    from raphael_agent import raphael_dir_acl
     from pathlib import Path
 
     granted = []

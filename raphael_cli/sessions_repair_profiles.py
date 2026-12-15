@@ -365,7 +365,7 @@ class RepairPlan:
                 for key, count in (fix(session) or {}).items():
                     totals[key] = totals.get(key, 0) + int(count)
             except Exception as exc:  # one bad row must not abandon the rest of the plan
-                from storage_user_copy import error_type_name
+                from raphael_agent.storage_user_copy import error_type_name
                 logger.warning("repair-profiles: %s on %s failed", finding.kind, finding.subject, exc_info=True)
                 failures.append({"kind": finding.kind, "subject": finding.subject,
                                  "error": f"{error_type_name(exc)}: {exc}"})

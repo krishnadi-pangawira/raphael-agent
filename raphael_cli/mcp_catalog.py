@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_constants import get_raphael_home, get_optional_mcps_dir
 from raphael_cli._subprocess_compat import noninteractive_git_env

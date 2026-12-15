@@ -18,7 +18,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from utils import atomic_write_text, is_truthy_value
 from raphael_cli.config import cfg_get

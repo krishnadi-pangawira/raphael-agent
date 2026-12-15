@@ -114,7 +114,7 @@ def _conflict(db, sid):
 def _delete_row(db, sid):
     """Delete *sid* in *db* as the store's delete door does."""
     from gateway.session_ingress_media import native_inputs_root
-    from session_retention import after_sessions_removed
+    from raphael_agent.session_retention import after_sessions_removed
     removed = db.sessions.delete(sid, media_root=str(native_inputs_root()))
     after_sessions_removed(db, db.scope.profile_dir, removed, reason='delete', primary=sid)
 
@@ -275,7 +275,7 @@ async def test_a_pruned_id_routes_again_after_the_owner_alone_sweeps_past_the_ho
     once the horizon passes, the shared fence of alpha's prune no longer refuses the route of a
     session alpha recreates with that id, though nothing swept the launch database."""
     from gateway.session_ingress_media import native_inputs_root
-    from session_retention import after_sessions_removed
+    from raphael_agent.session_retention import after_sessions_removed
     async with _served(tmp_path, monkeypatch) as served:
         store = served.store
         key, sid, _stale = await _pruned_alpha_route(served, tmp_path)

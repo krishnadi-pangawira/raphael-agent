@@ -19,7 +19,7 @@ import pytest
 from persistence.sqlite._holder import StoreHolder
 from persistence.sqlite._state import dbfile as state_dbfile
 from persistence.sqlite._state import readpool as state_readpool
-import sqlite_support
+from raphael_agent import sqlite_support
 from persistence.sqlite._state.errors import DeletedWalGenerationError, StateDbReplacedError, classify_persistence_error
 from persistence.sqlite.conversation._store.messages import append_message, get_messages
 from persistence.sqlite._state.dbfile import refuse_deleted_wal_generation

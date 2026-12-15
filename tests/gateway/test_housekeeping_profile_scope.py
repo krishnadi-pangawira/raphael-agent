@@ -111,7 +111,7 @@ def test_multiplexed_auto_archive_tick_sweeps_every_served_profile_store(two_hom
     launch profile's store only — and `raphael serve`/the dashboard defer to the gateway for
     every profile it owns, so a served secondary would have had no archiver at all.
     """
-    import session_retention
+    from raphael_agent import session_retention
     from agent.secret_scope import set_multiplex_active
     from persistence_assembly import store_location
 
@@ -175,7 +175,7 @@ def test_a_failing_profile_does_not_strand_the_profiles_after_it(two_homes, monk
     profile's sweep to this loop, so B had no archiver at all.
     """
     import persistence_assembly
-    import session_retention
+    from raphael_agent import session_retention
     from agent.secret_scope import set_multiplex_active
     from raphael_constants import get_raphael_home
 

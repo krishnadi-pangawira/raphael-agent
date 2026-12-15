@@ -143,7 +143,7 @@ def _store_error_text(exc: Exception) -> str:
     """``<class>: <message>`` for a failed identity rewrite, naming the class the store raised underneath: a
     collision is a ``ValueError``, a store failure the SQLite error the storage error chains."""
     from persistence import ProfileIdentityCollision
-    from storage_user_copy import error_type_name
+    from raphael_agent.storage_user_copy import error_type_name
     name = ValueError.__name__ if isinstance(exc, ProfileIdentityCollision) else error_type_name(exc)
     return f"{name}: {exc}"
 

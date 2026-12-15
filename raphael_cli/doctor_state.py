@@ -259,7 +259,7 @@ def _check_scratch_dir(raphael_home: Path, _DHH: str) -> None:
     scratch = get_scratch_dir(raphael_home, prune=False)
     size = _human_bytes(scratch_dir_usage_bytes(scratch))
     check_ok(f"{_DHH}/cache/scratch/ is the scratch dir (TMPDIR; {size}, entries pruned after {SCRATCH_MAX_IDLE_HOURS}h idle)")
-    from raphael_constants_scratch_stuck import removal_hint, stuck_entries
+    from raphael_agent.raphael_constants_scratch_stuck import removal_hint, stuck_entries
     for entry in stuck_entries(scratch):
         check_warn(f"{_DHH}/cache/scratch/{entry.name}/ holds files you may not delete, so the prune skips it — {removal_hint(entry)}")
     for name, nbytes in unpruned_cache_hogs(raphael_home):
@@ -446,7 +446,7 @@ def _retired_wal_holders(f: Finding, state_db_path: Path, _DHH: str) -> bool:
     refused while they live, and the current inode has no holders, so the plain holder count says
     "0 holding the DB open" beside a green state.db line — the opposite of the truth."""
     from raphael_constants import profile_cli_selector
-    from sqlite_support import describe_holder_pid
+    from raphael_agent.sqlite_support import describe_holder_pid
     pids = list(dict.fromkeys(pid for pid, _ in open_store_admin(state_db_path).deleted_sidecar_holders()))
     if not pids:
         return False

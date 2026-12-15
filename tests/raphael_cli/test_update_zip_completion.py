@@ -14,7 +14,7 @@ from raphael_cli import main, update_cmd, update_cmd_fleet as fleet, update_cmd_
 from raphael_cli import update_cmd_fleet_verify as fleet_verify, update_cmd_zip, update_receipt
 from raphael_cli.config_defaults import DEFAULT_CONFIG
 from raphael_cli.update_inventory import RuntimeRecord, UpdatePlan
-import raphael_yaml
+from raphael_agent import raphael_yaml
 
 
 def _swap_leftovers(root):

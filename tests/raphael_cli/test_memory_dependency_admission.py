@@ -9,7 +9,7 @@ import sys
 from types import SimpleNamespace
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli import memory_setup
 from pm.environments import selected_venv

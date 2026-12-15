@@ -12,14 +12,14 @@ class _OldReleaseSessionDB:
 
 
 def test_acquire_under_an_older_loaded_raphael_state_opens_that_releases_session_db(monkeypatch, tmp_path):
-    old = types.ModuleType("raphael_state")
+    old = types.ModuleType("raphael_agent.raphael_state")
     old.SessionDB = _OldReleaseSessionDB  # type: ignore[attr-defined]
-    monkeypatch.setitem(sys.modules, "raphael_state", old)
-    monkeypatch.delitem(sys.modules, "raphael_state_registry", raising=False)
-    registry = importlib.import_module("raphael_state_registry")
+    monkeypatch.setitem(sys.modules, "raphael_agent.raphael_state", old)
+    monkeypatch.delitem(sys.modules, "raphael_agent.raphael_state_registry", raising=False)
+    registry = importlib.import_module("raphael_agent.raphael_state_registry")
     try:
         db = registry.acquire(tmp_path / "state.db")
         assert isinstance(db, _OldReleaseSessionDB)
         assert db.db_path == tmp_path / "state.db"
     finally:
-        sys.modules.pop("raphael_state_registry", None)
+        sys.modules.pop("raphael_agent.raphael_state_registry", None)

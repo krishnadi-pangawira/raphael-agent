@@ -9,7 +9,7 @@ import itertools
 import os
 import time
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 
 from gateway.config import Platform, load_gateway_config

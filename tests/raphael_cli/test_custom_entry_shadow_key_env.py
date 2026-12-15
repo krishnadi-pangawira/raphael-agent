@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 
 ENDPOINT = "http://127.0.0.1:18080/v1"

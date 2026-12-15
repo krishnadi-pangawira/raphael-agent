@@ -28,7 +28,7 @@ a2a = derived.a2a  # the A2A forward fixture of the delete tests
 def _sweep(authority, sid):
     """A housekeeping prune retires the idle, ended session *sid*."""
     from gateway.session_ingress_media import native_inputs_root
-    from session_retention import after_sessions_removed
+    from raphael_agent.session_retention import after_sessions_removed
     store = authority.persistence
     store.sessions.end(sid, 'test')
     outcome = store.maintenance.prune_sessions(older_than_days=None, media_root=str(native_inputs_root()))

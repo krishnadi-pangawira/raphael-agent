@@ -20,7 +20,7 @@ from raphael_constants import (
 )
 from persistence.core.admin import AdminUnsupported
 from persistence_assembly import open_store_admin, profile_scope, store_exists
-from sqlite_support import RETIRED_GENERATION_DIR_SUFFIX, is_zeroed_sqlite_file
+from raphael_agent.sqlite_support import RETIRED_GENERATION_DIR_SUFFIX, is_zeroed_sqlite_file
 
 from agent.provider_media import GENERATED_SUBDIR
 from raphael_cli.archive_safe import normalize_archive_parts
@@ -1700,7 +1700,7 @@ def _read_raw_yaml_dict(path: Path) -> Optional[dict[str, Any]]:
     if not path.is_file():
         return None
     try:
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
 
         with open(path, "r", encoding="utf-8-sig") as f:
             data = yaml.safe_load(f)

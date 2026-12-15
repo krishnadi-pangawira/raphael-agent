@@ -5,7 +5,7 @@ import subprocess
 
 import pytest
 
-import raphael_dir_acl
+from raphael_agent import raphael_dir_acl
 from raphael_cli import update_windows_acl as maint
 
 

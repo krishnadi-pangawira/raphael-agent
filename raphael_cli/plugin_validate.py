@@ -574,7 +574,7 @@ def validate_plugin_dir(
         )
         return report
 
-    import raphael_yaml as yaml
+    import raphael_agent.raphael_yaml as yaml
 
     try:
         manifest = yaml.safe_load(

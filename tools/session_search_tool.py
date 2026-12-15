@@ -18,7 +18,7 @@ from datetime import datetime, timezone, UTC
 from typing import Any, Dict, List, Optional, Union
 
 from agent.redact import redact_derived_text
-from raphael_time import safe_strftime
+from raphael_agent.raphael_time import safe_strftime
 from persistence import RowVisibility
 from persistence.conversation.messages import MessageRecord, MessageStorageState, TranscriptRow
 from persistence.conversation.search import SearchHit, SearchSort
@@ -765,7 +765,7 @@ def session_search(query: str = "", role_filter: str | None = None, limit: int |
     """Run session search through the ``persistence`` handle, or a reader over ``db``'s file without one, closing
     stores opened here. Positional order is frozen for old callers; new parameters are appended after ``detail``."""
     from raphael_constants import get_raphael_home
-    from storage_user_copy import format_session_db_unavailable
+    from raphael_agent.storage_user_copy import format_session_db_unavailable
     from persistence_assembly import open_persistence_reader
     # A raw `@session:<profile>/<id>` link as session_id: ids never contain "/", so
     # split on it and adopt the embedded profile only when none was passed.

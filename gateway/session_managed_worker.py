@@ -769,7 +769,7 @@ async def execute_managed(authority, ref, row, policy):
             raise AuthorityRefusal('invalid_worker_frame')
     except (Exception, asyncio.CancelledError) as exc:
         import logging
-        from storage_user_copy import error_type_name
+        from raphael_agent.storage_user_copy import error_type_name
         reason = exc.reason if isinstance(exc, AuthorityRefusal) else error_type_name(exc)
         logging.getLogger(__name__).warning('Managed worker lost: %s', reason)
         if scope is None:

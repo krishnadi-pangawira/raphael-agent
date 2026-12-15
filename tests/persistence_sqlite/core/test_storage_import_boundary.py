@@ -18,7 +18,7 @@ def test_runtime_storage_modules_import_without_loading_gateway():
 
 def test_gateway_names_are_the_storage_definitions():
     from persistence.sqlite._state import keys
-    import session_keys
+    from raphael_agent import session_keys
     from gateway import session_worker
     from gateway.session import SessionStore, profile_from_session_key_namespace
     from gateway import session_local_recovery

@@ -4,14 +4,14 @@ Pre-#93296 misrouting accumulated profile-bot sessions in the DEFAULT
 profile's state.db. Post-fix, profile-scoped resumes correctly target the
 profile's own store — which never saw the session — so the same chat 4001'd
 for the opposite reason. These tests pin the heal: the unit-level adoption
-primitive (lineage_adoption.adopt_session_lineage) and its invariants.
+primitive (raphael_agent.lineage_adoption.adopt_session_lineage) and its invariants.
 """
 
 from __future__ import annotations
 
 import pytest
 
-from lineage_adoption import adopt_session_lineage
+from raphael_agent.lineage_adoption import adopt_session_lineage
 from persistence.conversation.messages import TranscriptRead, TranscriptView
 from persistence.conversation.sessions import RECOVERABLE_END_REASONS
 from persistence_assembly import open_persistence, profile_scope

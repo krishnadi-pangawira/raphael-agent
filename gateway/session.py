@@ -22,7 +22,7 @@ from gateway.session_recovery import SessionRecoveryMixin
 from gateway.session_lifecycle import SessionLifecycleMixin, _iso, _new_session_id, _now, _parse_iso
 from gateway.session_transcript import SessionTranscriptMixin
 # Inverse of _session_key_namespace, defined in the neutral session_keys module (storage must not import gateway).
-from session_keys import profile_from_session_key_namespace
+from raphael_agent.session_keys import profile_from_session_key_namespace
 
 logger = logging.getLogger(__name__)
 

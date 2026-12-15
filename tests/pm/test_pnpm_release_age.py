@@ -1,7 +1,7 @@
 """`raphael pm update --pnpm` drops the release-age excludes a refreshed lock no longer holds."""
 import pytest
 
-import raphael_yaml
+from raphael_agent import raphael_yaml
 from pm.pnpm_release_age import exclude_hint, prune_excludes
 
 LOCK = """lockfileVersion: '9.0'

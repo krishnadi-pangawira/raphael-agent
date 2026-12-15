@@ -36,7 +36,7 @@ from . import _reconcile
 from ._base import AdminFile
 
 # caplog tests pin the "raphael_state" logger name.
-logger = logging.getLogger("raphael_state")
+logger = logging.getLogger("raphael_agent.raphael_state")
 
 
 def _optimize_fts(holder: StoreHolder) -> int:

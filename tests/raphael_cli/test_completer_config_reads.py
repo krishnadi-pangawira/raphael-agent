@@ -7,7 +7,7 @@ import os
 from unittest.mock import patch
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 import raphael_cli.commands_completion as commands_mod
 

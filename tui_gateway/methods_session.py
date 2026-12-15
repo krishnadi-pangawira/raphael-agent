@@ -646,7 +646,7 @@ def _resume_adopt_stranded(ctx: _Resume) -> None:
         # unreachable instead of misrouted). Adopt the full lineage from the default store into this
         # profile's db, then retry the lookup. Only profile-scoped resumes reach here (owns_db); unknown ids
         # in the default store still 4007 exactly as before.
-        from lineage_adoption import adopt_session_lineage
+        from raphael_agent.lineage_adoption import adopt_session_lineage
         with _persistence_for(_get_db()) as donor:
             donor_row = _row_of(donor.sessions.get(ctx.target)) if donor is not None else None
             if not donor_row or donor_row.get("archived"):
@@ -751,7 +751,7 @@ def _resume_guard(ctx: _Resume) -> dict | None:
     if (kanban_refusal := kanban_resume_refusal(ctx.db, ctx.target, persistence=ctx.persistence)) is not None:
         return _err(ctx.rid, 4132, kanban_refusal)
     from persistence.conversation.messages import ResumeTooLarge
-    from storage_limits import resolved_max_resume_messages
+    from raphael_agent.storage_limits import resolved_max_resume_messages
     tip_only = ctx.lazy or ctx.omit_messages or (ctx.defer_history and not ctx.eager_build)
     try:
         ctx.persistence.messages.assert_resume_safe(
@@ -1159,7 +1159,7 @@ def _(rid, params: dict) -> dict:
     # Quiet live lookup, the set_hidden reasoning: a stored id that is not in memory is this method's
     # expected second tier, not a rejection (session.list rows archive without a live runtime here).
     session = _sessions.get(target)
-    from session_retention import emit_session_deleted
+    from raphael_agent.session_retention import emit_session_deleted
     with (_profile_db(params, writer=True) if session is None else _session_db(session)) as db, \
             _persistence_for(db) as persistence:
         if persistence is None:

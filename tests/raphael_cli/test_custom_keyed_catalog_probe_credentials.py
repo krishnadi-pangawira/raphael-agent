@@ -13,7 +13,7 @@ import json
 import threading
 from unittest.mock import patch
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 
 from raphael_cli import models as models_mod

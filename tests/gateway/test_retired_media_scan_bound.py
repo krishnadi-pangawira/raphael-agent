@@ -31,7 +31,7 @@ def _trace_messages_scans(holder):
 
 def test_candidates_share_one_messages_pass(owner, tmp_path, monkeypatch):
     from gateway.session_ingress_media import _media_root
-    from session_retention import collect_retired_media
+    from raphael_agent.session_retention import collect_retired_media
     monkeypatch.setenv('RAPHAEL_HOME', str(tmp_path))
     store, root = owner.persistence, _media_root()
     seed_session(store, 'keep', 'api_server')
@@ -58,7 +58,7 @@ def test_candidates_share_one_messages_pass(owner, tmp_path, monkeypatch):
 
 @pytest.mark.asyncio
 async def test_gateway_delete_collects_retired_media_off_the_event_loop(tmp_path, monkeypatch):
-    import session_retention
+    from raphael_agent import session_retention
     from gateway.session_mutations import mutate_session
     from tests.gateway.test_local_authority_transitions import local_session
     owner, connection, ref = await local_session(tmp_path, monkeypatch)

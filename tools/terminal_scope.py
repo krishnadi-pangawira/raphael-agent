@@ -54,7 +54,7 @@ def set_terminal_scope(mapping: Optional[dict[str, str]], *, profile_home: Any =
     including clearing the policy, raises ``ScopeSwitchRefused``, since the scope's home and secrets
     would stay with a policy that is not theirs. To run under another profile's policy, bind that
     profile (``agent.runtime_scope.bind_profile_scope``)."""
-    from raphael_scope import ScopeSwitchRefused, current_scope, push_state
+    from raphael_agent.raphael_scope import ScopeSwitchRefused, current_scope, push_state
     scope = current_scope()
     if scope is not None:
         from agent.runtime_scope import owns_bound_scope
@@ -95,7 +95,7 @@ class DeferredTerminalPolicy:
 
 def get_terminal_scope() -> Optional[dict[str, str]]:
     """The active scope mapping/refusal, or ``None`` when no scope is bound."""
-    from raphael_scope import current_state
+    from raphael_agent.raphael_scope import current_state
     policy = current_state().terminal
     return policy.resolve() if isinstance(policy, DeferredTerminalPolicy) else policy
 
@@ -290,7 +290,7 @@ def install_profile_terminal_scope(raphael_home: Any, *, env_overlay: Optional[d
     Legacy setter: new code binds a scope (``agent.runtime_scope.bind_profile_scope``). With a
     scope bound, a call for another profile moves the whole scope to it (local) or raises
     ``ScopeSwitchRefused`` (hosted)."""
-    from raphael_scope import current_scope, push_state
+    from raphael_agent.raphael_scope import current_scope, push_state
     if current_scope() is not None:
         from agent.runtime_scope import legacy_switch
         switched = legacy_switch(raphael_home, env_overlay=env_overlay)

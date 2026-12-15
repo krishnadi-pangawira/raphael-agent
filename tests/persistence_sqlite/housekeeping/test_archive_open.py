@@ -1,9 +1,9 @@
-"""`raphael sessions archive --include-open` on a SQLite backend store: ``session_retention.archive_sessions`` (reversible) may reach never-ended sessions, and the maintenance repository's prune refuses ``include_open`` (#139597)."""
+"""`raphael sessions archive --include-open` on a SQLite backend store: ``raphael_agent.session_retention.archive_sessions`` (reversible) may reach never-ended sessions, and the maintenance repository's prune refuses ``include_open`` (#139597)."""
 import pytest
 
 from persistence.housekeeping.maintenance import PruneCriteria
 from persistence.sqlite.conversation._store.sessions import create_session, end_session, get_session
-from session_retention import archive_sessions
+from raphael_agent.session_retention import archive_sessions
 from tests.contracts._scopes import MEDIA_ROOT
 
 

@@ -3,7 +3,7 @@
 The sidebar calls ``list_sessions_rich`` with ``include_archived=False`` and
 ``include_pinned=True``. A pin is an explicit keep: the back-fill must not
 inherit the archived constraint, and the stale-session sweep
-(``session_retention.run_auto_archive``) must not archive a pinned row.
+(``raphael_agent.session_retention.run_auto_archive``) must not archive a pinned row.
 """
 import time
 
@@ -13,7 +13,7 @@ from persistence.sqlite.conversation._store.messages import append_message
 from persistence.sqlite.conversation._store.sessions import (
     create_session, get_session, list_sessions_rich, set_session_archived, set_session_pinned,
 )
-from session_retention import run_auto_archive
+from raphael_agent.session_retention import run_auto_archive
 
 
 @pytest.fixture

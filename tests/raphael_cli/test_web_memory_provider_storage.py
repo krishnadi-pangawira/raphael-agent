@@ -81,7 +81,7 @@ def client(monkeypatch, _isolate_raphael_home):
         from starlette.testclient import TestClient
     except ImportError:
         pytest.skip("fastapi/starlette not installed")
-    import raphael_state
+    from raphael_agent import raphael_state
     from raphael_constants import get_raphael_home
     from raphael_cli.web_server import _SESSION_HEADER_NAME, _SESSION_TOKEN, app
 
@@ -208,7 +208,7 @@ def test_a_schema_that_fails_to_load_logs_its_traceback_once(client, caplog):
 
 
 def _park(home, spelling, provider=None):
-    import raphael_yaml as yaml
+    import raphael_agent.raphael_yaml as yaml
 
     path = home / "config.yaml"
     config = (yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else None) or {}
@@ -296,7 +296,7 @@ def test_the_enable_command_run_from_another_shell_enables_only_the_inspected_ho
     import sys
     from pathlib import Path
 
-    import raphael_yaml as yaml
+    import raphael_agent.raphael_yaml as yaml
     from raphael_constants import reset_raphael_home_override, set_raphael_home_override
     from plugins.memory import parked_provider_notice
 

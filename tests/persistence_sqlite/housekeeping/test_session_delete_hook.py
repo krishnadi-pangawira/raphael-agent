@@ -9,7 +9,7 @@ import os
 
 import pytest
 
-import session_retention
+from raphael_agent import session_retention
 from raphael_cli.plugins import get_plugin_manager
 from raphael_constants import reset_raphael_home_override, set_raphael_home_override
 from persistence import SessionId

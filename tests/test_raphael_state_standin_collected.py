@@ -1,4 +1,4 @@
-"""A writable ``raphael_state.SessionDB`` stand-in collected unclosed releases its store handle without deadlocking.
+"""A writable ``raphael_agent.raphael_state.SessionDB`` stand-in collected unclosed releases its store handle without deadlocking.
 
 The cyclic GC runs a finalizer on whatever thread allocates, including one inside a lock the release takes: the store
 handle's own, the shared-backend cache's, the registry's, a path's lifecycle lock, the file's read budget, the WAL
@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pytest
 
-import raphael_state
+from raphael_agent import raphael_state
 import persistence_assembly
 from persistence.sqlite import _registry as holders
 from persistence_assembly import close_all_stores, open_persistence, profile_scope

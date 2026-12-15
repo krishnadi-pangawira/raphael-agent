@@ -11,7 +11,7 @@ import zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-import raphael_yaml
+from raphael_agent import raphael_yaml
 import pytest
 
 from scripts.bundles.release_artifacts import materialize, record, stamp_matches

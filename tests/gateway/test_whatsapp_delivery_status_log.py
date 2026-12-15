@@ -31,7 +31,7 @@ class _Resp:
 
 @pytest.mark.asyncio
 async def test_delivery_status_is_logged_to_gateway_log_and_never_dispatched(caplog):
-    from raphael_logging import COMPONENT_PREFIXES
+    from raphael_agent.raphael_logging import COMPONENT_PREFIXES
     from plugins.platforms.whatsapp.adapter import WhatsAppAdapter
 
     adapter = WhatsAppAdapter(PlatformConfig(enabled=True, extra={}))

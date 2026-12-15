@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 from tests.gateway.test_surface_admission import _authority
 from tests.waiting import async_wait_until
 

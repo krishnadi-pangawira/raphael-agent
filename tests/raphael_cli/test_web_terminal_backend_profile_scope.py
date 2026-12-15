@@ -7,7 +7,7 @@ config files under a temp home.
 
 from __future__ import annotations
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 
 pytest.importorskip("fastapi")

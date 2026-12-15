@@ -16,7 +16,7 @@ import tomllib
 from pathlib import Path
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 import pm.workspace as ws
 from tests.pm import _fixtures

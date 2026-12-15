@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import pytest
 
-import raphael_logging
+from raphael_agent import raphael_logging
 
 
 @pytest.fixture

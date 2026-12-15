@@ -7,7 +7,7 @@ The whole point is that changing one token never disturbs the rest of the look
 import os
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli import skin_cmd
 from raphael_constants import get_raphael_home

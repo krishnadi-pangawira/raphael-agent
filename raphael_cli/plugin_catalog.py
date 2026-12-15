@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 from datetime import UTC
 from raphael_cli._startup_fast import project_root_str
 

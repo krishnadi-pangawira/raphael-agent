@@ -288,7 +288,7 @@ class TestHasAnyProviderConfigured:
 
     def test_config_provider_counts(self, monkeypatch, tmp_path):
         """config.yaml with model.provider set should count as configured."""
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
         from raphael_cli import config as config_module
         raphael_home = tmp_path / ".raphael"
         raphael_home.mkdir()
@@ -336,7 +336,7 @@ class TestHasAnyProviderConfigured:
         loop in ``except Exception``, so we also record every call — any
         recorded call proves the sweep ran even if the raise was swallowed.
         """
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
         raphael_home = self._setup_home(monkeypatch, tmp_path)
         (raphael_home / "config.yaml").write_text(yaml.safe_dump({
             "model": {"default": "anthropic/claude-opus-4.6", "provider": "openrouter"},
@@ -357,7 +357,7 @@ class TestHasAnyProviderConfigured:
     def test_config_base_url_api_key_skips_registry_sweep(self, monkeypatch, tmp_path):
         """Custom endpoint (base_url/api_key in config, no provider) must also
         short-circuit before the registry sweep."""
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
         raphael_home = self._setup_home(monkeypatch, tmp_path)
         (raphael_home / "config.yaml").write_text(yaml.safe_dump({
             "model": {

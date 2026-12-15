@@ -54,7 +54,7 @@ def _persist_branch(db, new_key: str, parent_key: str, title: str, history: list
                 persistence.sessions.set_auto_title(new_key, title, source=TitleSource(title_source))
             sync_flushed_message_markers(history, rows)
         except Exception as exc:
-            from storage_errors import is_disk_full_error
+            from raphael_agent.storage_errors import is_disk_full_error
             if compensate and not is_disk_full_error(exc):
                 try:
                     _discard_unadmitted(persistence, new_key)
@@ -66,7 +66,7 @@ def _persist_branch(db, new_key: str, parent_key: str, title: str, history: list
 def _discard_unadmitted(persistence, key: str) -> None:
     """Remove a row this flow just created and nobody was admitted against, so it can be lazily recreated."""
     from gateway.session_ingress_media import native_inputs_root
-    from session_retention import after_sessions_removed
+    from raphael_agent.session_retention import after_sessions_removed
     removed = persistence.sessions.discard_unadmitted(key, media_root=str(native_inputs_root()))
     # An admitted row took the fenced delete, which retired the id: its post-commit work follows.
     if removed and persistence.runtime.retired_session(key):

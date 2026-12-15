@@ -14,9 +14,9 @@ import sys
 
 import pytest
 
-import process_identity
-import storage_limits
-import storage_user_copy
+from raphael_agent import process_identity
+from raphael_agent import storage_limits
+from raphael_agent import storage_user_copy
 from persistence.core.errors import (
     CorruptStoreError,
     DeletedWalGeneration,
@@ -28,9 +28,9 @@ from persistence.core.errors import (
     StoreReplaced,
 )
 from persistence.core.keys import session_key_profile
-from session_keys import profile_from_session_key, profile_from_session_key_namespace
-from session_rescue import divert_session_transcript_jsonl
-from storage_errors import classify_persistence_error, is_disk_full_error, is_lock_contention, is_malformed_db_error
+from raphael_agent.session_keys import profile_from_session_key, profile_from_session_key_namespace
+from raphael_agent.session_rescue import divert_session_transcript_jsonl
+from raphael_agent.storage_errors import classify_persistence_error, is_disk_full_error, is_lock_contention, is_malformed_db_error
 
 
 @pytest.mark.parametrize(("key", "keyed", "namespaced"), [

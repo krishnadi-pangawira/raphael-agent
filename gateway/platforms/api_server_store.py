@@ -58,7 +58,7 @@ def delete_session(store, session_id, sessions_dir) -> bool:
     holds a live lease), then run the post-delete work: hook, retired media, transcript files under *sessions_dir*.
     True when a row was removed."""
     from gateway.session_ingress_media import native_inputs_root
-    from session_retention import after_sessions_removed
+    from raphael_agent.session_retention import after_sessions_removed
     removed = store.sessions.delete(session_id, refuse_guarded=True, media_root=str(native_inputs_root()))
     after_sessions_removed(store, store.scope.profile_dir, removed, reason="delete", primary=session_id,
                            sessions_dir=sessions_dir)

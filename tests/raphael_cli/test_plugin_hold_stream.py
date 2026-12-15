@@ -6,7 +6,7 @@ registration keeps streaming. The hold lives as long as the registration and nev
 another profile's plugin manager.
 """
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 
 from raphael_cli.plugins import PluginContext, PluginManager, PluginManifest

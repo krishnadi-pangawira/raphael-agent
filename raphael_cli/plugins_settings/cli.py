@@ -145,7 +145,7 @@ def _edit_boolean(field, spec) -> Any:
 def parse_json_value(raw: str) -> Any:
     """A list/mapping typed as JSON or YAML, restricted to JSON values (an unquoted YAML date or
     timestamp would save, then break every later listing)."""
-    import raphael_yaml
+    from raphael_agent import raphael_yaml
     try:
         value = raphael_yaml.safe_load(raw)
     except raphael_yaml.YAMLError:

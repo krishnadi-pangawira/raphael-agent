@@ -9,7 +9,7 @@ process under ``host`` exactly as under ``in_process``. Keeping hooks out of the
 import sys
 from unittest.mock import patch
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 
 from gateway.hooks import HookRegistry

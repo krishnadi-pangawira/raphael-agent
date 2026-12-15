@@ -18,7 +18,7 @@ from persistence.sqlite import _registry as registry
 from persistence.sqlite._holder import StoreHolder
 from persistence.sqlite.conversation._store.messages import append_message
 from persistence.sqlite.conversation._store.sessions import create_session, end_session
-from session_retention import run_auto_prune_and_vacuum
+from raphael_agent.session_retention import run_auto_prune_and_vacuum
 from tests.contracts._scopes import MEDIA_ROOT
 
 

@@ -16,7 +16,7 @@ from contextlib import suppress
 from pathlib import Path
 from typing import Any
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 # Named for the package, not this module: log configs and log readers know the ``utils`` logger.
 logger = logging.getLogger("utils")

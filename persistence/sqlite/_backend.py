@@ -33,7 +33,7 @@ from persistence import (
     PermanentStoreError, PersistenceCapabilities, PersistenceError, ProfileScope, SearchIndexCorrupt, StoreContention,
     StoreQuarantined, StoreReplaced, StoreUnavailable, TransientStoreError,
 )
-from storage_errors import is_disk_full_error, is_fts_scoped_corruption_error, is_sqlite_lock_error
+from raphael_agent.storage_errors import is_disk_full_error, is_fts_scoped_corruption_error, is_sqlite_lock_error
 
 from . import _registry
 from ._holder import StoreHolder
@@ -171,7 +171,7 @@ def _home_bound(home: Path) -> Iterator[None]:
     bound home sets that folder up as a Raphael home (``sessions/``, ``logs/``, ``persona.py`` and the rest). Only the
     home moves: a bound scope, its secrets and its terminal policy stay the caller's."""
     from raphael_constants import get_raphael_home, raphael_home_key
-    from raphael_scope import push_state
+    from raphael_agent.raphael_scope import push_state
 
     bind = (home / "config.yaml").is_file() and raphael_home_key(home) != raphael_home_key(get_raphael_home())
     token = push_state(home=str(home)) if bind else None

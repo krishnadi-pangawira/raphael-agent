@@ -28,7 +28,7 @@ conn.close()
 
 @pytest.fixture
 def delete_mode_db(tmp_path, monkeypatch) -> Path:
-    import sqlite_support
+    from raphael_agent import sqlite_support
     monkeypatch.setattr(sqlite_support, "resolve_journal_mode", lambda: "delete")
     db = tmp_path / "state.db"
     handle = StoreHolder(db)

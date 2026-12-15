@@ -11,7 +11,7 @@ import pytest
 from agent.i18n import t
 from gateway.config import Platform
 from gateway.control_socket import GatewayControlServer
-from storage_user_copy import error_type_name
+from raphael_agent.storage_user_copy import error_type_name
 from gateway.parked_route_refusal import ParkedProfileRefusal
 from persistence.core.errors import AuthorityRefusal, FenceStale, StaleFenceKind, UnknownExecution
 from persistence.sqlite._backend import translated

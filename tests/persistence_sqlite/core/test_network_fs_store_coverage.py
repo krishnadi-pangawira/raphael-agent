@@ -1,15 +1,15 @@
 """Every Raphael SQLite store shares the network-filesystem journal policy (one helper, not per-store copies).
 
 Converting state.db alone left ``cron/executions.db``, ``cron/deliveries.db``, ``response_store.db`` and
-``projects.db`` in WAL. Each store opens through ``sqlite_support.apply_wal_with_fallback`` (directly or via
-``sqlite_support.open_db``), so a fresh one on a network mount starts in DELETE like state.db does.
+``projects.db`` in WAL. Each store opens through ``raphael_agent.sqlite_support.apply_wal_with_fallback`` (directly or via
+``raphael_agent.sqlite_support.open_db``), so a fresh one on a network mount starts in DELETE like state.db does.
 """
 
 import sqlite3
 
 import pytest
 
-import sqlite_support
+from raphael_agent import sqlite_support
 from persistence.sqlite._holder import StoreHolder
 from persistence.sqlite.conversation._store.sessions import create_session
 

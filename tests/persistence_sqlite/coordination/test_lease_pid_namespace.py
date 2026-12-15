@@ -17,9 +17,9 @@ import psutil
 import pytest
 
 from persistence.sqlite._state import common as state_common
-import process_identity
+from raphael_agent import process_identity
 from agent.conversation_compression import _compression_lock_holder
-from process_identity import LocalPidNamespace
+from raphael_agent.process_identity import LocalPidNamespace
 from persistence.sqlite.conversation._store.sessions import create_session
 
 _OURS, _SIBLING = "111", "222"

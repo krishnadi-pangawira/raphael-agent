@@ -156,7 +156,7 @@ class TestLoadMCPConfig:
         self, tmp_path, monkeypatch
     ):
         import json
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
         from raphael_cli.agent_plugins import MCP_SCHEMA_V1, PLUGIN_SCHEMA_V1
         from raphael_cli import plugins as plugins_mod
 

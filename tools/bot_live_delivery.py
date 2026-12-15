@@ -13,7 +13,7 @@ import re
 import time
 import uuid
 from contextlib import ExitStack, contextmanager
-from raphael_dir_acl import make_user_dir, unusable_dir_remedy
+from raphael_agent.raphael_dir_acl import make_user_dir, unusable_dir_remedy
 
 from utils import atomic_json_write, fsync_directory
 from pathlib import Path

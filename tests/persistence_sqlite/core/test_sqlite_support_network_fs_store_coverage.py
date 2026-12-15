@@ -1,4 +1,4 @@
-"""Stores that open through ``sqlite_support.open_db`` share the network-filesystem journal policy.
+"""Stores that open through ``raphael_agent.sqlite_support.open_db`` share the network-filesystem journal policy.
 
 A fresh store on a network mount starts in DELETE like ``state.db`` does: the generic ``open_db`` path and the
 hosted-room ``shared-state.db`` write connection both reach ``apply_wal_with_fallback``.
@@ -8,7 +8,7 @@ import sqlite3
 
 import pytest
 
-import sqlite_support
+from raphael_agent import sqlite_support
 
 
 @pytest.fixture()

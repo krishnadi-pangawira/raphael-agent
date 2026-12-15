@@ -321,7 +321,7 @@ def _yaml():
     """Shared YAML helpers or None (not a hard requirement for proxy discovery)."""
 
     try:
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
         return yaml
     except ImportError:
         return None

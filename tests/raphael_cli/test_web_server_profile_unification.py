@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import gateway.status as _gw_status
 import raphael_cli.config as _cfg_mod
 import raphael_cli.web_server_chat as _web_server_chat

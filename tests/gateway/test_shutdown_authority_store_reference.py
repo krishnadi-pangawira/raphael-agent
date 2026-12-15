@@ -35,7 +35,7 @@ async def test_authority_read_after_the_shutdown_closes_reopens_once_per_store(s
     assert "SessionDB close done" in caplog.text
 
     caplog.clear()
-    with caplog.at_level(logging.WARNING, logger="raphael_state"):
+    with caplog.at_level(logging.WARNING, logger="raphael_agent.raphael_state"):
         for authority in authorities:
             assert authority.persistence.sessions.get("nope") is None
             assert authority.persistence.admissions.pending_targets(statuses=frozenset({"queued"})) == frozenset()

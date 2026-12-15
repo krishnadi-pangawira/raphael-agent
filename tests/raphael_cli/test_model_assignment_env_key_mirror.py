@@ -13,7 +13,7 @@ import importlib
 import os
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import raphael_cli.web_server_config as _web_server_config
 
 

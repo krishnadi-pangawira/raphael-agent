@@ -481,7 +481,7 @@ def _read_mapping(path: Path, parse: Callable[[str], Any]) -> dict[str, Any]:
 
 
 def _parse_yaml(text: str) -> Any:
-    import raphael_yaml
+    from raphael_agent import raphael_yaml
 
     try:
         return raphael_yaml.safe_load(text)

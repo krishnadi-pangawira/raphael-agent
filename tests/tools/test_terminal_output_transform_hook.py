@@ -172,7 +172,7 @@ def test_terminal_output_transform_does_not_change_approval_or_exit_code_meaning
 
 
 def test_terminal_output_transform_integration_with_real_plugin(monkeypatch, tmp_path):
-    import raphael_yaml as yaml
+    import raphael_agent.raphael_yaml as yaml
 
     raphael_home = Path(os.environ["RAPHAEL_HOME"])
     plugins_dir = raphael_home / "plugins"

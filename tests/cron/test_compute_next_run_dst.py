@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 
 pytest.importorskip("croniter")
 
-import raphael_time
+from raphael_agent import raphael_time
 from cron.jobs import compute_next_run
 
 TORONTO = ZoneInfo("America/Toronto")

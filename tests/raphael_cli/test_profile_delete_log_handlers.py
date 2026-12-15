@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-import raphael_logging
+from raphael_agent import raphael_logging
 from raphael_cli import profiles
 from raphael_constants import reset_raphael_home_override, set_raphael_home_override
 

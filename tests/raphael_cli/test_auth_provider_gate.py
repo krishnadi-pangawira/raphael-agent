@@ -7,7 +7,7 @@ import pytest
 def _write_config(tmp_path, config: dict) -> None:
     raphael_home = tmp_path / "raphael"
     raphael_home.mkdir(parents=True, exist_ok=True)
-    import raphael_yaml as yaml
+    import raphael_agent.raphael_yaml as yaml
     (raphael_home / "config.yaml").write_text(yaml.safe_dump(config))
 
 

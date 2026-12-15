@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 
 POOL_KEY = "sk-real-b-ai-pool-key-12345"

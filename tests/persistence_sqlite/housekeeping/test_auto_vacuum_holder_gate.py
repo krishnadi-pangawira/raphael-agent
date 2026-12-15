@@ -1,6 +1,6 @@
 """Automatic maintenance of a SQLite backend store never VACUUMs under a foreign writer (#110054).
 
-``session_retention.run_auto_prune_and_vacuum`` runs the SAME store rewrite as ``raphael sessions optimize``
+``raphael_agent.session_retention.run_auto_prune_and_vacuum`` runs the SAME store rewrite as ``raphael sessions optimize``
 (VACUUM + TRUNCATE checkpoint) from CLI and gateway startup. The manual command refuses while a
 sibling writer holds the store; the automatic producer must skip for the same reason: a rewritten
 generation under a live holder is what leaves every agent refusing turns. It only ever skips.
@@ -13,7 +13,7 @@ import pytest
 
 from persistence.sqlite.conversation._store.messages import append_message
 from persistence.sqlite.conversation._store.sessions import create_session, end_session
-from session_retention import run_auto_prune_and_vacuum
+from raphael_agent.session_retention import run_auto_prune_and_vacuum
 from tests.contracts._scopes import MEDIA_ROOT
 
 pytestmark = pytest.mark.platforms("posix")  # holder scan is unavailable on Windows

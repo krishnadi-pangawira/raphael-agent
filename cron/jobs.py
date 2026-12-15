@@ -47,8 +47,8 @@ from typing import Optional, Dict, List, Any, Callable, Set, Tuple, Union, Colle
 
 logger = logging.getLogger(__name__)
 
-from raphael_time import now as _raphael_now
-from raphael_time import get_timezone
+from raphael_agent.raphael_time import now as _raphael_now
+from raphael_agent.raphael_time import get_timezone
 from raphael_cli.observability.shared_metrics_gateway import record_cron_missed
 from utils import atomic_replace, atomic_write_text, fsync_directory, mkstemp_beside
 
@@ -822,7 +822,7 @@ def parse_schedule(schedule: str) -> dict[str, Any]:
         try:
             dt = datetime.fromisoformat(schedule)
             # Naive timestamps become aware in the CONFIGURED Raphael timezone (not server-local):
-            # the due-check compares against raphael_time.now().
+            # the due-check compares against raphael_agent.raphael_time.now().
             # Make naive timestamps timezone-aware at parse time so the stored value doesn't depend on the
             # system timezone matching at check time. UTC) while now() runs in Asia/Kolkata, the stored
             # instant would land hours off from the user's wall-clock intent — far enough that one-shots

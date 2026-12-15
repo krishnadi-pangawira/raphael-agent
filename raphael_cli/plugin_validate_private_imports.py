@@ -260,7 +260,7 @@ def private_import_findings(plugin_dir: Path) -> list[str]:
 # import, but no import names it, so the import pass above cannot see it.
 _CORE_HANDLE_SOURCES = ("run_agent.py", "agent/turn_*.py", "gateway/run.py", "gateway/run_*.py",
                         "raphael_cli/plugins.py")
-# The removed session store's private method names (main's ``raphael_state.py`` and ``raphael_state_*.py``); they go
+# The removed session store's private method names (main's ``raphael_agent/raphael_state.py`` and ``raphael_state_*.py``); they go
 # with the ``raphael_state`` stand-in.
 _REMOVED_STORE_PRIVATE_METHODS = (
     "_acquire_path_permit", "_acquire_process_permit", "_active_clause", "_active_transcript_counts",

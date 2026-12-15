@@ -3,7 +3,7 @@
 from datetime import datetime, timezone, UTC
 from zoneinfo import ZoneInfo
 
-import raphael_time
+from raphael_agent import raphael_time
 import pytest
 
 from cron import jobs

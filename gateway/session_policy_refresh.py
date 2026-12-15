@@ -254,7 +254,7 @@ async def refresh_resumed_policy(authority, ref, *, attached=False):
         await (commit_refresh(authority, ref, adopt_only=True) if attached else commit_refresh(authority, ref))
     except Exception as exc:  # health: allow BLE001 -- a refresh is best-effort; the resume itself must proceed
         from persistence.core.errors import TransientStoreError
-        from storage_user_copy import error_type_name
+        from raphael_agent.storage_user_copy import error_type_name
         reason = (None if isinstance(exc, TransientStoreError) else getattr(exc, 'reason', None)) or error_type_name(exc)
         busy = reason in {'session_busy', 'unknown_execution', 'revision_conflict'}
         if getattr(exc, 'field', None):

@@ -23,7 +23,7 @@ from agent.deadline import poll_until
 from agent.redact import redact_sensitive_text
 from cron.executions import _owner_is_live, _process_start_time
 from raphael_constants import get_raphael_home
-from raphael_time import now as _raphael_now
+from raphael_agent.raphael_time import now as _raphael_now
 
 logger = logging.getLogger(__name__)
 

@@ -577,7 +577,7 @@ def soak_env(tmp_path, monkeypatch):
     else:
         os.environ["TZ"] = original_tz
     time.tzset()
-    import raphael_time
+    from raphael_agent import raphael_time
 
     raphael_time.reset_cache()
 

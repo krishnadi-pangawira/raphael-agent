@@ -29,7 +29,7 @@ from pathlib import Path
 from typing import Optional, Sequence
 
 from raphael_constants import display_raphael_home, get_default_raphael_root, get_raphael_home
-from raphael_logging import canonical_logger_name
+from raphael_agent.raphael_logging import canonical_logger_name
 
 # Known log files (name → filename)
 LOG_FILES = {
@@ -209,7 +209,7 @@ def tail_log(
 
     component_prefixes = None
     if component:
-        from raphael_logging import COMPONENT_PREFIXES
+        from raphael_agent.raphael_logging import COMPONENT_PREFIXES
         component_lower = component.lower()
         if component_lower not in COMPONENT_PREFIXES:
             available = ", ".join(sorted(COMPONENT_PREFIXES))

@@ -8,7 +8,7 @@ import pytest
 @pytest.fixture
 def client(monkeypatch, _isolate_raphael_home):
     starlette = pytest.importorskip("starlette.testclient")
-    import raphael_state
+    from raphael_agent import raphael_state
     from raphael_cli.web_server import app, _SESSION_HEADER_NAME, _SESSION_TOKEN
     from raphael_constants import get_raphael_home
 

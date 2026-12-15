@@ -17,7 +17,7 @@ from __future__ import annotations
 import threading
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 
 @pytest.fixture

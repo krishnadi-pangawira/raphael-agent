@@ -5,7 +5,7 @@ lands, this process's or another connection's."""
 import sqlite3
 import threading
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from persistence_assembly import open_persistence, profile_scope
 from tests.fixtures.storage_holder import raw_holder

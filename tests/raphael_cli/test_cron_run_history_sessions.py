@@ -14,7 +14,7 @@ import pytest
 
 import raphael_cli.web_routers.cron as cron_routes
 import raphael_cli.web_routers.sessions as session_routes
-import raphael_time
+from raphael_agent import raphael_time
 from cron import executions, jobs
 from persistence_assembly import close_stores_under
 from tests.fakes.cron_owner import admit_fire, cron_owner

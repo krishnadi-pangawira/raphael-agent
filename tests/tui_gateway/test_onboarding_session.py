@@ -472,7 +472,7 @@ def test_a_writer_handle_deletes_the_chat_and_its_files_after_the_commit(root, w
     sessions_dir.mkdir(exist_ok=True)
     (sessions_dir / "gone.jsonl").write_text("{}\n", encoding="utf-8")
     removed = []
-    monkeypatch.setattr("session_retention.emit_session_deleted",
+    monkeypatch.setattr("raphael_agent.session_retention.emit_session_deleted",
                         lambda home, ids, **kw: removed.append((list(ids), kw["reason"], kw["primary"])))
 
     assert server._delete_unfinished_chat(db, "gone", sessions_dir=sessions_dir, media_root=str(root / "media"),

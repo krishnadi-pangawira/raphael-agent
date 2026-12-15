@@ -15,7 +15,7 @@ from pathlib import Path
 import stat
 import threading
 import time
-from raphael_dir_acl import make_user_dir
+from raphael_agent.raphael_dir_acl import make_user_dir
 
 logger = logging.getLogger(__name__)
 

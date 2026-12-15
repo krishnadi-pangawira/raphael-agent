@@ -1,6 +1,6 @@
 """Config v50: the bundled tirith scanner left Raphael."""
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 
 class TestRetiredTirithKeys:

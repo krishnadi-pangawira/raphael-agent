@@ -8,7 +8,7 @@ These tests pin the new behavior: reads and writes land in the REQUESTED
 profile's RAPHAEL_HOME, and the dashboard's own profile stays untouched.
 """
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import gateway.status as _gw_status
 
 

@@ -3,7 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 
-import raphael_yaml
+from raphael_agent import raphael_yaml
 import pytest
 
 from tests.ci.desktop_release_roles import (

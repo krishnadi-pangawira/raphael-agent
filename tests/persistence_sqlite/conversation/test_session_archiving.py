@@ -2,7 +2,7 @@ import time
 
 import pytest
 
-import session_retention
+from raphael_agent import session_retention
 from persistence.housekeeping.maintenance import PruneCriteria
 from persistence.sqlite.conversation._store.messages import append_message
 from persistence.sqlite.conversation._store.sessions import (

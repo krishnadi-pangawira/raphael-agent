@@ -558,7 +558,7 @@ def _load_resume_transcript(persistence, stored_id: str, *, model_history_only: 
     """(raw_history, display_history, ancestor_prefix) for a cold resume. The full lineage is materialized
     only while it fits sessions.max_resume_messages (the transcript is REST-paginated), else the tip alone."""
     from persistence.conversation.messages import ConversationRequest, ResumeTooLarge
-    from storage_limits import resolved_max_resume_messages
+    from raphael_agent.storage_limits import resolved_max_resume_messages
     tip = ConversationRequest(repair_alternation=True, include_row_ids=True)
     if model_history_only:
         raw_history = [m.as_openai_message() for m in persistence.messages.read_conversation(stored_id, tip)]

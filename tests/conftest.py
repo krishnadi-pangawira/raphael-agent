@@ -713,7 +713,7 @@ def scratch_prune_spawns(monkeypatch):
     """No test starts a real detached scratch prune (one would outlive the test, and get any
     Popen mock the test installed): ``spawn_prune`` only records the scratch dir it was given.
     A test that needs the real child runs a launcher in a subprocess."""
-    import raphael_constants_scratch_detach
+    from raphael_agent import raphael_constants_scratch_detach
 
     spawned: list = []
     monkeypatch.setattr(raphael_constants_scratch_detach, "spawn_prune", spawned.append)
@@ -1013,7 +1013,7 @@ def _wal_is_usable() -> bool:
     (fixed → WAL). The same test then passes in one and fails in the other.
 
     The version predicate is duplicated from
-    ``sqlite_support.is_sqlite_wal_reset_vulnerable`` (upstream
+    ``raphael_agent.sqlite_support.is_sqlite_wal_reset_vulnerable`` (upstream
     fixed ranges, stable) rather than imported, so collecting this conftest
     loads no store module, and ``test_conftest_wal_gate.py`` pins the two
     implementations in agreement.
@@ -1118,7 +1118,7 @@ def _pytest_disk_temp_root(native: Path) -> Path:
     one (``scripts/run_tests_parallel.py::_runner_scratch_root``), else a plain (not
     dot-prefixed — hidden-dir search tests would see every fixture as hidden) sibling of
     the native home. Entries idle for a day are swept on the way in."""
-    from raphael_constants_scratch import prune_idle_entries
+    from raphael_agent.raphael_constants_scratch import prune_idle_entries
 
     if os.name != "nt" and os.path.isdir("/var/tmp"):  # no-tmp: ok — disk-backed FHS root
         root = Path("/var/tmp/raphael-pytest")  # no-tmp: ok — /var/tmp is disk-backed by FHS, never tmpfs

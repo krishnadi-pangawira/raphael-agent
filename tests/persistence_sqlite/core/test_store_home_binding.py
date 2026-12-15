@@ -7,10 +7,10 @@ from pathlib import Path
 
 import pytest
 
-import session_retention
+from raphael_agent import session_retention
 from agent.runtime_scope import bind_state, scope_for_profile
 from raphael_constants import get_raphael_home
-from raphael_scope import current_scope
+from raphael_agent.raphael_scope import current_scope
 from persistence.sqlite._backend import _home_bound
 
 

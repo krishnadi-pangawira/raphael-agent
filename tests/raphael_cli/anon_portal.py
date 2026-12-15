@@ -148,7 +148,7 @@ def install_portal(monkeypatch, tmp_path, fake: FakePortal | None = None) -> Fak
 
 
 def as_local_desktop_backend(monkeypatch) -> None:
-    """Every activity in this test is work for the local Desktop (``process_identity.serving_local_desktop``),
+    """Every activity in this test is work for the local Desktop (``raphael_agent.process_identity.serving_local_desktop``),
     threads included."""
     from contextvars import ContextVar
     from raphael_cli import process_identity

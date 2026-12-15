@@ -8,7 +8,7 @@ import os
 import threading
 import time
 from contextlib import contextmanager
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 from fastapi import Depends, FastAPI, HTTPException, Request, WebSocket, WebSocketException
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles

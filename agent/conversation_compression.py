@@ -38,11 +38,11 @@ from agent.conversation_compression_telemetry import (
     _emit_compression_attempt_telemetry, _record_committed_attempt_effect, _snapshot_compression_effect_input,
 )
 from agent.memory_provider import PRE_COMPRESS_CHECKPOINT_API_VERSION
-from storage_user_copy import error_type_name
+from raphael_agent.storage_user_copy import error_type_name
 from agent.model_metadata import estimate_messages_tokens_rough, estimate_request_tokens_rough
 from agent.session_activity import ActivityProvenance, normalize_activity_provenance
 from agent.usage_anchor import set_usage_anchor
-from process_identity import holder_namespace_token
+from raphael_agent.process_identity import holder_namespace_token
 from session_rules.session_ids import new_session_id as mint_session_id
 from agent.conversation_compression_watermark import held_archive_watermark
 from agent.conversation_compression_store import (
@@ -1476,7 +1476,7 @@ def _rebind_session_context(session_id: str) -> None:
     except Exception:
         os.environ["RAPHAEL_SESSION_ID"] = session_id
     with contextlib.suppress(Exception):
-        from raphael_logging import set_session_context
+        from raphael_agent.raphael_logging import set_session_context
         set_session_context(session_id)
 
 
@@ -1488,7 +1488,7 @@ def context_engine_persistence(hook, persistence):
 def context_engine_session_db(agent, session_db):
     """The ``session_db`` the agent's context engine binds. The built-in compressor takes the agent's store; a plugin
     engine is outside code written against ``SessionDB``, so over a storage interface handle it takes the deprecated
-    ``raphael_state.SessionDB`` on the same profile's store, one per agent (``close_context_engine_session_db``)."""
+    ``raphael_agent.raphael_state.SessionDB`` on the same profile's store, one per agent (``close_context_engine_session_db``)."""
     from agent.context_compressor import ContextCompressor
     from persistence_assembly import Persistence
 
@@ -1496,7 +1496,7 @@ def context_engine_session_db(agent, session_db):
         return session_db
     plugin_db = getattr(agent, "_context_engine_session_db", None)
     if plugin_db is None:
-        import raphael_state
+        from raphael_agent import raphael_state
 
         plugin_db = agent._context_engine_session_db = raphael_state._engine_session_db(
             agent.context_compressor, session_db.scope.profile_dir / "state.db", read_only=session_db.read_only)
@@ -1630,7 +1630,7 @@ def recover_rotated_compression_session(agent: Any) -> Optional[list[dict[str, A
 
 
 def _compression_lock_holder(agent: Any) -> str:
-    """Build a unique lock holder id: ``pid[:pidns]:tid:agent-instance:uuid`` (pidns: see ``process_identity.holder_namespace_token``).
+    """Build a unique lock holder id: ``pid[:pidns]:tid:agent-instance:uuid`` (pidns: see ``raphael_agent.process_identity.holder_namespace_token``).
     pid+tid tell crashed holders apart; instance id and per-acquire uuid disambiguate co-resident/pooled agents."""
     return f"pid={os.getpid()}{holder_namespace_token()}:tid={threading.get_ident()}:agent={id(agent):x}:nonce={uuid.uuid4().hex[:8]}"
 

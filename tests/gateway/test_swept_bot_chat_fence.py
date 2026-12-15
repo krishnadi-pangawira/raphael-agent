@@ -11,7 +11,7 @@ def test_a_swept_bot_chat_generation_is_never_reissued(owner, tmp_path):
     from gateway.session_controls import AuthorityConnection
     from gateway.session_ingress_media import native_inputs_root
     from gateway.session_local import create_local_session
-    from session_retention import after_sessions_removed
+    from raphael_agent.session_retention import after_sessions_removed
     owner.runner.adapters = {}
     actor = AuthorityConnection(owner, object(), {'user_id': 'human'}).actor
     request_id = _bot_chat_creation_id(owner, actor)

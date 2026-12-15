@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli.config import DEFAULT_CONFIG
 

@@ -28,7 +28,7 @@ FOLLOW_SECTIONS = (*FOLLOW_MODEL_SECTIONS, 'platform_toolsets')
 # A chat created on the welcome trial's model carries it too (``stage_local_session``), so a provider the user
 # connects later replaces that model.
 FOLLOW_ADOPTED = 'follow_adopted'
-# A Desktop chat its creator's connection declared local (``process_identity.local_desktop_client``): its
+# A Desktop chat its creator's connection declared local (``raphael_agent.process_identity.local_desktop_client``): its
 # turns run as work for the local Desktop (``local_desktop_turn``). Owner-set in the policy's own config, so
 # an exact create retry from a socket whose declaration has not landed carries the same creation request,
 # and ``launch_request`` never echoes it.

@@ -15,7 +15,7 @@ import pytest
 from datetime import datetime, timedelta, timezone, UTC
 from unittest.mock import patch
 
-import raphael_time
+from raphael_agent import raphael_time
 
 
 def _reset_raphael_time_cache():
@@ -24,7 +24,7 @@ def _reset_raphael_time_cache():
 
 
 # =========================================================================
-# raphael_time.now() — core helper
+# raphael_agent.raphael_time.now() — core helper
 # =========================================================================
 
 class TestRaphaelTimeNow:

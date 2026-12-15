@@ -12,7 +12,7 @@ import os
 from unittest.mock import patch
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli.personality import (
     BUILTIN_PERSONALITIES,

@@ -11,7 +11,7 @@ import threading
 from types import SimpleNamespace
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import raphael_cli.web_server_gateway as _web_server_gateway
 import raphael_cli.web_server_profiles as _web_server_profiles
 

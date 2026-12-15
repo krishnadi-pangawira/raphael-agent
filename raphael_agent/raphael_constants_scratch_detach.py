@@ -13,7 +13,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-import raphael_constants_scratch as rules
+import raphael_agent.raphael_constants_scratch as rules
 
 logger = logging.getLogger(__name__)
 
@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 # decide what the child imports; it gets the launcher's own ``sys.path`` (repo root, PM/venv
 # site-packages), not ``raphael_bootstrap``, whose boot hook would schedule another prune.
 _CHILD = ("import sys; sys.path[:] = sys.argv[3:]; "
-          "import raphael_constants_scratch_detach as d; d.run(*sys.argv[1:3])")
+          "import raphael_agent.raphael_constants_scratch_detach as d; d.run(*sys.argv[1:3])")
 
 
 def spawn_prune(scratch: Path) -> None:

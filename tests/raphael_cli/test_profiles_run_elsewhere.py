@@ -257,7 +257,7 @@ def test_desktop_cron_ticker_never_ticks_a_marked_profile(root, monkeypatch):
 
     monkeypatch.setattr("raphael_cli.profiles._check_gateway_running", lambda home: False)
     monkeypatch.setattr("raphael_cli.profiles._served_by_running_multiplexer", lambda name: False)
-    monkeypatch.setattr("raphael_logging.enable_profile_log_routing", lambda homes: None)
+    monkeypatch.setattr("raphael_agent.raphael_logging.enable_profile_log_routing", lambda homes: None)
     captured = {}
 
     class _Provider:
@@ -356,7 +356,7 @@ def test_denied_profiles_folder_still_lists_the_backends_own_profile(root, monke
     # Two homes (the root's default and its own), so that backend arms the credential guard too.
     monkeypatch.setattr(secret_scope, "_MULTIPLEX_ACTIVE", False)
     monkeypatch.setattr(launch_profile_policy, "_snapshot", None)
-    monkeypatch.setattr("raphael_logging.enable_profile_log_routing", lambda homes: None)
+    monkeypatch.setattr("raphael_agent.raphael_logging.enable_profile_log_routing", lambda homes: None)
     assert launch_profile_policy.activate_multi_profile_hosting_eagerly() is True
 
 

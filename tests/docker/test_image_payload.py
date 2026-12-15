@@ -17,7 +17,7 @@ assert not list(store.glob('fetch-*')), 'completed download archives must not sh
 fact = Facts(store / 'facts.json').get('python')
 expected = get_package('python').binary(store / fact['entry'], current_target())
 assert Path(sys._base_executable).resolve() == expected.resolve()
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 print('PM interpreter and application dependencies load as raphael')
 """
     result = subprocess.run(

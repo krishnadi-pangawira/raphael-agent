@@ -13,9 +13,9 @@ from types import SimpleNamespace
 
 import pytest
 
-import raphael_logging
+from raphael_agent import raphael_logging
 from raphael_constants import reset_raphael_home_override, set_raphael_home_override
-from raphael_logging import RotatingFileHandler, _ProfileRoutingFileHandler
+from raphael_agent.raphael_logging import RotatingFileHandler, _ProfileRoutingFileHandler
 
 
 @pytest.fixture(autouse=True)

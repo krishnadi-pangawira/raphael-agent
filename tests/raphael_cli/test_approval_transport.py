@@ -8,7 +8,7 @@ import threading
 import time
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli.plugins import PluginContext, PluginManager, PluginManifest
 from tools import approval_context, approval_prompt

@@ -3,9 +3,9 @@
 What is virtual and what stays real:
 
 * ``VirtualClock`` is ONE epoch value in a file shared by every process of a scenario. It is
-  installed at the single wall-clock seam — ``raphael_time.datetime`` (every ``_raphael_now``
+  installed at the single wall-clock seam — ``raphael_agent.raphael_time.datetime`` (every ``_raphael_now``
   binding in cron/jobs.py, scheduler.py, executions.py, occurrences via jobs, ... resolves
-  ``raphael_time.now()`` -> ``datetime.now(tz)`` at call time) — plus the ``time.time()`` reads of
+  ``raphael_agent.raphael_time.now()`` -> ``datetime.now(tz)`` at call time) — plus the ``time.time()`` reads of
   cron.jobs / cron.scheduler / cron.executions (in-flight ages, ledger handoff grace, ticker
   heartbeat marker). ``time.monotonic`` stays real on purpose: it only paces REAL waits (lock
   deadlines, heartbeat thread cadence, reap/GC throttles).
@@ -244,7 +244,7 @@ def install(clock: VirtualClock, control: Control, setattr_fn=setattr) -> None:
     from cron import executions
     from cron import jobs
     from cron import scheduler
-    import raphael_time
+    from raphael_agent import raphael_time
     from gateway.outbound import send as send_message_tool
 
     setattr_fn(raphael_time, "datetime", _virtual_datetime_class(clock))

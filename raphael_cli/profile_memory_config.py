@@ -68,7 +68,7 @@ def clone_memory_provider_config(source_dir: Path, profile_dir: Path, provider: 
 
 def _load_config_dict(profile_dir: Path) -> Optional[dict]:
     """A profile's config.yaml mapping read through the config backend; None when absent or unreadable."""
-    from raphael_yaml import YAMLError
+    from raphael_agent.raphael_yaml import YAMLError
     from raphael_cli.config_backend import read_config_doc
     try:
         data = read_config_doc(profile_dir / "config.yaml") or {}

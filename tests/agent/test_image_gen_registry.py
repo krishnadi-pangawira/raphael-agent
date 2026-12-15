@@ -58,7 +58,7 @@ class TestGetActiveProvider:
 
 
     def test_explicit_config_wins(self, tmp_path, monkeypatch):
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
 
         monkeypatch.setenv("RAPHAEL_HOME", str(tmp_path))
         (tmp_path / "config.yaml").write_text(

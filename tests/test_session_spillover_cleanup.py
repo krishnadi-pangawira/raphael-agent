@@ -15,7 +15,7 @@ import pytest
 
 from gateway.session_ingress_media import native_inputs_root
 from persistence_assembly import open_persistence, profile_scope
-from session_retention import collect_retired_media
+from raphael_agent.session_retention import collect_retired_media
 from tests.fixtures.storage_holder import raw_holder
 from tests.fixtures.storage_seed import seed_messages, seed_session
 from tools.tool_result_storage import (
@@ -218,7 +218,7 @@ def test_nonfinite_retention_falls_back_and_still_sweeps(_home):
     """YAML ``.inf`` / ``.nan`` used to raise out of ``_spillover_retention_hours`` after the
     once-per-home flag was set — every later sweep silently skipped. Fallback cleanup must
     actually remove a stale file."""
-    import raphael_yaml as yaml  # the repo's YAML seam; PyYAML is not a pinned test dep
+    import raphael_agent.raphael_yaml as yaml  # the repo's YAML seam; PyYAML is not a pinned test dep
 
     with (_home / "config.yaml").open("w", encoding="utf-8") as fh:
         yaml.safe_dump({"sessions": {"retention_days": float("inf")}}, fh)

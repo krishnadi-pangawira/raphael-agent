@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Mapping, Optional, Set, Tuple, Union
 
 from raphael_constants import get_raphael_home, get_process_raphael_home, raphael_home_key
-from registration_lifecycle import replacement_coordinator
+from raphael_agent.registration_lifecycle import replacement_coordinator
 from utils import env_var_enabled
 from raphael_cli.config import load_config_readonly
 from raphael_cli.middleware import VALID_MIDDLEWARE

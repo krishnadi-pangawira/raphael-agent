@@ -72,7 +72,7 @@ Raphael 有多种不同的可插拔接口——有些使用 Python `register_*` 
 
 ```python
 # 迁移前
-from raphael_state import SessionDB
+from raphael_agent.raphael_state import SessionDB
 
 db = SessionDB(read_only=True)
 try:

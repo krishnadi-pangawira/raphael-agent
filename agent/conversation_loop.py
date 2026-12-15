@@ -61,7 +61,7 @@ from agent.turn_request_assembly import assemble_api_request
 from agent.turn_response_check import check_api_response
 from agent.turn_response_intake import normalize_model_response
 from agent.turn_tool_round import run_tool_round
-from raphael_logging import set_session_context
+from raphael_agent.raphael_logging import set_session_context
 from tools.skill_provenance import set_current_write_origin
 from utils import base_url_host_matches
 from session_rules.turns import (
@@ -78,7 +78,7 @@ from session_rules.turns import (
 
 logger = logging.getLogger(__name__)
 
-# Must mirror _STALE_TOOL_CALL_MARKER_RE in raphael_state.py; kept local so importing
+# Must mirror _STALE_TOOL_CALL_MARKER_RE in raphael_agent/raphael_state.py; kept local so importing
 # raphael_state (module-level DEFAULT_DB_PATH) is not forced at load time.
 _STALE_MARKER_RE = re.compile(r"^\[[A-Za-z_][A-Za-z0-9_.-]*\]$")
 

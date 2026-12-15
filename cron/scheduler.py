@@ -48,7 +48,7 @@ from raphael_cli.config import (
     load_config, load_config_readonly)
 from raphael_cli.config_backend import ConfigBackendUnavailable
 from raphael_cli.fallback_config import get_fallback_chain, scoped_fallback_chain
-from raphael_time import now as _raphael_now, safe_strftime
+from raphael_agent.raphael_time import now as _raphael_now, safe_strftime
 from agent.interrupt_compat import request_hard_interrupt
 from agent.delegation_context import (
     enter_non_dispatcher_owned_context, exit_non_dispatcher_owned_context)
@@ -2595,7 +2595,7 @@ def run_job(
             # Preparation exceptions historically propagate to the owner, rather than becoming
             # a scheduler result. The finally still owns the admission row's end attempt.
             raise
-        from storage_user_copy import error_type_name
+        from raphael_agent.storage_user_copy import error_type_name
         error_msg = f"{error_type_name(e)}: {e!s}"
         logger.exception("Job '%s' failed: %s", job_name, error_msg)
         # Cowork-style unreachable-model re-run (cron/unreachable_retry.py): flag failures where
@@ -4355,7 +4355,7 @@ if __name__ == "__main__":
         # log handler every adoption/ack failure below would otherwise be
         # invisible to the persistent log.
         try:
-            from raphael_logging import setup_logging
+            from raphael_agent.raphael_logging import setup_logging
 
             setup_logging(raphael_home=_get_raphael_home(), mode="cron")
         except Exception:

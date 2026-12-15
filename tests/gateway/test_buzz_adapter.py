@@ -255,7 +255,7 @@ class TestMultiplexProfileScope:
     ):
         """The gate must consult the profile's own config.yaml + secret scope,
         not the default profile's env values."""
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
         from raphael_constants import (
             reset_raphael_home_override,
             set_raphael_home_override,
@@ -307,7 +307,7 @@ class TestMultiplexProfileScope:
     ):
         """Loader parity (#125985): the documented top-level platforms.buzz shape passes the
         scoped gate, and an unconfigured sibling profile still fails closed (A→B→A)."""
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
         from raphael_constants import (
             reset_raphael_home_override,
             set_raphael_home_override,

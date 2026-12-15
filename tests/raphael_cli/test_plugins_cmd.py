@@ -11,7 +11,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 from tests.pm._fixtures import client, isolated_python
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli.plugins_cmd import (
     PluginOperationError,

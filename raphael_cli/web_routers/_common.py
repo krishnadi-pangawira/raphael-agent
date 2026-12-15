@@ -213,7 +213,7 @@ _STORE_STATUS_DETAIL_BY_CAUSE = {"deleted_wal": DELETED_WAL_DETAIL, "replaced": 
 def corrupt_store_status(db_path, exc) -> HTTPException:
     """The structured ``state_db_corrupt`` 503 for a malformed store, warning once per store per
     :data:`_CORRUPT_STORE_WARN_INTERVAL_S` (debug afterwards). Callers ``raise ... from exc``."""
-    from storage_errors import classify_persistence_error
+    from raphael_agent.storage_errors import classify_persistence_error
     key, now = str(db_path), time.monotonic()
     last = _corrupt_store_warned_at.get(key)
     detail = _STORE_STATUS_DETAIL_BY_CAUSE.get(classify_persistence_error(exc), CORRUPT_STORE_DETAIL)
@@ -232,7 +232,7 @@ def corrupt_store_as_status(db_path):
     payload, warning once per store per :data:`_CORRUPT_STORE_WARN_INTERVAL_S`.
     Busy/locked and every other error propagate unchanged."""
     from persistence.core.errors import CorruptStoreError, StoreReplaced
-    from storage_errors import is_malformed_db_error
+    from raphael_agent.storage_errors import is_malformed_db_error
 
     try:
         yield

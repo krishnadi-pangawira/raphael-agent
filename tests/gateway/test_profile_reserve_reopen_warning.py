@@ -14,7 +14,7 @@ from persistence_assembly import close_stores_under
 
 
 def _reopen_warnings(caplog) -> list[str]:
-    return [r.getMessage() for r in caplog.records if r.name == "raphael_state" and "reopening" in r.getMessage()]
+    return [r.getMessage() for r in caplog.records if r.name == "raphael_agent.raphael_state" and "reopening" in r.getMessage()]
 
 
 @pytest.fixture
@@ -60,7 +60,7 @@ async def test_unserve_then_serve_again_logs_no_reopen(served, caplog):
     await runner._unserve_profile("alpha", alpha)
     assert runner.session_authorities.for_home(alpha.resolve()) is None
 
-    with caplog.at_level(logging.WARNING, logger="raphael_state"):
+    with caplog.at_level(logging.WARNING, logger="raphael_agent.raphael_state"):
         assert await runner._serve_profile_runtime("alpha", alpha) is None
         authority = runner.session_authorities.for_home(alpha.resolve())
         assert authority.epoch > first_epoch
@@ -82,7 +82,7 @@ async def test_delete_then_same_name_recreate_logs_no_reopen(served, caplog):
     alpha.mkdir(mode=0o700)
     (alpha / "config.yaml").write_text("{}")
 
-    with caplog.at_level(logging.WARNING, logger="raphael_state"):
+    with caplog.at_level(logging.WARNING, logger="raphael_agent.raphael_state"):
         assert (await runner.reconcile_served_profiles())["added"] == ["alpha"]
         authority = runner.session_authorities.for_home(alpha.resolve())
         assert authority.persistence.sessions.get("nope") is None

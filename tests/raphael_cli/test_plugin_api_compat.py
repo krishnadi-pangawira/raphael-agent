@@ -3,7 +3,7 @@
 from pathlib import Path
 import shutil
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli.plugins import PluginManager
 

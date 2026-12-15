@@ -3,7 +3,7 @@ import threading
 from types import SimpleNamespace
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 
 @pytest.mark.parametrize("explicit_profile", [None, "default"])

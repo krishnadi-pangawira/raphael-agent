@@ -59,7 +59,7 @@ def _restore_agent_model_runtime(agent, snapshot: dict | None) -> None:
 
 def _profile_runtime_scope_tokens(profile_home, *, hydrate_secrets: bool = True):
     """Bind RAPHAEL_HOME + secret + terminal scope for ``profile_home`` (None = launch profile) as one
-    change and return its token (``raphael_scope.StateToken``). The launch profile's SECRET scope is always bound — its ``.env`` over
+    change and return its token (``raphael_agent.raphael_scope.StateToken``). The launch profile's SECRET scope is always bound — its ``.env`` over
     the launch env (live while single-profile, frozen at activation afterwards; never live
     ``os.environ`` once a secondary context may have written to it, #107422) — so the credential
     source is fixed at entry and an in-flight launch body survives a concurrent first-secondary

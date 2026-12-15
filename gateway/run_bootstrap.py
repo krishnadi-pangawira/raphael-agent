@@ -144,7 +144,7 @@ def _start_gateway_configure_logging(verbosity: Optional[int]) -> None:
     _best_effort(_sync_skills)
 
     # Centralized logging (agent.log INFO+, errors.log WARNING+, gateway.log gateway-only); idempotent.
-    from raphael_logging import setup_logging, _safe_stderr
+    from raphael_agent.raphael_logging import setup_logging, _safe_stderr
     setup_logging(raphael_home=_raphael_home, mode="gateway")
 
     def _security_audit() -> None:

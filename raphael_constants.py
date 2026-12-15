@@ -37,7 +37,7 @@ def set_raphael_home_override(path: str | Path | None):
     (hosted); see ``agent.runtime_scope.legacy_switch``. New code binds a scope instead
     (``agent.runtime_scope.bind_profile_scope``).
     """
-    from raphael_scope import current_scope, push_state
+    from raphael_agent.raphael_scope import current_scope, push_state
     path = _expand_raphael_home(str(path)) if path else path
     if current_scope() is not None:
         from agent.runtime_scope import legacy_switch
@@ -59,7 +59,7 @@ def get_raphael_home_override() -> str | None:
     ``raphael_bootstrap``, ``pm``) and must work alone, including in a checkout an update left
     half-written. Nothing can be bound before ``raphael_scope`` has finished importing, so while
     it is absent or still initialising (another thread's first import) there is no override."""
-    current_state = getattr(sys.modules.get("raphael_scope"), "current_state", None)
+    current_state = getattr(sys.modules.get("raphael_agent.raphael_scope"), "current_state", None)
     return (current_state().home or None) if current_state is not None else None
 
 
@@ -507,7 +507,7 @@ def mkdir_under_raphael_home(path: str | Path) -> Path:
     # Lazy so this module still imports alone; raphael_dir_acl (stdlib only) ships beside it in every
     # closure that creates home dirs, and a missing copy fails loudly instead of silently skipping the
     # elevated grant (tests/pm/test_bootstrap_import_closure.py).
-    from raphael_dir_acl import make_user_dir, repair_user_dir
+    from raphael_agent.raphael_dir_acl import make_user_dir, repair_user_dir
     if home is None:
         make_user_dir(target, parents=True, exist_ok=True)
     elif target != home:
@@ -525,7 +525,7 @@ def mkdir_under_raphael_home(path: str | Path) -> Path:
 
 def _mkdir_below_home(home: Path, path: Path) -> None:
     """Create *path* leaf first, its missing parents likewise, never *home* itself."""
-    from raphael_dir_acl import make_user_dir
+    from raphael_agent.raphael_dir_acl import make_user_dir
     try:
         make_user_dir(path, exist_ok=True)
     except FileNotFoundError:
@@ -1076,7 +1076,7 @@ def ensure_private_store(path: str | Path, *, home: str | Path | None = None) ->
     carve-outs ``raphael_cli.config._secure_file`` makes. ``RAPHAEL_HOME_MODE`` is not applied: it
     opens the home for traversal to a served subdirectory, never to a credential store.
     """
-    from raphael_dir_acl import make_user_dir
+    from raphael_agent.raphael_dir_acl import make_user_dir
 
     private = get_managed_system(home) is None and not _container_or_chmod_skipped()
     target = make_user_dir(path, mode=0o700 if private else 0o777, parents=True, exist_ok=True)
@@ -1123,7 +1123,7 @@ def prune_scratch_dir(scratch: Path | None = None, max_idle_hours: float = SCRAT
     first (``raphael_constants_scratch``); return the count removed. Each removal, each
     kill and each entry rescued mid-prune is recorded in ``<home>/logs/scratch-prune.log``
     (*scratch* is ``<home>/cache/scratch``)."""
-    from raphael_constants_scratch import prune_idle_entries
+    from raphael_agent.raphael_constants_scratch import prune_idle_entries
 
     root = scratch if scratch is not None else get_scratch_dir(prune=False)
     log_file = root.parent.parent / "logs" / "scratch-prune.log"
@@ -1144,7 +1144,7 @@ def _prune_scratch_dir_once(scratch: Path) -> None:
         pass
     with contextlib.suppress(Exception):
         stamp.touch()
-        from raphael_constants_scratch_detach import spawn_prune
+        from raphael_agent.raphael_constants_scratch_detach import spawn_prune
 
         spawn_prune(scratch)
 

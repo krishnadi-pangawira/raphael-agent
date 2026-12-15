@@ -6,7 +6,7 @@ import sys
 
 import pytest
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 from raphael_cli.model_switch import ModelSwitchResult, persist_model_selection
 
 

@@ -39,7 +39,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterator, Optional
 
 from agent.terminal_env_provider import TerminalEnvironmentProvider
-from raphael_scope import Principal, Scope
+from raphael_agent.raphael_scope import Principal, Scope
 from tools.environments.sandbox_scope import CrossAgentHandleRefused, ProcessRef, ProcessStream, SandboxIdentity
 
 STUB_BACKEND = "recording_sandbox"

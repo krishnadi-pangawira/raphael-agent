@@ -8,7 +8,7 @@ any particular document.
 
 import io
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from utils import fast_safe_load
 

@@ -20,7 +20,7 @@ from datetime import datetime, timezone, UTC
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from agent.skill_utils import DIST_SWAP_DIR
 from raphael_cli._subprocess_compat import noninteractive_git_env

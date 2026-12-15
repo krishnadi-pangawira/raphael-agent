@@ -121,7 +121,7 @@ config = {
     },
     "prompt_caching": {"enabled": False},
 }
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 Path(os.environ["RAPHAEL_HOME"], "config.yaml").write_text(yaml.safe_dump(config), encoding="utf-8")
 from persistence.conversation.messages import NewMessage

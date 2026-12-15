@@ -10,7 +10,7 @@ import time
 
 import pytest
 
-import raphael_dir_acl
+from raphael_agent import raphael_dir_acl
 from raphael_cli.gateway_runtime_service import remaining
 
 _REAL_PROCESS_IS_ELEVATED = raphael_dir_acl.process_is_elevated

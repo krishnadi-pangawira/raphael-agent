@@ -1,4 +1,4 @@
-"""The conversation store's delete functions on a backend store's StoreHolder: single and bulk delete orphan children instead of cascading, the empty-session sweep touches only ended, non-archived empty rows, and the removed ids' transcript files go with them through ``session_retention.after_sessions_removed``."""
+"""The conversation store's delete functions on a backend store's StoreHolder: single and bulk delete orphan children instead of cascading, the empty-session sweep touches only ended, non-archived empty rows, and the removed ids' transcript files go with them through ``raphael_agent.session_retention.after_sessions_removed``."""
 
 import pytest
 
@@ -12,7 +12,7 @@ from persistence.sqlite.conversation._store.sessions import (
     end_session,
     get_session,
 )
-from session_retention import after_sessions_removed
+from raphael_agent.session_retention import after_sessions_removed
 
 
 @pytest.fixture

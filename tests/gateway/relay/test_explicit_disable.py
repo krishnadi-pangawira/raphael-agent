@@ -8,7 +8,7 @@ import json
 import os
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from gateway import relay
 from gateway.config import Platform, load_gateway_config

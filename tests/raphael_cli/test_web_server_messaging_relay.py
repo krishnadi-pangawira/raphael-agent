@@ -17,7 +17,7 @@ _VALID_BOT_TOKEN = "123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZ_1234"
 def client(monkeypatch, _isolate_raphael_home):
     from starlette.testclient import TestClient
 
-    import raphael_state
+    from raphael_agent import raphael_state
     import raphael_constants
     from raphael_constants import get_raphael_home
     from raphael_cli.web_server import app, _SESSION_HEADER_NAME, _SESSION_TOKEN

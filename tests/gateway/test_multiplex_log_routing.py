@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-import raphael_logging
+from raphael_agent import raphael_logging
 from gateway import run
 
 

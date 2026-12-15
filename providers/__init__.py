@@ -559,7 +559,7 @@ def _manifest_field(plugin_dir: Path, key: str) -> str | None:
             text = manifest.read_text(encoding="utf-8", errors="replace")
         except OSError:
             return None
-        from raphael_yaml import YAMLError
+        from raphael_agent.raphael_yaml import YAMLError
         from utils import fast_safe_load
         try:
             data = fast_safe_load(text)

@@ -12,7 +12,7 @@ through ``_gateway_config_home()`` like the reads do.
 from __future__ import annotations
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 import gateway.run as gateway_run
 from gateway.config import GatewayConfig

@@ -1,6 +1,6 @@
 """Endpoint-less manual credentials resolve through the public runtime ladder."""
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli.auth import PROVIDER_REGISTRY, write_credential_pool
 from raphael_cli.runtime_provider import resolve_runtime_provider

@@ -7,7 +7,7 @@ Real removal core against a temp RAPHAEL_HOME; the RPC path goes through ``tui_g
 from __future__ import annotations
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli import plugins_cmd
 from tui_gateway import server

@@ -255,7 +255,7 @@ class TurnExplainersMixin:
             body = t(key, model=model or t("explainer.shared.the_model"))
         elif reason == "session_persistence_failed":
             from raphael_constants import display_raphael_home, profile_cli_selector
-            from storage_user_copy import STORAGE_RECOVERY_DOCS_URL
+            from raphael_agent.storage_user_copy import STORAGE_RECOVERY_DOCS_URL
 
             # Copy-pasteable, so pin every `raphael` command to the profile whose store failed:
             # a multi-profile backend (Desktop serve) hosts sessions whose state.db is NOT the

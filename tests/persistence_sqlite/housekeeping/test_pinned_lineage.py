@@ -11,7 +11,7 @@ from persistence.sqlite.conversation._store.sessions import (
     create_session, end_session, get_session, set_session_pinned,
 )
 from persistence_assembly import open_persistence_reader
-from session_retention import archive_sessions, run_auto_archive
+from raphael_agent.session_retention import archive_sessions, run_auto_archive
 from tests.contracts._scopes import MEDIA_ROOT
 
 

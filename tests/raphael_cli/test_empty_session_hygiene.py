@@ -11,7 +11,7 @@ then removes its transcript files.
 import pytest
 
 from gateway.session_ingress_media import native_inputs_root
-from session_retention import after_sessions_removed
+from raphael_agent.session_retention import after_sessions_removed
 from tests.fixtures.storage_read import session_row
 from tests.fixtures.storage_seed import seed_messages, seed_session
 from tests.gateway.fixtures.storage_handles import close_storage_handles, storage_handle

@@ -8,7 +8,7 @@ execute in-process, registered in ``sys.modules`` while the body runs and remove
 import sys
 from unittest.mock import patch
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 from fastapi import FastAPI
 

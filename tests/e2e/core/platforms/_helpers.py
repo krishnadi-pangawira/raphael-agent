@@ -20,7 +20,7 @@ import threading
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from tests.fakes.fake_llm_provider import Text, write_raphael_home
 from tests.fakes.platforms._standin import wait_until

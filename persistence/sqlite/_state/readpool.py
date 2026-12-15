@@ -16,7 +16,7 @@ if TYPE_CHECKING:  # pragma: no cover
     from persistence.sqlite._holder import StoreHolder
 
 # caplog tests pin the "raphael_state" logger name.
-logger = logging.getLogger("raphael_state")
+logger = logging.getLogger("raphael_agent.raphael_state")
 
 # Ceiling on read-only connections ALIVE at once against one database FILE (idle
 # pooled + checked out, over every holder on that file). One constant for both

@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-import storage_limits
+from raphael_agent import storage_limits
 from raphael_cli.session_export import to_legacy_export_dict
 from persistence.core.errors import ExportTooLarge
 from persistence.sqlite.conversation._store.api_content import set_latest_user_api_content

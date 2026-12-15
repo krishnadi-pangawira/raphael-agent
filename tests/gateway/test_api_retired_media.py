@@ -6,7 +6,7 @@ import pytest
 
 from gateway.session_api_turn import admit_api_turn
 from persistence.core.errors import AuthorityRefusal
-from session_retention import after_sessions_removed
+from raphael_agent.session_retention import after_sessions_removed
 from tests.fixtures.storage_seed import seed_messages, seed_session
 
 PNG = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII=')

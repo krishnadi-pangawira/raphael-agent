@@ -810,7 +810,7 @@ class SessionAuthority:
             return
         from gateway.session_ingress_media import drop_capture_lease
         drop_capture_lease()  # its own lease must not keep the refused bytes from collection
-        from session_retention import collect_retired_media
+        from raphael_agent.session_retention import collect_retired_media
         from session_rules.media import admission_media_references
         try:
             store = authority_persistence(self)

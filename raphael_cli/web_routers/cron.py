@@ -26,7 +26,7 @@ from raphael_cli.web_server_cron import (
 )
 from raphael_cli.web_models import AutomationBlueprintInstantiate, CronJobCreate, CronJobUpdate
 from raphael_cli.web_routers._common import log as _log
-from raphael_time import get_timezone as _get_timezone
+from raphael_agent.raphael_time import get_timezone as _get_timezone
 from persistence.authority.bindings import legacy_cron_run_job
 from persistence.conversation.sessions import SessionWindow
 from raphael_constants import (
@@ -247,7 +247,7 @@ def _owner_home_scope(profile: Optional[str]):
 def _cron_output_run_timestamp(path: Path) -> Optional[float]:
     """Epoch seconds for an output filename's wall time.
 
-    save_job_output writes the stem with raphael_time.now() — the configured
+    save_job_output writes the stem with raphael_agent.raphael_time.now() — the configured
     IANA timezone (RAPHAEL_TIMEZONE / config), falling back to server-local.
     Read it back with that same ZONE, not a fixed offset snapshot of today's
     local offset: a snapshot is wrong when the configured zone differs from
@@ -366,7 +366,7 @@ def _execution_contains(
 
     ``save_job_output`` runs after the script finishes but before
     ``finish_execution`` closes the attempt, and both clocks are
-    ``raphael_time.now()`` in the owner's zone, so a doc written by an attempt
+    ``raphael_agent.raphael_time.now()`` in the owner's zone, so a doc written by an attempt
     lands within ``[claimed_at, finished_at + grace]`` of THAT attempt (a still-
     open attempt has no ``finished_at``). Older attempts closed before this doc
     was written, which is what keeps a fast-firing job's status from bleeding

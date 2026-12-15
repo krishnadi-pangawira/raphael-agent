@@ -34,7 +34,7 @@ _CONTROLLER = "c" * 40
 
 
 def _workflow() -> dict:
-    yaml = pytest.importorskip("raphael_yaml")
+    yaml = pytest.importorskip("raphael_agent.raphael_yaml")
     return yaml.safe_load(_WORKFLOW.read_text(encoding="utf-8"))
 
 

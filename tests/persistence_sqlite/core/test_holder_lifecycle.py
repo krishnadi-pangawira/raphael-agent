@@ -111,7 +111,7 @@ class TestAccountingQueueAcrossClose:
         holder.close()
         assert holder._conn is None
 
-        with caplog.at_level(logging.WARNING, logger="raphael_state"):
+        with caplog.at_level(logging.WARNING, logger="raphael_agent.raphael_state"):
             _queue(holder, 1)
 
         assert not holder._token_queue, "a delta queued after close() must not park on a stopped queue"
@@ -262,7 +262,7 @@ class TestReadOnlyHolder:
 class TestOpenFailureLatch:
     def test_a_failed_open_is_the_last_open_failure_the_notice_names(self, db_path, monkeypatch):
         from persistence.sqlite._state import guard as raphael_state_guard
-        import storage_user_copy
+        from raphael_agent import storage_user_copy
 
         monkeypatch.setattr(storage_user_copy, "_last_init_error", None)
         monkeypatch.setattr(raphael_state_guard, "_last_init_error", None)

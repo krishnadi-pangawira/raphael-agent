@@ -201,7 +201,7 @@ def busy_reason(runner, *, window: float, count_clients: bool = True) -> str | N
         return (_messaging_busy(runner) or _ledger_busy(runner) or _profile_start_busy(runner)
                 or _cron_busy(homes) or _kanban_busy() or _store_gates_busy(homes))
     except Exception as exc:
-        from storage_user_copy import error_type_name
+        from raphael_agent.storage_user_copy import error_type_name
         logger.debug("idle-exit probe failed; staying up", exc_info=True)
         return f"idle probe failed ({error_type_name(exc)})"
 

@@ -139,7 +139,7 @@ def _start_desktop_cron_ticker(stop_event: threading.Event, interval: int = 60) 
                 # Desktop races its dedicated gateway for the same cron store.
                 start_kwargs["profile_homes"] = profile_homes
                 start_kwargs["profile_gate"] = profile_gate
-                from raphael_logging import enable_profile_log_routing
+                from raphael_agent.raphael_logging import enable_profile_log_routing
 
                 enable_profile_log_routing(initial_profile_homes)
                 _log.info(
@@ -561,7 +561,7 @@ async def _dashboard_health_middleware(request: Request, call_next):
     try:
         response = await call_next(request)
     except Exception as exc:
-        from storage_user_copy import error_type_name
+        from raphael_agent.storage_user_copy import error_type_name
         DASHBOARD_HEALTH.record_error(error_type_name(exc), request.url.path)
         raise
     # /api/peer answers carry the gateway api_server's status (asleep, restarting, its own errors),

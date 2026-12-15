@@ -22,7 +22,7 @@ def db(tmp_path):
 class TestSchemaInit:
     def test_wal_mode(self, db):
         """Prefer WAL on fixed SQLite; DELETE on WAL-reset-vulnerable builds (#69784)."""
-        from sqlite_support import is_sqlite_wal_reset_vulnerable
+        from raphael_agent.sqlite_support import is_sqlite_wal_reset_vulnerable
 
         cursor = db._conn.execute("PRAGMA journal_mode")
         mode = cursor.fetchone()[0].lower()
@@ -282,7 +282,7 @@ class TestReconcileColumnsErrorHandling:
                     "duplicate column name: last_read_at"
                 ),
             )
-            with caplog.at_level(logging.WARNING, logger="raphael_state"):
+            with caplog.at_level(logging.WARNING, logger="raphael_agent.raphael_state"):
                 _schema._reconcile_columns(cursor, db_path.parent)
         finally:
             conn.close()
@@ -303,7 +303,7 @@ class TestReconcileColumnsErrorHandling:
                     "Cannot add a NOT NULL column with default value NULL"
                 ),
             )
-            with caplog.at_level(logging.WARNING, logger="raphael_state"):
+            with caplog.at_level(logging.WARNING, logger="raphael_agent.raphael_state"):
                 _schema._reconcile_columns(cursor, db_path.parent)
         finally:
             conn.close()

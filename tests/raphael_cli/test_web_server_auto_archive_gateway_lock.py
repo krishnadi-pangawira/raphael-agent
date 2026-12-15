@@ -58,7 +58,7 @@ def archive_probe(tmp_path, monkeypatch):
 
     monkeypatch.setattr(wss, "_open_session_db_for_profile", _open)
     monkeypatch.setattr("persistence_assembly.open_persistence", _open_persistence)
-    monkeypatch.setattr("session_retention.run_auto_archive", lambda store, **kwargs: archived.append(kwargs))
+    monkeypatch.setattr("raphael_agent.session_retention.run_auto_archive", lambda store, **kwargs: archived.append(kwargs))
     monkeypatch.setattr(
         "raphael_cli.config.load_config",
         lambda *a, **k: {"sessions": {"auto_archive": True, "min_interval_hours": 0}},

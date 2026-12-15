@@ -34,7 +34,7 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 from tui_gateway import server
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 
 MANUAL_PROMPT = "manual_prompt_1"

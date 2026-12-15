@@ -22,7 +22,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from agent.runtime_scope import bind_state
-from raphael_scope import Principal, Scope
+from raphael_agent.raphael_scope import Principal, Scope
 from tests.tools.test_sandbox_scope_conformance import A, B
 from tests.tools.test_sandbox_scope_conformance import provider as _conformance_provider
 from tools.environments import sandbox_conformance as c

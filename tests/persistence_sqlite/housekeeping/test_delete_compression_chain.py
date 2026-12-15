@@ -26,7 +26,7 @@ from persistence.sqlite.conversation._store.messages import append_message
 from persistence.sqlite.conversation._store.sessions import (
     create_session, delete_session, delete_sessions, end_session, get_session, list_sessions_rich,
 )
-from session_retention import after_sessions_removed
+from raphael_agent.session_retention import after_sessions_removed
 from tests.contracts._scopes import MEDIA_ROOT
 
 
@@ -166,7 +166,7 @@ def test_single_delete_session_chain_variant(db):
 
 def test_chain_transcript_files_cleaned(db, store, tmp_path):
     """On-disk transcripts of every expanded chain member are swept, not just the
-    selected row's: the removed ids go through ``session_retention.after_sessions_removed``."""
+    selected row's: the removed ids go through ``raphael_agent.session_retention.after_sessions_removed``."""
     _make_chain(db)
     sessions_dir = tmp_path / "sessions"
     sessions_dir.mkdir()

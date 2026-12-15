@@ -26,7 +26,7 @@ from datetime import datetime, timezone, UTC
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, REPO_ROOT)
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 LOCAL_SKILL_DIRS = [
     ("skills", "built-in"),

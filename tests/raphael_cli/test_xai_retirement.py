@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli.xai_retirement import (
     RetirementIssue,

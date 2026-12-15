@@ -82,7 +82,7 @@ def _load_policy_config(config_path: Path) -> dict[str, Any]:
     if not config_exists(config_path):
         return dict(_DEFAULT_WEBSITE_BLOCKLIST)
     try:
-        import raphael_yaml as yaml
+        import raphael_agent.raphael_yaml as yaml
     except ImportError:
         logger.debug("ruamel.yaml not installed — website blocklist disabled")
         return dict(_DEFAULT_WEBSITE_BLOCKLIST)

@@ -46,7 +46,7 @@ def server():
                                       get_process_raphael_home=raphael_constants.get_process_raphael_home),
         "raphael_cli.env_loader": MagicMock(),
         "raphael_cli.banner": MagicMock(),
-        "raphael_state": MagicMock(),
+        "raphael_agent.raphael_state": MagicMock(),
     }):
         import importlib
         mod = importlib.import_module("tui_gateway.server")

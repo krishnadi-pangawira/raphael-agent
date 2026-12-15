@@ -10,7 +10,7 @@ import json
 from unittest import mock
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli.plugin_packs import (
     PackError,

@@ -211,7 +211,7 @@ def _rebind_caller_session_context(agent) -> None:
     The worker thread rotated raphael_logging's thread-local id; post-compression tools must resolve
     RAPHAEL_SESSION_ID to the child id."""
     with contextlib.suppress(Exception):
-        from raphael_logging import set_session_context
+        from raphael_agent.raphael_logging import set_session_context
         set_session_context(agent.session_id)
     try:
         from gateway.session_context import set_current_session_id

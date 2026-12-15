@@ -13,7 +13,7 @@ the persisted value here is safe.
 
 from __future__ import annotations
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli.auth import _update_config_for_provider
 from raphael_cli.config import clear_model_endpoint_credentials, get_config_path

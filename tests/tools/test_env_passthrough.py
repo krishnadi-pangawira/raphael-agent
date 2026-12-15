@@ -2,7 +2,7 @@
 
 import os
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from agent import secret_scope as ss
 import tools.env_passthrough as _ep_mod

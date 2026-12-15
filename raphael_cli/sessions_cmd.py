@@ -92,7 +92,7 @@ def _media_root() -> str:
 def _delete(store, session_id, **fences) -> bool:
     """Delete *session_id* with its delegates unless a live lease guards one (``SessionWriteGuarded``), then run the
     post-commit work; *fences* are ``sessions.delete``'s drift fences. True when it was deleted."""
-    from session_retention import after_sessions_removed
+    from raphael_agent.session_retention import after_sessions_removed
     removed = store.sessions.delete(session_id, refuse_guarded=True, media_root=_media_root(), **fences)
     after_sessions_removed(store, store.scope.profile_dir, removed, reason="delete", primary=session_id,
                            sessions_dir=_sessions_dir())
@@ -430,7 +430,7 @@ def _cmd_export(args, *, persistence=None):
         sessions a bare export loads."""
         from persistence.conversation.sessions import SessionWindow
         from persistence.core.errors import ExportTooLarge
-        from storage_limits import resolved_max_export_messages
+        from raphael_agent.storage_limits import resolved_max_export_messages
         if shown:
             return False
         limit = resolved_max_export_messages()
@@ -779,7 +779,7 @@ def _prune_never_active_keyed(store, args):
             return report_owner_failure(exc)
         deleted, routing_deleted, skipped = result["deleted"], result["routing_deleted"], result["skipped"]
     else:
-        from session_retention import after_sessions_removed
+        from raphael_agent.session_retention import after_sessions_removed
         outcome = store.routing.prune_never_active(older_than_days=days, media_root=_media_root())
         if outcome.deleted_ids or outcome.sessions_skipped:  # the delete ran: its post-commit work follows
             single = len(outcome.deleted_ids) == 1 and not outcome.sessions_skipped
@@ -894,14 +894,14 @@ def _cmd_prune_or_archive(args, action, *, persistence=None):
         except (GatewayClientError, OSError, TimeoutError) as exc:
             return report_owner_failure(exc)
     elif prune:
-        from session_retention import after_sessions_removed
+        from raphael_agent.session_retention import after_sessions_removed
         outcome = persistence.maintenance.prune_sessions(
             **bounds, criteria=criteria, exclude_active_write_guards=True, media_root=_media_root())
         after_sessions_removed(persistence, persistence.scope.profile_dir, outcome.deleted_ids, reason="prune",
                                sessions_dir=_sessions_dir())
         print(f"Pruned {outcome.count} session(s).")
     else:
-        from session_retention import archive_sessions
+        from raphael_agent.session_retention import archive_sessions
         archived = archive_sessions(persistence, persistence.scope.profile_dir, **bounds, criteria=criteria)
         print(f"Archived {archived} session(s). They're hidden from listings "
               "but fully recoverable (nothing was deleted).")
@@ -1532,7 +1532,7 @@ def cmd_sessions(args, sessions_parser=None):
         try:
             return handler(args, persistence=persistence)
         except (sqlite3.OperationalError, PermanentStoreError) as e:
-            from sqlite_support import schema_not_built
+            from raphael_agent.sqlite_support import schema_not_built
 
             if not observational or not schema_not_built(e):
                 raise

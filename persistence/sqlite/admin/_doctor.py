@@ -18,7 +18,7 @@ from persistence.sqlite._state.repair import (
 )
 from persistence import PermanentStoreError, StoreContention
 from persistence.core.admin import WRITE_PROBE_SKIPPED, RepairGuard
-from sqlite_support import (
+from raphael_agent.sqlite_support import (
     _on_disk_journal_mode, _set_journal_mode_no_wait, is_sqlite_wal_reset_vulnerable, path_on_cross_vm_fs,
 )
 
@@ -56,7 +56,7 @@ def _install_integrity_check_lease(conn: sqlite3.Connection, *, deadline_at: Opt
     caller can bound the scan. Synchronous by design: no checker worker thread can outlive
     the check.
     """
-    from raphael_startup_watchdog import report_startup_progress
+    from raphael_agent.raphael_startup_watchdog import report_startup_progress
 
     report_startup_progress(_INTEGRITY_CHECK_LEASE_S, phase=_INTEGRITY_CHECK_LEASE_PHASE)
     last_renew = time.monotonic()

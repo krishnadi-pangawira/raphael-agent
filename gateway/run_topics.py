@@ -725,7 +725,7 @@ class GatewayTopicThreadsMixin:
         """Cleanly disable topic mode for a chat via /topic off."""
         store = self.persistence
         if store is None:
-            from storage_user_copy import format_session_db_unavailable
+            from raphael_agent.storage_user_copy import format_session_db_unavailable
             return format_session_db_unavailable(prefix=t("gateway.shared.session_db_unavailable_prefix"))
         chat_id = str(source.chat_id or "")
         if not chat_id:

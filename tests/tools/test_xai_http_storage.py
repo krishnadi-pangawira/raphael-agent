@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 
 def _invalidate_config_cache():

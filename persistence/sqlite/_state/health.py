@@ -31,7 +31,7 @@ from persistence.sqlite._state.errors import (
     classify_persistence_error,
     is_malformed_schema_error,
 )
-from storage_errors import is_fts_scoped_corruption_error
+from raphael_agent.storage_errors import is_fts_scoped_corruption_error
 
 logger = logging.getLogger("raphael_state_health")
 

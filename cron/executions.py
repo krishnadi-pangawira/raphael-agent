@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional
 
 from raphael_constants import get_raphael_home
-from raphael_time import now as _raphael_now
+from raphael_agent.raphael_time import now as _raphael_now
 from cron.constants import CLAIM_TTL_INACTIVITY_HEADROOM
 from raphael_cli.observability.shared_metrics_gateway import record_cron_finish
 
@@ -206,7 +206,7 @@ def _live_owner_stale_after_seconds() -> Optional[float]:
 
 
 def _claim_age_seconds(claimed_at: str) -> float:
-    """Seconds since ``claimed_at`` (NOT NULL, always the aware ISO string from raphael_time.now)."""
+    """Seconds since ``claimed_at`` (NOT NULL, always the aware ISO string from raphael_agent.raphael_time.now)."""
     return (_raphael_now() - datetime.fromisoformat(claimed_at)).total_seconds()
 
 

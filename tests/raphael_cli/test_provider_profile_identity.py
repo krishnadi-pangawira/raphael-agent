@@ -8,7 +8,7 @@ from __future__ import annotations
 import sys
 
 import pytest
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 from raphael_cli import auth as auth_mod
 from raphael_cli.model_switch import switch_model

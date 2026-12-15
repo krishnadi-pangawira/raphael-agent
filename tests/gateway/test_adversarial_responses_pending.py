@@ -174,7 +174,7 @@ async def test_pointer_commit_loss_then_retirement_cannot_reexecute_moved_conver
     from gateway.session_contract import SessionRef
     from gateway.session_ingress_media import native_inputs_root
     from gateway.session_results import execution_result
-    from session_retention import after_sessions_removed
+    from raphael_agent.session_retention import after_sessions_removed
 
     calls = []
 

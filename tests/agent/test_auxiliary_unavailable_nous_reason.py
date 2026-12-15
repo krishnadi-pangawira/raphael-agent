@@ -5,7 +5,7 @@ back; the failure must still reach the operator (one WARNING) and the goal-loop 
 """
 import logging
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 
 import agent.auxiliary_unavailable as unavailable
 from raphael_cli.auth_constants import AuthError

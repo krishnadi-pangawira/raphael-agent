@@ -15,7 +15,7 @@ from tests.fixtures.storage_holder import raw_holder, reclaim_tombstones
 def _delete(authority, sid):
     """Delete *sid* as the delete door does; returns the removed ids."""
     from gateway.session_ingress_media import native_inputs_root
-    from session_retention import after_sessions_removed
+    from raphael_agent.session_retention import after_sessions_removed
     store = authority.persistence
     removed = store.sessions.delete(sid, media_root=str(native_inputs_root()))
     after_sessions_removed(store, store.scope.profile_dir, removed, reason='delete', primary=sid)

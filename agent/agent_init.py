@@ -510,7 +510,7 @@ _SESSION_STATE: dict[str, Any] = {
     # Whether close() also closes _session_db. False: a caller-supplied handle is usually the
     # SHARED launch handle; callers handing over a DEDICATED handle set True.
     "_owns_session_db": False,
-    # The deprecated raphael_state.SessionDB a plugin context engine binds; opened on first need, closed with the agent.
+    # The deprecated raphael_agent.raphael_state.SessionDB a plugin context engine binds; opened on first need, closed with the agent.
     "_context_engine_session_db": None,
     # Close flush and turn-start flush can overlap; the durable marker lives on each message
     # dict, so its test-and-append is serialized per agent.
@@ -611,7 +611,7 @@ def _init_turn_state(agent, run_budget_seconds):
 def _setup_logging(agent):
     # agent.log (INFO+) + errors.log (WARNING+); idempotent so per-message gateway agents
     # don't duplicate handlers.
-    from raphael_logging import setup_logging, setup_verbose_logging
+    from raphael_agent.raphael_logging import setup_logging, setup_verbose_logging
     # The ACTIVE home, not run_agent's import-time freeze: a Desktop serve backend builds agents
     # for several profiles inside set_raphael_home_override(), and the frozen launch home made
     # setup_logging() see a home it already served, so it never adopted the profile and every

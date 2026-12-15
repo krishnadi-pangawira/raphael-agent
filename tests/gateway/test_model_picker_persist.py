@@ -22,7 +22,7 @@ closure the PR changed, against a real temp ``RAPHAEL_HOME``.
 import asyncio
 import types
 
-import raphael_yaml as yaml
+import raphael_agent.raphael_yaml as yaml
 import pytest
 
 from gateway.config import Platform

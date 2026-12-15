@@ -57,7 +57,7 @@ def test_loop_guard_attributes_storage_calls_to_external_caller(tmp_path, alias_
 def test_startup_watchdog_failure_retains_gateway_logger(monkeypatch, caplog):
     from gateway import shutdown_watchdog
     from gateway.run_startup_liveness import start_loop_liveness_guards
-    import raphael_state_loop_guard
+    from raphael_agent import raphael_state_loop_guard
 
     monkeypatch.setattr(raphael_state_loop_guard, "install_from_config", lambda cfg: None)
 

@@ -25,7 +25,7 @@ def _attach(monkeypatch, capsys, *flags, session=None, elevated=None, verdict=RE
     if session is not None:
         monkeypatch.setattr("raphael_platform.host.windows_session_id", lambda: session)
     if elevated is not None:
-        monkeypatch.setattr("raphael_dir_acl.process_is_elevated", lambda: elevated)
+        monkeypatch.setattr("raphael_agent.raphael_dir_acl.process_is_elevated", lambda: elevated)
     monkeypatch.setattr("raphael_cli.gateway_runtime.ensure_gateway_runtime",
                         lambda home, **kw: ran.append("start") or verdict)
     monkeypatch.setattr("raphael_cli.gateway_runtime.discover_gateway_endpoint",

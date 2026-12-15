@@ -64,7 +64,7 @@ def test_startup_readers_use_the_suffixed_home(tmp_path, monkeypatch):
     from raphael_constants import get_process_raphael_home
     from raphael_cli.dashboard_procs import _raphael_home_dir
     from raphael_cli.env_loader import load_raphael_dotenv
-    from raphael_startup_watchdog import get_startup_watchdog_dump_path
+    from raphael_agent.raphael_startup_watchdog import get_startup_watchdog_dump_path
 
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "AppData" / "Local"))

@@ -192,7 +192,7 @@ that.
 
 Your backend reads its own image setting (a `config_schema` key, or a
 `terminal.<name>_image` key you document). Raphael passes `image=` only for a
-per-task override: a batch run (`batch_runner.py`) giving each prompt its own
+per-task override: a batch run (`raphael_agent/batch_runner.py`) giving each prompt its own
 container registers it as `<name>_image` for the active backend, and that value
 reaches `create_environment(image=...)`. Otherwise `image` is `""`; fall back to
 your setting.
@@ -282,7 +282,7 @@ other.
 A hosted deployment runs many tenants' agents in one Raphael process, and each
 agent's commands, code, background processes and files live in that agent's
 own remote sandbox. A backend that provides those sandboxes sets
-`serves_hosted_scopes = True`. With a hosted `raphael_scope.Scope` bound
+`serves_hosted_scopes = True`. With a hosted `raphael_agent.raphael_scope.Scope` bound
 (a tenant other than `local`), Raphael refuses every backend without it, the
 built-ins included, so nothing a hosted agent runs ever runs on the Raphael host.
 

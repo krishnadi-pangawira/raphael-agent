@@ -81,7 +81,7 @@ def _admitted(source: Path, *, new: bool) -> bool:
 
 class PluginSelection:
     def __init__(self, selection: dict):
-        from raphael_yaml import roundtrip_yaml
+        from raphael_agent.raphael_yaml import roundtrip_yaml
         from pm.plugin_eviction import settle_record
 
         self.configs = selection_snapshot()

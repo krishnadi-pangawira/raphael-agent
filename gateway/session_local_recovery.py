@@ -304,7 +304,7 @@ def display_rows(store, target):
     live rows leave of ``RESUME_HISTORY_BYTES`` (``truncated`` when older ones were left out). A lineage
     over the resume cap shows only the live rows."""
     from persistence.conversation.messages import ConversationRequest, ResumeTooLarge, TranscriptView
-    from storage_limits import resolved_max_resume_messages
+    from raphael_agent.storage_limits import resolved_max_resume_messages
     live_rows = _live_rows(store, target)
     live = {row['_row_id'] for row in live_rows}
     try:

@@ -99,7 +99,7 @@ def serves_routed_profile() -> bool:
 
 def _bound_secrets():
     """The installed secret scope: the ``secrets`` field of the runtime scope state."""
-    from raphael_scope import current_state
+    from raphael_agent.raphael_scope import current_state
     return current_state().secrets
 
 
@@ -159,7 +159,7 @@ def set_secret_scope(secrets: Optional[Mapping[str, str]], *, profile_home: Opti
     home) moves the whole scope to that profile with *secrets* as its secret scope (local) or
     raises ``ScopeSwitchRefused`` (hosted); clearing raises ``ScopeSwitchRefused`` too, since the
     scope's home and terminal policy would stay behind."""
-    from raphael_scope import BoundSecrets, ScopeSwitchRefused, current_scope, push_state
+    from raphael_agent.raphael_scope import BoundSecrets, ScopeSwitchRefused, current_scope, push_state
     scope = current_scope()
     if scope is not None:
         if secrets is None:

@@ -24,7 +24,7 @@ def isolated_kanban_home_with_profiles(monkeypatch):
             fh.write("{}\n")  # identity marker: a bare dir is not a profile
     monkeypatch.setenv("RAPHAEL_HOME", test_home)
     for mod in list(sys.modules.keys()):
-        if mod.startswith("raphael_cli") or mod.startswith("raphael_state") or mod == "raphael_constants":
+        if mod.startswith("raphael_cli") or mod.startswith("raphael_agent.raphael_state") or mod == "raphael_constants":
             del sys.modules[mod]
     from raphael_cli import kanban_db
     from raphael_cli import kanban_db_dispatch

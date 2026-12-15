@@ -1612,7 +1612,7 @@ def _run_legacy_gateway():
     from raphael_cli.resource_limits import apply_malloc_arena_max
     apply_malloc_arena_max()  # before the watchdog thread: glibc latches its arena limit
     with suppress(Exception):
-        from raphael_startup_watchdog import arm_startup_watchdog
+        from raphael_agent.raphael_startup_watchdog import arm_startup_watchdog
         arm_startup_watchdog()
     from gateway.run import start_gateway
     print(_t("cli.gateway.starting"))
