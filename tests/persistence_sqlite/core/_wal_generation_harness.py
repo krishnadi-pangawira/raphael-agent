@@ -123,7 +123,7 @@ _GATEWAY_CHILD = textwrap.dedent(
     repo, raphael_home, db_path = sys.argv[1], sys.argv[2], sys.argv[3]
     sys.path.insert(0, repo)
     os.environ["RAPHAEL_HOME"] = raphael_home
-    import sqlite_support
+    from raphael_agent import sqlite_support
     if sqlite_support.is_sqlite_wal_reset_vulnerable():
         sqlite_support.is_sqlite_wal_reset_vulnerable = lambda version_info=None: False
     sqlite_support.resolve_journal_mode = lambda: "wal"
