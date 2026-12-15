@@ -29,7 +29,7 @@ def main(context: Path, result: Path) -> int:
                     or type(port) is not int or not 0 < port <= 65535):
                 skipped += 1
                 continue
-            command = [sys.executable, str(root / "raphael_launcher.py")]
+            command = [sys.executable, str(root / "raphael_agent" / "raphael_launcher.py")]
             profile = entry.get("profile")
             if profile and profile != "default":
                 command += ["--profile", str(profile)]

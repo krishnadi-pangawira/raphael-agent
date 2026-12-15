@@ -461,7 +461,7 @@ def test_selected_child_builds_and_finalizes_under_parent_lock(completion):
     assert lifecycle_python["python"] == lifecycle_python["configured"] == environment["python"]
     assert environment["parent"] == os.getpid()
     assert environment["old_module"] is False
-    assert environment["argv"] == [str(source / "raphael_launcher.py"), "update"]
+    assert environment["argv"] == [str(source / "raphael_agent" / "raphael_launcher.py"), "update"]
     assert context.read_bytes() == before
     assert json.loads((source / "restarted-plan.json").read_text())["expected_sha"] == "old-sha"
     assert json.loads((source / "resumed-token.json").read_text()) == request["windows_resume"]

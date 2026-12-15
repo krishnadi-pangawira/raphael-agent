@@ -421,7 +421,7 @@ def _respawnable_command_for_current_install(argv: list[str]) -> list[str]:
     replay unchanged.
     """
     root = Path(project_root_str())
-    checkout_launcher = root / "raphael_launcher.py"
+    checkout_launcher = root / "raphael_agent" / "raphael_launcher.py"
     if (len(argv) > 2 and os.path.basename(argv[0]).startswith("python")
             and os.path.basename(argv[1]) in ("raphael", "raphael_launcher.py")
             and Path(argv[1]) != checkout_launcher):

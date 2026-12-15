@@ -626,7 +626,7 @@ def _check_command_installation(should_fix: bool, f: Finding) -> None:
         check_fail("Cannot resolve selected dependencies", str(exc))
         return f.manual_issues.append(_python_repair_hint())
     pm_launcher = selected != base_venv(PROJECT_ROOT) or resolve_store_python(PROJECT_ROOT) is not None
-    venv_bin = PROJECT_ROOT / "raphael_launcher.py" if pm_launcher else selected / "bin" / "raphael"
+    venv_bin = PROJECT_ROOT / "raphael_agent" / "raphael_launcher.py" if pm_launcher else selected / "bin" / "raphael"
     if not venv_bin.is_file():
         check_warn("Raphael entry point not found", f"({venv_bin})")
         return f.manual_issues.append("Repair or reinstall the Raphael launcher through the installation owner")

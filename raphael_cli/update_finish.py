@@ -105,7 +105,7 @@ def main(context: Path, result: Path) -> int:
         # Preparation has already committed the dependency generation and
         # selected store Python. Bootstrap must run before any app imports;
         # its ordinary currency check is now a no-op, not another update.
-        sys.argv = list(request["argv"]) if restarting else [str(root / "raphael_launcher.py"), "update"]
+        sys.argv = list(request["argv"]) if restarting else [str(root / "raphael_agent" / "raphael_launcher.py"), "update"]
         import raphael_bootstrap
         # Import failures are update failures too: keep the original receipt
         # open before importing the application graph from the new checkout.

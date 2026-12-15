@@ -45,7 +45,7 @@ def _generation(project):
 def _pm_source(project, home):
     root = Path(__file__).resolve().parents[2]
     for relative in (
-        "raphael_launcher.py", "raphael_bootstrap.py", "raphael_constants.py", "raphael_cli/__init__.py",
+        "raphael_agent/raphael_launcher.py", "raphael_bootstrap.py", "raphael_constants.py", "raphael_cli/__init__.py",
         "raphael_agent/__init__.py", "raphael_agent/compat/__init__.py", "raphael_agent/compat/finder.py",
         "raphael_agent/compat/moves.py",
         "pm/environments.py", "pm/filesystem.py", "raphael_cli/runtime_state.py",
