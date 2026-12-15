@@ -2,7 +2,7 @@
   <img src="assets/banner.png" alt="Raphael" width="100%">
 </p>
 
-# Raphael · Wisdom King ☤
+# Raphael · Wisdom King ♛
 <p align="center">
   <a href="https://github.com/lw-xiong"><img src="https://img.shields.io/badge/Made%20by-lw--xiong%20and%20Ciel-FFD700?style=for-the-badge" alt="Made by lw-xiong and Ciel"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License: MIT"></a>
