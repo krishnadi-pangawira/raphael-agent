@@ -1,0 +1,13 @@
+[package]
+name = "governance-engine"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[lib]
+# ``cdylib`` for Python's ctypes (``rlib`` for any Rust consumer),
+# The cdylib is what ``raphael/governance.py`` loads; the file name follows
+# ``name`` so it is always ``libraphael_governance.so`` on Linux.
+name = "raphael_governance"
+crate-type = ["rlib", "cdylib"]

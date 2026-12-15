@@ -1,0 +1,293 @@
+{
+  "_comment": [
+    "The modules and names a plugin may import from Raphael core. `raphael plugins validate` warns on any other",
+    "Raphael import (raphael_cli/plugin_validate_private_imports.py), and scripts/gen_plugin_api_docs.py renders",
+    "website/docs/developer-guide/plugins/public-api.md from this file.",
+    "A `module` entry allows the module and its non-underscore names; `module:Name` allows that one name.",
+    "Harvested from the Raphael-module imports in the developer-guide and plugin docs, what PluginContext hands",
+    "out, and the names those pages tell authors to call, raise, return or subclass. Re-harvest when they change."
+  ],
+  "groups": [
+    {
+      "source": "developer-guide / plugins docs",
+      "entries": [
+        "agent.account_usage",
+        "agent.acp_client",
+        "agent.browser_page_backend:BrowserPageBackend",
+        "agent.browser_provider",
+        "agent.context_engine",
+        "agent.credential_pool",
+        "agent.delegation_backends",
+        "agent.delegation_provider",
+        "raphael_cli.auth_model_picker:prompt_model_selection",
+        "raphael_cli.auth:resolve_external_process_provider_credentials",
+        "raphael_cli.model_setup",
+        "agent.image_gen_provider",
+        "agent.memory_manager",
+        "agent.memory_provider",
+        "agent.secret_scope",
+        "agent.secret_sources.base",
+        "agent.subagent_lifecycle",
+        "agent.terminal_env_provider",
+        "agent.transports",
+        "agent.transports.chat_completions",
+        "agent.vault_backends.base:LoginBackend",
+        "agent.vault_store:VaultItemMeta",
+        "agent.video_gen_provider",
+        "agent.web_search_provider",
+        "cli",
+        "gateway.config",
+        "gateway.platform_registry",
+        "gateway.platforms._shared",
+        "gateway.platforms.base",
+        "gateway.platforms.event",
+        "gateway.platforms.helpers",
+        "gateway.status",
+        "raphael_cli.auth_oauth_pkce_plugin",
+        "raphael_cli.config",
+        "raphael_cli.plugin_events",
+        "raphael_cli.plugin_provider_requests",
+        "raphael_constants",
+        "raphael_platform",
+        "raphael_state:AsyncSessionDB",
+        "raphael_state:DEFAULT_DB_PATH",
+        "raphael_state:DeletedWalGenerationError",
+        "raphael_state:SessionCompressionInProgressError",
+        "raphael_state:SessionDB",
+        "raphael_state:SessionExportTooLargeError",
+        "raphael_state:SessionResumeTooLargeError",
+        "raphael_state:StateDbCorruptError",
+        "raphael_state:StateDbReplacedError",
+        "raphael_state:WriterMutexTimeout",
+        "raphael_state:apply_database_pragmas",
+        "raphael_state:apply_wal_with_fallback",
+        "raphael_state:classify_persistence_error",
+        "raphael_state:divert_session_transcript_jsonl",
+        "raphael_state:format_session_db_unavailable",
+        "raphael_state:get_raphael_home",
+        "raphael_state:get_last_init_error",
+        "raphael_state:holder_pid_checkable",
+        "raphael_state:is_malformed_db_error",
+        "raphael_state:is_sqlite_lock_error",
+        "raphael_state:maintain_after_commit",
+        "raphael_state:make_user_dir",
+        "raphael_state:mkdir_under_raphael_home",
+        "raphael_state:note_read_pool_exhausted",
+        "raphael_state:preflight_db_writability",
+        "raphael_state:read_only_db_uri",
+        "raphael_state:resolved_max_export_messages",
+        "raphael_state:resolved_max_resume_messages",
+        "raphael_state:storage_corrupt_reason",
+        "raphael_state:storage_state",
+        "raphael_state:write_site",
+        "raphael_state:writer_mutex_until",
+        "raphael_state_registry:acquire",
+        "raphael_state_registry:release",
+        "raphael_state_registry:release_or_close",
+        "plugins.plugin_storage",
+        "plugins.plugin_utils",
+        "pm",
+        "providers",
+        "providers.base",
+        "tools.browser_supervisor",
+        "tools.browser_supervisor_capture",
+        "tools.computer_use.backend",
+        "tools.registry"
+      ]
+    },
+    {
+      "source": "developer-guide/plugins/index.md § `raphael_state` deprecated: the storage interface replacements",
+      "entries": [
+        "persistence",
+        "persistence.conversation.messages",
+        "persistence.conversation.search",
+        "persistence.conversation.sessions",
+        "persistence.housekeeping.maintenance",
+        "persistence.housekeeping.state_meta",
+        "persistence_assembly",
+        "sqlite_support:apply_wal_with_fallback",
+        "sqlite_support:apply_database_pragmas",
+        "sqlite_support:preflight_db_writability",
+        "sqlite_support:read_only_db_uri",
+        "storage_errors:classify_persistence_error",
+        "storage_errors:is_sqlite_lock_error",
+        "storage_errors:is_malformed_db_error",
+        "session_rescue:divert_session_transcript_jsonl",
+        "storage_user_copy:format_session_db_unavailable",
+        "storage_user_copy:get_last_init_error",
+        "storage_limits:resolved_max_export_messages",
+        "storage_limits:resolved_max_resume_messages",
+        "process_identity:holder_pid_checkable",
+        "raphael_dir_acl:make_user_dir"
+      ]
+    },
+    {
+      "source": "PluginContext (raphael_cli/plugins_context.py)",
+      "entries": [
+        "agent.context_references",
+        "agent.plugin_llm",
+        "agent.transcription_provider",
+        "agent.tts_provider",
+        "cron.execution_identity",
+        "raphael_cli.dashboard_auth",
+        "raphael_cli.platform_actions",
+        "raphael_cli.plugins:PluginContext",
+        "raphael_cli.plugins_ledger:PluginRegistration",
+        "raphael_cli.plugins_state:PluginState"
+      ]
+    },
+    {
+      "source": "prose in memory-provider / model-provider / terminal-environment plugin pages (tools.environments:BaseEnvironment is the package's `__all__` re-export)",
+      "entries": [
+        "agent.runtime_cwd:resolve_agent_cwd",
+        "agent.usage_pricing:CostResult",
+        "raphael.persona:load_identity",
+        "raphael_cli.auth_constants:AuthError",
+        "tools.environments.base:BaseEnvironment",
+        "tools.environments:BaseEnvironment",
+        "utils:atomic_json_write",
+        "utils:read_json_or_empty"
+      ]
+    },
+    {
+      "source": "adding-platform-adapters.md § Public helpers for platform plugins",
+      "entries": [
+        "gateway.platforms.access_policy_mixin:OwnAccessPolicyMixin",
+        "tools.approval:resolve_gateway_approval",
+        "tools.approval:resolve_gateway_approval_card",
+        "gateway.approval_actor:approval_refusal",
+        "gateway.approval_actor:refusal_text",
+        "gateway.approval_actor:slash_confirm_refusal",
+        "gateway.approval_actor:clarify_refusal",
+        "gateway.approval_actor:picker_refusal",
+        "gateway.approval_actor:update_prompt_refusal",
+        "tools.clarify_gateway:get_pending",
+        "tools.clarify_gateway:resolve_gateway_clarify",
+        "tools.clarify_gateway:mark_awaiting_text",
+        "tools.clarify_gateway:SKIPPED",
+        "tools.url_safety:is_safe_url",
+        "tools.url_safety:create_ssrf_safe_async_client",
+        "tools.url_safety:create_ssrf_safe_client",
+        "gateway.platforms._http_client_limits:platform_httpx_limits",
+        "raphael_cli.gateway_setup_wizard:print_setup_header",
+        "raphael_cli.gateway_setup_wizard:confirm_reconfigure",
+        "raphael_cli.gateway_setup_wizard:offer_home_channel",
+        "raphael_cli.gateway_setup_wizard:save_env_values",
+        "raphael_cli.gateway_setup_wizard:prompt_csv",
+        "raphael_cli.setup:prompt",
+        "raphael_cli.setup:prompt_choice",
+        "raphael_cli.setup:prompt_yes_no",
+        "raphael_cli.cli_output",
+        "gateway.response_filters:is_autonomous_silence_response",
+        "gateway.response_filters:is_intentional_silence_response",
+        "gateway.response_filters:strip_trailing_silence_marker"
+      ]
+    },
+    {
+      "source": "adding-platform-adapters.md § Conversation model settings and picker providers (BasePlatformAdapter)",
+      "entries": [
+        "gateway.platforms.session_model:SessionModelPickerProvider",
+        "gateway.platforms.session_model:SessionModelSettings"
+      ]
+    },
+    {
+      "source": "plugins/index.md § Read the skill catalog",
+      "entries": [
+        "tools.skills_tool:find_all_skills",
+        "tools.skills_tool:sort_skills",
+        "tools.skills_tool:skill_search_dirs",
+        "tools.skills_tool:locate_skill",
+        "tools.skills_tool:skill_lookup_path_error",
+        "tools.skills_sync:dir_hash",
+        "tools.skill_usage:read_skill_name"
+      ]
+    },
+    {
+      "source": "plugins/index.md § platform plugins: read session identity through the task-local context",
+      "entries": [
+        "gateway.session_context:get_session_env"
+      ]
+    },
+    {
+      "source": "plugin-llm-access.md § From the plugin's frontend: a plugin RPC method (`force=True` where secrets must never leave)",
+      "entries": [
+        "agent.redact:redact_sensitive_text"
+      ]
+    },
+    {
+      "source": "user-guide/features/plugins.md § Plugin code inside the gateway: which client created the session",
+      "entries": [
+        "raphael_cli.plugin_session:session_client"
+      ]
+    },
+    {
+      "source": "user-guide/features/plugins.md § Plugin code inside the gateway: which client sent the turn and who is attached",
+      "entries": [
+        "raphael_cli.plugin_session:turn_client",
+        "raphael_cli.plugin_session:session_viewers"
+      ]
+    },
+    {
+      "source": "user-guide/features/plugins.md § Plugin code inside the gateway: how the session was created, delegated children and forks",
+      "entries": [
+        "raphael_cli.plugin_session:session_source",
+        "raphael_cli.plugin_session:in_delegated_child",
+        "raphael_cli.plugin_session:fork_origin"
+      ]
+    },
+    {
+      "source": "plugins/index.md § Check file paths and read YAML with Raphael's own helpers",
+      "entries": [
+        "agent.file_safety:get_read_block_error",
+        "agent.file_safety:raise_if_read_blocked",
+        "agent.file_safety:is_write_denied",
+        "agent.file_safety:get_write_denied_error",
+        "raphael_yaml:safe_load",
+        "raphael_yaml:safe_dump"
+      ]
+    },
+    {
+      "source": "plugins/index.md § Send a credentialed HTTP request without leaking it on redirect",
+      "entries": [
+        "raphael_cli.urllib_security:open_credentialed_url"
+      ]
+    },
+    {
+      "source": "plugins/index.md § Read a Retry-After header the way Raphael does",
+      "entries": [
+        "agent.retry_utils:parse_retry_after_seconds"
+      ]
+    },
+    {
+      "source": "plugins/index.md § Send the Raphael User-Agent header",
+      "entries": [
+        "raphael_cli.version_info:raphael_user_agent"
+      ]
+    },
+    {
+      "source": "user-guide/features/plugins.md § A plugin with its own chat client",
+      "entries": [
+        "raphael_cli.chat_launch:raphael_command",
+        "raphael_cli.chat_launch:print_exit_summary",
+        "raphael_cli.gateway_chat:shell_client_env",
+        "raphael_cli.session_worktree:create",
+        "raphael_cli.session_worktree:restore",
+        "raphael_cli.session_worktree:finish"
+      ]
+    },
+    {
+      "source": "user-guide/multi-profile-gateways.md § Profiles a plugin runs elsewhere",
+      "entries": [
+        "raphael_cli.profiles_run_elsewhere:mark_profile_run_elsewhere",
+        "raphael_cli.profiles_run_elsewhere:clear_profile_run_elsewhere",
+        "raphael_cli.profiles_run_elsewhere:run_elsewhere"
+      ]
+    },
+    {
+      "source": "plugins/index.md § Schedule a job once and read where cron delivers it",
+      "entries": [
+        "cron.plugin_api"
+      ]
+    }
+  ]
+}
