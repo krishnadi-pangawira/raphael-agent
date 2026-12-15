@@ -417,7 +417,7 @@ def _respawnable_command_for_current_install(argv: list[str]) -> list[str]:
     script, so the kernel recorded a manual backend as ``[<old venv python>, <launcher>, dashboard,
     ...]``. The takeover then rewrote that launcher into a POSIX shell shim, and replaying the
     captured argv verbatim asks the old interpreter to parse a shell script (#124778). This
-    checkout's own ``raphael_launcher.py`` entry script stays Python, so it and every other shape
+    checkout's own ``raphael_agent/raphael_launcher.py`` entry script stays Python, so it and every other shape
     replay unchanged.
     """
     root = Path(project_root_str())

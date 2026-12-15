@@ -44,9 +44,40 @@ For the broader, already-shipped PowerPoint authoring skill (slides, speaker not
 
 ## Setup
 
+Use `python` when it already imports `pptx` (the Raphael Docker image ships
+it). Otherwise, when `raphael` is on PATH, let Raphael build its shared, pinned
+documents environment under the Raphael home (safe to run from several agents
+at once); in a Docker sandbox without Raphael the block builds a venv in the
+sandbox home with the same pinned versions. It is the same block as the
+`docx`/`pdf` skills. Never `pip install` into the interpreter that
+runs Raphael:
+
 ```bash
-pip install "python-pptx>=0.6"
+python -c "import pptx" 2>/dev/null && PY=python || if command -v raphael >/dev/null 2>&1; then
+  PY="$(raphael pm environment documents --extra documents --extra documents-pdf)"
+else
+  PY="$HOME/.cache/raphael-docs-venv/bin/python"
+  "$PY" -c "import docx, openpyxl, pptx, reportlab, pypdf, pdfplumber, pypdfium2" 2>/dev/null || (
+    # Safe to run from several agents at once: each caller builds a private venv,
+    # a symlink publishes the first finished one atomically, the others delete theirs;
+    # a published build is replaced and deleted only while it still fails to import.
+    mkdir -p "$HOME/.cache" && cd "$HOME/.cache" && stage="$(mktemp -d raphael-docs-venv.XXXXXX)" || exit 1
+    old="$(readlink raphael-docs-venv)"  # the published build, if any (another agent may have just published it)
+    python3 -m venv "$stage" &&
+      "$stage/bin/python" -m pip install -q --disable-pip-version-check python-docx==1.2.0 openpyxl==3.1.5 python-pptx==1.0.2 reportlab==5.1.0 pypdf==6.21.4 pdfplumber==0.11.10 pypdfium2==5.14.0 &&
+      "$stage/bin/python" -c "import docx, openpyxl, pptx, reportlab, pypdf, pdfplumber, pypdfium2" &&
+      if [ -z "$old" ]; then python3 -c 'import os, sys; os.symlink(*sys.argv[1:])' "$stage" raphael-docs-venv
+      elif [ "$(readlink raphael-docs-venv)" = "$old" ] && ! "$old/bin/python" -c "import docx, openpyxl, pptx, reportlab, pypdf, pdfplumber, pypdfium2" 2>/dev/null; then
+        ln -s "$stage" "$stage.lnk" && python3 -c 'import os, sys; os.replace(*sys.argv[1:])' "$stage.lnk" raphael-docs-venv &&
+          case "$old" in raphael-docs-venv.??????) rm -rf "$old" ;; esac
+      fi 2>/dev/null
+    [ "$(readlink raphael-docs-venv)" = "$stage" ] || rm -rf "$stage" "$stage.lnk"
+  )
+fi
+export PY
 ```
+
+Run the deck-building Python with `"$PY"`.
 
 ## Core conventions
 

@@ -27,6 +27,42 @@ To uninstall:
 raphael skills uninstall <skill-name>
 ```
 
+## 9router-go-claude-lane-error-surfacing
+
+| Skill | Description |
+|-------|-------------|
+| [**9router-go-claude-lane-error-surfacing**](../user-guide/skills/optional/9router-go-claude-lane-error-surfacing/9router-go-claude-lane-error-surfacing-9router-go-claude-lane-error-surfacing.md) | Use when Claude-lane provider error events are swallowed. |
+
+## 9router-go-concurrency-fix
+
+| Skill | Description |
+|-------|-------------|
+| [**9router-go-concurrency-fix**](../user-guide/skills/optional/9router-go-concurrency-fix/9router-go-concurrency-fix-9router-go-concurrency-fix.md) | Use when fixing a 9router-go data race or map bug. |
+
+## 9router-go-e2e-button-proof
+
+| Skill | Description |
+|-------|-------------|
+| [**9router-go-e2e-button-proof**](../user-guide/skills/optional/9router-go-e2e-button-proof/9router-go-e2e-button-proof-9router-go-e2e-button-proof.md) | Use when a UI fix needs a Playwright e2e proof. |
+
+## 9router-go-nonowned-pr-review
+
+| Skill | Description |
+|-------|-------------|
+| [**9router-go-nonowned-pr-review**](../user-guide/skills/optional/9router-go-nonowned-pr-review/9router-go-nonowned-pr-review-9router-go-nonowned-pr-review.md) | Use when reviewing a 9router-go PR authored by someone else. |
+
+## 9router-go-rebase-recovery
+
+| Skill | Description |
+|-------|-------------|
+| [**9router-go-rebase-recovery**](../user-guide/skills/optional/9router-go-rebase-recovery/9router-go-rebase-recovery-9router-go-rebase-recovery.md) | Rebase conflicts and patch application for 9router-go PRs. |
+
+## 9router-go-upstream-parity-check
+
+| Skill | Description |
+|-------|-------------|
+| [**9router-go-upstream-parity-check**](../user-guide/skills/optional/9router-go-upstream-parity-check/9router-go-upstream-parity-check-9router-go-upstream-parity-check.md) | Upstream may have landed your feature while you built it. |
+
 ## autonomous-ai-agents
 
 | Skill | Description |
@@ -88,6 +124,7 @@ raphael skills uninstall <skill-name>
 | [**mono-color**](../user-guide/skills/optional/creative/creative-mono-color.md) | Generate one- or two-ink editorial print poster images. |
 | [**pixel-art**](../user-guide/skills/optional/creative/creative-pixel-art.md) | Pixel art w/ era palettes (NES, Game Boy, PICO-8). |
 | [**pretext**](../user-guide/skills/optional/creative/creative-pretext.md) | Build creative browser demos with DOM-free text layout. |
+| [**raphael-quickshell-wallpaper**](../user-guide/skills/optional/creative/creative-raphael-quickshell-wallpaper.md) | Configure wallpaper on Caelestia QuickShell desktop shell. |
 | [**simple-english**](../user-guide/skills/optional/creative/creative-simple-english.md) | Rewrite text to ASD-STE100 Simplified Technical English. |
 | [**sketch**](../user-guide/skills/optional/creative/creative-sketch.md) | Throwaway HTML mockups: 2-3 design variants to compare. |
 | [**social-media-content-calendar**](../user-guide/skills/optional/creative/creative-social-media-content-calendar.md) | Plan multi-platform social campaigns: briefs to posting. |
@@ -114,13 +151,18 @@ raphael skills uninstall <skill-name>
 
 | Skill | Description |
 |-------|-------------|
+| [**9router-go-dashboard-endpoint-status**](../user-guide/skills/optional/devops/devops-9router-go-dashboard-endpoint-status.md) | Use when a 9router-go endpoint mirrors an upstream status. |
+| [**9router-go-e2e-and-output-sanitizer**](../user-guide/skills/optional/devops/devops-9router-go-e2e-and-output-sanitizer.md) | Use when running 9router-go e2e or verifying masking output. |
+| [**9router-go-exact-cache-testing**](../user-guide/skills/optional/devops/devops-9router-go-exact-cache-testing.md) | Use when testing 9router-go response/prompt caches. |
+| [**9router-go-feature-pr-open**](../user-guide/skills/optional/devops/devops-9router-go-feature-pr-open.md) | Use when opening a new 9router-go feature PR from this fork. |
+| [**9router-go-nested-go-editing**](../user-guide/skills/optional/devops/devops-9router-go-nested-go-editing.md) | Use when editing nested Go blocks in 9router-go. |
+| [**9router-go-perf-profiling**](../user-guide/skills/optional/devops/devops-9router-go-perf-profiling.md) | Use when profiling the 9router-go request path. |
+| [**9router-go-pr-review-fixes**](../user-guide/skills/optional/devops/devops-9router-go-pr-review-fixes.md) | Use when fixing a 9router-go PR after a code review. |
+| [**9router-go-screenshot-capture**](../user-guide/skills/optional/devops/devops-9router-go-screenshot-capture.md) | Use when capturing 9router-go before/after screenshots. |
 | [**actual-setup**](../user-guide/skills/optional/devops/devops-actual-setup.md) | Set up Actual Computer (actual.inc) inference in Raphael. |
 | [**agent-terminals**](../user-guide/skills/optional/devops/devops-agent-terminals.md) | Use when you need a persistent terminal session. |
 | [**android-app-verification**](../user-guide/skills/optional/devops/devops-android-app-verification.md) | Use when verifying Android app runtime UI and state. |
-| [**raphael-android-phone**](../user-guide/skills/optional/devops/devops-raphael-android-phone.md) | Root Android phone control over ADB screenshots files input. |
-| [**raphael-android-phone-split-apk**](../user-guide/skills/optional/devops/devops-raphael-android-phone-split-apk.md) | Use when pulling an installed app APK off Android via ADB. |
-| [**raphael-harness-discipline**](../user-guide/skills/optional/devops/devops-raphael-harness-discipline.md) | Use when starting any multi-step task. |
-| [**raphael-s6-container-supervision**](../user-guide/skills/optional/devops/devops-raphael-s6-container-supervision.md) | Modify or debug s6 services in the Raphael Docker image. |
+| [**disk-space-audit**](../user-guide/skills/optional/devops/devops-disk-space-audit.md) | Use when the media HDD fills up or space must be reclaimed. |
 | [**docker-management**](../user-guide/skills/optional/devops/devops-docker-management.md) | Manage Docker containers, images, volumes, and Compose. |
 | [**gh-total-outage-curl-fallback**](../user-guide/skills/optional/devops/devops-gh-total-outage-curl-fallback.md) | Use when every gh call EOFs, REST included. |
 | [**github-pr-rework-loop**](../user-guide/skills/optional/devops/devops-github-pr-rework-loop.md) | Use when a fork PR gets CHANGES_REQUESTED: rework loop. |
@@ -128,6 +170,14 @@ raphael skills uninstall <skill-name>
 | [**inference-sh-cli**](../user-guide/skills/optional/devops/devops-inference-sh-cli.md) | Run 150+ AI apps (image, video, LLM) via inference.sh CLI. |
 | [**opencode-rate-limit-bypass**](../user-guide/skills/optional/devops/devops-opencode-rate-limit-bypass.md) | Use when OpenCode rate-limit blocks. |
 | [**pinggy-tunnel**](../user-guide/skills/optional/devops/devops-pinggy-tunnel.md) | Zero-install localhost tunnels over SSH via Pinggy. |
+| [**raphael-android-phone**](../user-guide/skills/optional/devops/devops-raphael-android-phone.md) | Root Android phone control over ADB screenshots files input. |
+| [**raphael-android-phone-split-apk**](../user-guide/skills/optional/devops/devops-raphael-android-phone-split-apk.md) | Use when pulling an installed app APK off Android via ADB. |
+| [**raphael-experimental-updates**](../user-guide/skills/optional/devops/devops-raphael-experimental-updates.md) | Use before porting any upstream change into the live fork. |
+| [**raphael-harness-bootstrap**](../user-guide/skills/optional/devops/devops-raphael-harness-bootstrap.md) | Use when raphael_bootstrap/raphael_cli missing; restore the tree. |
+| [**raphael-harness-discipline**](../user-guide/skills/optional/devops/devops-raphael-harness-discipline.md) | Use when starting any multi-step task. |
+| [**raphael-post-update-recovery**](../user-guide/skills/optional/devops/devops-raphael-post-update-recovery.md) | Use when Raphael looks broken after a harness update. |
+| [**raphael-s6-container-supervision**](../user-guide/skills/optional/devops/devops-raphael-s6-container-supervision.md) | Modify or debug s6 services in the Raphael Docker image. |
+| [**raphael-sync-upgrade-guide**](../user-guide/skills/optional/devops/devops-raphael-sync-upgrade-guide.md) | Upgrade guide for raphael-sync rebases on the raphael-agent fork. |
 | [**router-diagnostics-optimization**](../user-guide/skills/optional/devops/devops-router-diagnostics-optimization.md) | Diagnose and optimize home router performance. |
 | [**setup-wizard-generator**](../user-guide/skills/optional/devops/devops-setup-wizard-generator.md) | Generate a bash wizard guiding a human through manual setup. |
 | [**systemd-services**](../user-guide/skills/optional/devops/devops-systemd-services.md) | Create and manage systemd services and timers, with. |
@@ -261,6 +311,7 @@ raphael skills uninstall <skill-name>
 | [**cashew-expenses**](../user-guide/skills/optional/productivity/productivity-cashew-expenses.md) | Read Cashew expense data from the phone via adb. |
 | [**cold-email-campaign**](../user-guide/skills/optional/productivity/productivity-cold-email-campaign.md) | Cold email waves: send, dedupe ledger, check replies. |
 | [**decision-questionnaire**](../user-guide/skills/optional/productivity/productivity-decision-questionnaire.md) | Turn an unanswerable decision into a questionnaire doc. |
+| [**freelance-clients**](../user-guide/skills/optional/productivity/productivity-freelance-clients.md) | Selling freelance work as lwx's agent. |
 | [**here-now**](../user-guide/skills/optional/productivity/productivity-here-now.md) | Publish sites to &#123;slug&#125;.here.now and store files in Drives. |
 | [**libreoffice-base**](../user-guide/skills/optional/productivity/productivity-libreoffice-base.md) | Database management, forms, reports, and data operations. |
 | [**live-dashboard**](../user-guide/skills/optional/productivity/productivity-live-dashboard.md) | Build self-updating dashboards from live sources. |
@@ -289,10 +340,12 @@ raphael skills uninstall <skill-name>
 | [**pinecone-research**](../user-guide/skills/optional/research/research-pinecone-research.md) | Agent RAG and long-term memory with Pinecone. |
 | [**public-apis**](../user-guide/skills/optional/research/research-public-apis.md) | Find a free API for a task; searches the public-apis list. |
 | [**qmd**](../user-guide/skills/optional/research/research-qmd.md) | Hybrid local search over notes, docs, and transcripts. |
+| [**research-paper-archival**](../user-guide/skills/optional/research/research-research-paper-archival.md) | Archive open-access research papers in the vault with hubs. |
 | [**research-paper-writing**](../user-guide/skills/optional/research/research-research-paper-writing.md) | Write ML papers for NeurIPS/ICML/ICLR: design→submit. |
 | [**rss-feeds**](../user-guide/skills/optional/research/research-rss-feeds.md) | Read RSS, Atom, JSON feeds; discover feeds behind a page. |
 | [**scrapling**](../user-guide/skills/optional/research/research-scrapling.md) | Scrape sites with stealth browsing and Cloudflare bypass. |
 | [**searxng-search**](../user-guide/skills/optional/research/research-searxng-search.md) | Free keyless meta-search aggregating 70+ engines. |
+| [**vault-retrieval**](../user-guide/skills/optional/research/research-vault-retrieval.md) | Use when managing retrieval over lwx's markdown vault. |
 
 ## security
 
@@ -307,6 +360,7 @@ raphael skills uninstall <skill-name>
 | [**bug-hunter-orchestrator**](../user-guide/skills/optional/security/security-bug-hunter-orchestrator.md) | Use when starting a bug-hunting or red-team engagement. |
 | [**bugcrowd-reporting**](../user-guide/skills/optional/security/security-bugcrowd-reporting.md) | Use when filing a Bugcrowd submission, when VRT default. |
 | [**cloud-iam-deep**](../user-guide/skills/optional/security/security-cloud-iam-deep.md) | Use when an AWS key / Azure secret / GCP service account. |
+| [**craft-anything**](../user-guide/skills/optional/security/security-craft-anything.md) | Use when RE-ing an APK with Craft Anything CLI. |
 | [**enterprise-vpn-attack**](../user-guide/skills/optional/security/security-enterprise-vpn-attack.md) | Use when hunting enterprise vpn attack vulnerabilities on. |
 | [**evidence-hygiene**](../user-guide/skills/optional/security/security-evidence-hygiene.md) | Use when hunting evidence hygiene vulnerabilities on a. |
 | [**exploit-completion**](../user-guide/skills/optional/security/security-exploit-completion.md) | Use when a payload won't land, when the exploit seems. |
@@ -385,6 +439,7 @@ raphael skills uninstall <skill-name>
 | [**reverse-engineer-anything**](../user-guide/skills/optional/security/security-reverse-engineer-anything.md) | Reverse engineer native, managed, Electron/JavaScript. |
 | [**security-arsenal**](../user-guide/skills/optional/security/security-security-arsenal.md) | Use when you need specific payloads for. |
 | [**sherlock**](../user-guide/skills/optional/security/security-sherlock.md) | Find accounts for a username across 400+ platforms. |
+| [**strix-pentest**](../user-guide/skills/optional/security/security-strix-pentest.md) | Use when the user wants a Strix AI penetration test. |
 | [**supply-chain-attack-recon**](../user-guide/skills/optional/security/security-supply-chain-attack-recon.md) | Use when the target has a public GitHub org, when their. |
 | [**triage-validation**](../user-guide/skills/optional/security/security-triage-validation.md) | Use when hunting triage validation vulnerabilities on a. |
 | [**unbroker**](../user-guide/skills/optional/security/security-unbroker.md) | Remove your info from data-broker sites, by name or phone. |
@@ -415,13 +470,14 @@ raphael skills uninstall <skill-name>
 | [**android-apk-build**](../user-guide/skills/optional/software-development/software-development-android-apk-build.md) | Build signed Android APKs from Kotlin source no Gradle. |
 | [**android-flashcard-app**](../user-guide/skills/optional/software-development/software-development-android-flashcard-app.md) | Build Kotlin Android flashcard apps without Gradle. |
 | [**api-integration-architect**](../user-guide/skills/optional/software-development/software-development-api-integration-architect.md) | Design, implement, debug, and optimize API integrations. |
+| [**arch-pkg-upgrade**](../user-guide/skills/optional/software-development/software-development-arch-pkg-upgrade.md) | Upgrade an Arch package without losing browser/app data. |
 | [**ast-grep**](../user-guide/skills/optional/software-development/software-development-ast-grep.md) | AST-aware structural code search and rewrite via ast-grep. |
-| [**raphael-design-standards**](../user-guide/skills/optional/software-development/software-development-raphael-design-standards.md) | Use when Raphael engineers her own code or skills. |
 | [**clean-code-guard**](../user-guide/skills/optional/software-development/software-development-clean-code-guard.md) | Review generated or changed production code with Clean. |
 | [**closed-pr-re-land**](../user-guide/skills/optional/software-development/software-development-closed-pr-re-land.md) | Use when re-landing a closed stale fork PR. |
 | [**code-wiki**](../user-guide/skills/optional/software-development/software-development-code-wiki.md) | Generate wiki docs + Mermaid diagrams for any codebase. |
 | [**codebase-cleanup-tech-debt**](../user-guide/skills/optional/software-development/software-development-codebase-cleanup-tech-debt.md) | Identify technical debt from actual code and change. |
 | [**conductor-revert**](../user-guide/skills/optional/software-development/software-development-conductor-revert.md) | Git-aware undo by logical work unit (track, phase, or task). |
+| [**control-socket-live-probing**](../user-guide/skills/optional/software-development/software-development-silica-development-control-socket-live-probing.md) | Use when driving a live Silica app over its control socket. |
 | [**crash-diagnosis**](../user-guide/skills/optional/software-development/software-development-crash-diagnosis.md) | Use when a program crashes or segfaults. |
 | [**db-context-propagation**](../user-guide/skills/optional/software-development/software-development-db-context-propagation.md) | Use when adding ctx to DB write functions in internal/db. |
 | [**fcitx5-hyprland**](../user-guide/skills/optional/software-development/software-development-fcitx5-hyprland.md) | fcitx5 pinyin IME on Hyprland, SUPER+SPACE toggle. |
@@ -434,15 +490,23 @@ raphael skills uninstall <skill-name>
 | [**hyprland-control**](../user-guide/skills/optional/software-development/software-development-hyprland-control.md) | Use when managing Hyprland windows, workspaces, monitors. |
 | [**implement**](../user-guide/skills/optional/software-development/software-development-implement.md) | Implement a piece of work based on a PRD or set of issues. |
 | [**jq**](../user-guide/skills/optional/software-development/software-development-jq.md) | Expert jq usage for JSON querying, filtering. |
+| [**llm-router-operations**](../user-guide/skills/optional/software-development/software-development-llm-router-operations.md) | Use when managing or updating 9router and 9router-go. |
 | [**mcp-server-development**](../user-guide/skills/optional/software-development/software-development-mcp-server-development.md) | Develop, modify, and secure MCP servers. |
 | [**nft-standards**](../user-guide/skills/optional/software-development/software-development-nft-standards.md) | Master ERC-721 and ERC-1155 NFT standards, metadata best. |
 | [**pr-lens**](../user-guide/skills/optional/software-development/software-development-pr-lens.md) | Draw code changes as animated architecture/data-flow SVGs. |
 | [**provider-preferences-extension**](../user-guide/skills/optional/software-development/software-development-provider-preferences-extension.md) | Use when extending the 9router-go provider steer object. |
+| [**raphael-design-standards**](../user-guide/skills/optional/software-development/software-development-raphael-design-standards.md) | Use when Raphael engineers her own code or skills. |
+| [**raphael-hud-integration**](../user-guide/skills/optional/software-development/software-development-raphael-hud-integration.md) | Use when wiring Raphael CLI as the agentic-os v2 HUD agent. |
 | [**repo-maintainer**](../user-guide/skills/optional/software-development/software-development-repo-maintainer.md) | Audit and repair repository hygiene across artifacts. |
 | [**rest-graphql-debug**](../user-guide/skills/optional/software-development/software-development-rest-graphql-debug.md) | Debug REST/GraphQL APIs: status codes, auth, schemas, repro. |
 | [**review-swarm**](../user-guide/skills/optional/software-development/software-development-review-swarm.md) | Parallel read-only multi-agent review of a git diff or. |
-| [**rust-crate-development**](../user-guide/skills/optional/software-development/software-development-rust-crate-development.md) | Develop Rust crates within the Silica workspace. |
+| [**rust-crate-development**](../user-guide/skills/optional/software-development/software-development-rust-crate-development.md) | Develop Rust crates within a Cargo workspace. |
+| [**scoria-to-silica-port**](../user-guide/skills/optional/software-development/software-development-scoria-to-silica-port.md) | Use when porting a Scoria feature into Silica. |
 | [**shellcheck-configuration**](../user-guide/skills/optional/software-development/software-development-shellcheck-configuration.md) | Master ShellCheck static analysis configuration and usage. |
+| [**silica-context-menus**](../user-guide/skills/optional/software-development/software-development-silica-context-menus.md) | Use when adding right-click context menus to Silica views. |
+| [**silica-development**](../user-guide/skills/optional/software-development/software-development-silica-development.md) | Build, test, secure, and release Silica. |
+| [**silica-loop-shipping**](../user-guide/skills/optional/software-development/software-development-silica-loop-shipping.md) | Use when shipping small Silica feature updates in a loop. |
+| [**silica-settings-wiring**](../user-guide/skills/optional/software-development/software-development-silica-settings-wiring.md) | Use when wiring Silica Settings controls that the app reads. |
 | [**skill-eval-optimizer**](../user-guide/skills/optional/software-development/software-development-skill-eval-optimizer.md) | Benchmark and optimize skill triggers against test prompts. |
 | [**subagent-driven-development**](../user-guide/skills/optional/software-development/software-development-subagent-driven-development.md) | Execute plans via delegate_task subagents (2-stage review). |
 
