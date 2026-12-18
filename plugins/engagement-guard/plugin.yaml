@@ -1,0 +1,13 @@
+name: engagement-guard
+version: "0.1.0"
+description: "Target scope gate, interception approval rules, target noise governor and an evidence-bound findings ledger for authorized engagements (ports the control and evidence features of ARTEX): block out-of-scope targets, escalate/block calls by regex or argv prefix, pace per-host traffic with a token bucket plus 429/503 backoff, and record/verify/retest findings bound to captured proof. Off by default."
+author: "krishnadi-pangawira"
+provides_hooks:
+  - pre_tool_call
+  - transform_tool_result
+provides_tools:
+  - finding_record
+  - finding_verify
+  - finding_retest
+  - finding_list
+  - finding_report
