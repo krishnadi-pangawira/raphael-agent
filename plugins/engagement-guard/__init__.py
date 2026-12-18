@@ -759,6 +759,9 @@ def register(ctx) -> None:
         rules=ctx.get_config("approval_rules", default=[]),
         noise=ctx.get_config("noise", default={}),
     )
+    from . import store
+
+    store.configure(encrypt=bool(ctx.get_config("encrypt_at_rest", default=False)))
     ctx.register_hook("pre_tool_call", _on_pre_tool_call)
     ctx.register_hook("transform_tool_result", _on_transform_tool_result)
     for name, desc, schema, handler in (

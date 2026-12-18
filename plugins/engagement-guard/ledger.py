@@ -22,6 +22,8 @@ from typing import Any, Optional
 
 from raphael_constants import get_raphael_home
 
+from . import store
+
 RETEST_RESULTS = ("Still reproducible", "Fixed", "Cannot confirm")
 _LOCK = threading.Lock()
 
@@ -31,11 +33,7 @@ def _path():
 
 
 def _load() -> dict[str, Any]:
-    path = _path()
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (FileNotFoundError, OSError, ValueError):
-        return {"next_id": 1, "findings": []}
+    data = store.load_json(_path(), None)
     if not isinstance(data, dict) or not isinstance(data.get("findings"), list):
         return {"next_id": 1, "findings": []}
     data.setdefault("next_id", len(data["findings"]) + 1)
@@ -43,11 +41,7 @@ def _load() -> dict[str, Any]:
 
 
 def _save(data: dict[str, Any]) -> None:
-    path = _path()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-    os.replace(tmp, path)
+    store.save_json(_path(), data)
 
 
 def _decode_body(proof: str) -> str:

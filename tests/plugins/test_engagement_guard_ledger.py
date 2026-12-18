@@ -219,6 +219,7 @@ class TestRegistrationWithTools:
             "finding_report",
             "asset_observe",
             "asset_list",
+            "asset_import",
             "asset_anchor",
             "intent_add",
             "fact_add",

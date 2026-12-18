@@ -72,6 +72,14 @@ def _handle_fact_add(args: dict[str, Any], **_: Any) -> str:
     return _out({"success": True, "fact": fact})
 
 
+def _handle_asset_import(args: dict[str, Any], **_: Any) -> str:
+    payload = args.get("payload")
+    if payload is None:
+        payload = args.get("items")
+    result = graph.import_assets(payload)
+    return _out({"success": not result["errors"], **result})
+
+
 def _handle_coverage_report(args: dict[str, Any], **_: Any) -> str:
     if args.get("format", "markdown") == "json":
         return _out({"success": True, **graph.coverage()})
@@ -215,6 +223,16 @@ _FACT_ADD_SCHEMA = {
     "required": ["text"],
 }
 
+_ASSET_IMPORT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "payload": {
+            "description": "CSV/plain lines (kind,value[,port]), a list of {kind,value,port} items, JSON text, or a ScopeSentry-style object of kind lists (domains, subdomains, ips, services, sites, endpoints).",
+        },
+    },
+    "required": ["payload"],
+}
+
 _COVERAGE_SCHEMA = {
     "type": "object",
     "properties": {"format": {"type": "string", "enum": ["markdown", "json"]}},
@@ -291,6 +309,12 @@ def tools() -> tuple[tuple[str, str, dict[str, Any], Callable], ...]:
             "List observed assets, optionally filtered by kind or text.",
             _ASSET_LIST_SCHEMA,
             _handle_asset_list,
+        ),
+        (
+            "asset_import",
+            "Bulk-import assets from CSV, JSON or a ScopeSentry-style object (merged into the asset graph with dedupe).",
+            _ASSET_IMPORT_SCHEMA,
+            _handle_asset_import,
         ),
         (
             "asset_anchor",

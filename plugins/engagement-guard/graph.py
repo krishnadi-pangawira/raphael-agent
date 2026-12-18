@@ -21,6 +21,8 @@ from urllib.parse import urlparse
 
 from raphael_constants import get_raphael_home
 
+from . import store
+
 KINDS = ("root_domain", "subdomain", "ip", "service", "app", "endpoint")
 ANCHOR_KINDS = ("intent", "fact", "finding")
 _LOCK = threading.Lock()
@@ -34,11 +36,7 @@ def _path():
 
 
 def _load() -> dict[str, Any]:
-    path = _path()
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (FileNotFoundError, OSError, ValueError):
-        data = None
+    data = store.load_json(_path(), None)
     if not isinstance(data, dict) or not isinstance(data.get("assets"), list):
         data = {
             "assets": [],
@@ -54,11 +52,7 @@ def _load() -> dict[str, Any]:
 
 
 def _save(data: dict[str, Any]) -> None:
-    path = _path()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-    os.replace(tmp, path)
+    store.save_json(_path(), data)
 
 
 def _now_iso() -> str:
@@ -364,3 +358,107 @@ def coverage_markdown() -> str:
     if report["untested"]:
         lines.append("Untested: " + ", ".join(report["untested"]))
     return "\n".join(lines) + "\n"
+
+
+_KIND_ALIASES = {
+    "root_domain": "root_domain",
+    "root_domains": "root_domain",
+    "domain": "root_domain",
+    "domains": "root_domain",
+    "subdomain": "subdomain",
+    "subdomains": "subdomain",
+    "ip": "ip",
+    "ips": "ip",
+    "service": "service",
+    "services": "service",
+    "app": "app",
+    "apps": "app",
+    "site": "app",
+    "sites": "app",
+    "endpoint": "endpoint",
+    "endpoints": "endpoint",
+}
+
+
+def _import_items(payload: Any) -> list[dict[str, Any]]:
+    items: list[dict[str, Any]] = []
+
+    def add_line(line: str) -> None:
+        parts = [part.strip() for part in line.split(",")]
+        if not parts or not parts[0]:
+            return
+        if len(parts) == 1:
+            value = parts[0]
+            kind = "endpoint" if "://" in value else "root_domain"
+            items.append({"kind": kind, "value": value})
+            return
+        port = parts[2] if len(parts) > 2 and parts[2] else None
+        items.append({"kind": parts[0], "value": parts[1], "port": port})
+
+    if isinstance(payload, str):
+        text = payload.strip()
+        if text.startswith("{") or text.startswith("["):
+            try:
+                parsed = json.loads(text)
+            except ValueError:
+                parsed = None
+            if parsed is not None:
+                return _import_items(parsed)
+        for line in text.splitlines():
+            line = line.strip()
+            if line and not line.startswith("#"):
+                add_line(line)
+    elif isinstance(payload, list):
+        for entry in payload:
+            if isinstance(entry, dict):
+                items.append(entry)
+            elif isinstance(entry, str):
+                add_line(entry)
+    elif isinstance(payload, dict):
+        for key, values in payload.items():
+            kind = _KIND_ALIASES.get(str(key).lower())
+            if not kind or not isinstance(values, list):
+                continue
+            for val in values:
+                if isinstance(val, dict):
+                    value = (
+                        val.get("value")
+                        or val.get("url")
+                        or val.get("host")
+                        or val.get("ip")
+                        or val.get("domain")
+                        or val.get("name")
+                    )
+                    items.append(
+                        {"kind": kind, "value": value, "port": val.get("port")}
+                    )
+                else:
+                    items.append({"kind": kind, "value": val})
+    return items
+
+
+def import_assets(payload: Any) -> dict[str, Any]:
+    """Import assets from list items, CSV/plain lines, or a ScopeSentry-style dict of kind lists."""
+    result: dict[str, Any] = {"created": [], "existing": [], "errors": []}
+    for item in _import_items(payload):
+        kind = _KIND_ALIASES.get(str(item.get("kind", "")).strip().lower())
+        value = item.get("value")
+        if not kind or not isinstance(value, str) or not value.strip():
+            result["errors"].append(
+                {"item": item, "error": "unknown kind or missing value"}
+            )
+            continue
+        port = item.get("port")
+        try:
+            port_int = int(port) if port not in (None, "") else None
+            observed = observe_asset(kind, value, port=port_int, source="import")
+        except (ValueError, TypeError) as exc:
+            result["errors"].append({"item": item, "error": str(exc)})
+            continue
+        entry = {
+            "id": observed["asset"]["id"],
+            "kind": observed["asset"]["kind"],
+            "key": observed["asset"]["key"],
+        }
+        (result["created"] if observed["created"] else result["existing"]).append(entry)
+    return result

@@ -29,7 +29,7 @@ from urllib.parse import urlparse
 
 from raphael_constants import get_raphael_home
 
-from . import ca
+from . import ca, store
 
 MAX_BODY_BYTES = 256 * 1024
 _LOCK = threading.Lock()
@@ -56,10 +56,7 @@ def _path():
 
 
 def _load() -> dict[str, Any]:
-    try:
-        data = json.loads(_path().read_text(encoding="utf-8"))
-    except (FileNotFoundError, OSError, ValueError):
-        return {"exchanges": [], "next": 1}
+    data = store.load_json(_path(), None)
     if not isinstance(data, dict) or not isinstance(data.get("exchanges"), list):
         return {"exchanges": [], "next": 1}
     data.setdefault("next", len(data["exchanges"]) + 1)
@@ -67,11 +64,7 @@ def _load() -> dict[str, Any]:
 
 
 def _save(data: dict[str, Any]) -> None:
-    path = _path()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-    os.replace(tmp, path)
+    store.save_json(_path(), data)
 
 
 def _now_iso() -> str:

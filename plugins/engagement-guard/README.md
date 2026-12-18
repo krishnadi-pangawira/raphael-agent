@@ -28,6 +28,7 @@ plugins:
           # rate: 5.0                     # per-host requests/second (overrides profile)
           # burst: 10                     # per-host burst
           # backoff_s: 10.0               # 429/503 backoff base; doubles per hit, capped 120s
+        encrypt_at_rest: true            # optional; Fernet-encrypt findings/graph/traffic stores
 ```
 
 Restart the session (or reload plugins) after editing — settings are read when the plugin loads.
@@ -75,6 +76,9 @@ State is JSON under `<raphael home>/engagement-guard/findings.json` (atomic repl
   `endpoint`; deduplicates and derives ancestors automatically
   (`endpoint → subdomain/app → root_domain`, `service → ip/subdomain`, endpoint `:port → service`).
 - `asset_list` — list assets, filtered by kind or substring.
+- `asset_import` — bulk import from CSV/plain lines (`kind,value[,port]`), a list of
+  `{kind, value, port}` items, JSON text, or a ScopeSentry-style object of kind lists
+  (`domains`, `subdomains`, `ips`, `services`, `sites`, `endpoints`); deduped into the graph.
 - `asset_anchor` — anchor an `intent`, `fact` or `finding` to an asset. An anchored asset counts as
   tested in coverage.
 - `intent_add` — record an intent node anchored to assets.
@@ -116,7 +120,8 @@ State is JSON under `<raphael home>/engagement-guard/traffic.json`.
   engagement ends. No browser capture extension is shipped; use HAR import instead.
 - The TLS proxy terminates one request per CONNECT tunnel; clients that need keep-alive or HTTP/2
   inside the tunnel reconnect per request.
-- Stores are local JSON files (no PostgreSQL, no encryption at rest); proof has to be supplied by
-  the caller from a tool result or file.
+- Stores are local JSON files (`encrypt_at_rest: true` wraps them in Fernet with a 0600 key at
+  `<raphael home>/engagement-guard/store.key`; when off they are plaintext). No PostgreSQL; proof
+  has to be supplied by the caller from a tool result or file.
 - Asset graph and exploration nodes are the compact single-profile model: no multi-task archives,
   no ScopeSentry sync, no force-directed graph UI.
