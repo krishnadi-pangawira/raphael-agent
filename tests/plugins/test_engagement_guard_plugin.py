@@ -347,6 +347,9 @@ class TestRegistration:
             def register_tool(self, **_kwargs):
                 pass
 
+            def register_cli_command(self, **_kwargs):
+                pass
+
         mod.register(Ctx())
         assert set(manifest["provides_hooks"]) == set(registered)
         out = mod._on_pre_tool_call(

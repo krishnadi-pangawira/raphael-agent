@@ -206,6 +206,9 @@ class TestRegistrationWithTools:
             def register_tool(self, **kw):
                 tools.append(kw["name"])
 
+            def register_cli_command(self, **_kw):
+                pass
+
         mod.register(Ctx())
         assert hooks == ["pre_tool_call", "transform_tool_result"]
         assert tools == [
@@ -214,4 +217,13 @@ class TestRegistrationWithTools:
             "finding_retest",
             "finding_list",
             "finding_report",
+            "asset_observe",
+            "asset_list",
+            "asset_anchor",
+            "intent_add",
+            "fact_add",
+            "coverage_report",
+            "traffic_record",
+            "traffic_list",
+            "traffic_replay",
         ]

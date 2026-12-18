@@ -1,9 +1,9 @@
 # engagement-guard
 
-Target scope gate, interception approval rules, a target noise governor and an evidence-bound
-findings ledger for authorized engagements — ports the control and evidence features from
-[ARTEX](https://github.com/BaaRai/ARTEX) onto Raphael's plugin surface. Nothing is active until
-you configure it.
+ARTEX-derived engagement toolkit for authorized engagements, ported onto Raphael's plugin surface:
+target scope gate, interception approval rules, target noise governor, evidence-bound findings
+ledger, asset graph with coverage ledger, and a recording traffic store with replay and a
+plain-HTTP capture proxy. Nothing is active until you configure it.
 
 ## Settings
 
@@ -69,11 +69,45 @@ Five tools, called directly by the model, keep findings bound to the traffic tha
 
 State is JSON under `<raphael home>/engagement-guard/findings.json` (atomic replace).
 
+## Asset graph and coverage ledger (tools)
+
+- `asset_observe` — record one asset of kind `root_domain`, `subdomain`, `ip`, `service`, `app` or
+  `endpoint`; deduplicates and derives ancestors automatically
+  (`endpoint → subdomain/app → root_domain`, `service → ip/subdomain`, endpoint `:port → service`).
+- `asset_list` — list assets, filtered by kind or substring.
+- `asset_anchor` — anchor an `intent`, `fact` or `finding` to an asset. An anchored asset counts as
+  tested in coverage.
+- `intent_add` — record an intent node anchored to assets.
+- `fact_add` — record a fact node, optionally derived from an intent, anchored to assets.
+- `coverage_report` — tested/untested counts per asset kind as markdown or JSON.
+
+State is JSON under `<raphael home>/engagement-guard/graph.json`.
+
+## Traffic store and replay (tools + CLI)
+
+- `traffic_record` — store one captured exchange (method, URL, request/response headers and bodies,
+  clipped to 256 KiB each).
+- `traffic_list` — list stored exchanges, optionally by exact host.
+- `traffic_replay` — re-issue a stored exchange (method, URL, headers, stored body) and record the
+  new exchange.
+- CLI: `raphael engagement-guard traffic list|replay <id>`, `raphael engagement-guard report`,
+  `raphael engagement-guard coverage`.
+- Recording proxy: `raphael engagement-guard proxy --port 8788` runs a plain-HTTP forward proxy
+  that records every forwarded exchange as `proxy capture`. Point a tool at it with `http_proxy`
+  or the tool's proxy option. `CONNECT` is refused with 501: TLS interception needs a generated CA
+  which this plugin does not ship.
+
+State is JSON under `<raphael home>/engagement-guard/traffic.json`.
+
 ## Known limits
 
 - Governor state is per process (in memory): restarting resets buckets and backoff windows.
 - Bare hostnames are only extracted from `terminal` commands; use URLs elsewhere.
 - Target extraction is textual heuristic; a host assembled inside a script or resolved by a local
   resolver is not seen by the gate.
-- The ledger is local JSON, not the ARTEX dual graph (asset/exploration graph with anchors) and has
-  no traffic capture proxy: proof has to be supplied by the caller from a tool result or file.
+- The recording proxy captures plain HTTP only (no HTTPS MITM, no browser capture extension). Use
+  `traffic_record` or `browser_exec` output for HTTPS exchanges.
+- Stores are local JSON files (no PostgreSQL, no encryption at rest); proof has to be supplied by
+  the caller from a tool result or file.
+- Asset graph and exploration nodes are the compact single-profile model: no multi-task archives,
+  no ScopeSentry sync, no force-directed graph UI.

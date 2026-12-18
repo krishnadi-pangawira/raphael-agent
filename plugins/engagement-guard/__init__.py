@@ -799,3 +799,19 @@ def register(ctx) -> None:
             schema={"name": name, "description": desc, "parameters": schema},
             handler=handler,
         )
+    from . import registry_tools
+
+    for name, desc, schema, handler in registry_tools.tools():
+        ctx.register_tool(
+            name=name,
+            toolset="engagement_guard",
+            schema={"name": name, "description": desc, "parameters": schema},
+            handler=handler,
+        )
+    ctx.register_cli_command(
+        name="engagement-guard",
+        help="Engagement guard: recording proxy, coverage, findings report, traffic replay",
+        setup_fn=registry_tools.setup_cli,
+        handler_fn=registry_tools.cli_handler,
+        description="Scope/approval/noise guards and evidence ledger for authorized engagements.",
+    )
