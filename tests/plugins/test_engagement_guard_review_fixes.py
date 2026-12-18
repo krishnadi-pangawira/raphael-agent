@@ -338,18 +338,56 @@ class TestRealDiscovery:
         assert loaded.error is None, loaded.error
         assert loaded.enabled is True
         assert loaded.manifest.source == "bundled"
+        declared = set(loaded.manifest.provides_tools or ())
+        assert declared, "manifest declares no tools"
+        assert declared <= set(loaded.tools_registered), sorted(
+            declared - set(loaded.tools_registered)
+        )
+        assert {"pre_tool_call", "transform_tool_result"} <= set(
+            loaded.hooks_registered
+        )
 
-    def test_scope_hook_fires_through_real_load(self, env):
-        """End-to-end: an out-of-scope target is blocked by the loaded plugin's hook."""
-        self._enable(env)
+    def test_scope_hook_fires_through_real_load(self, env, monkeypatch):
+        """End-to-end: the loaded plugin's hook blocks an out-of-scope host, passes an in-scope one."""
+        import raphael_agent.raphael_yaml as yaml
+
+        (env / "config.yaml").write_text(
+            yaml.safe_dump(
+                {
+                    "plugins": {
+                        "enabled": ["engagement-guard"],
+                        "entries": {
+                            "engagement-guard": {
+                                "enabled": True,
+                                "settings": {
+                                    "scope": {"allow": ["target.example.com"]}
+                                },
+                            }
+                        },
+                    }
+                }
+            ),
+            encoding="utf-8",
+        )
         from raphael_cli import plugins as pmod
 
         mgr = pmod.PluginManager()
         mgr.discover_and_load()
         loaded = mgr._plugins["engagement-guard"]
-        tool_names = (
-            set(loaded.registered_tools)
-            if hasattr(loaded, "registered_tools")
-            else set()
+        assert loaded.error is None, loaded.error
+        assert "finding_list" in loaded.tools_registered
+
+        results = pmod.invoke_hook(
+            "pre_tool_call",
+            tool_name="browser_navigate",
+            args={"url": "https://target.example.com/x"},
         )
-        assert tool_names or loaded.enabled
+        assert results == [], f"in-scope host blocked: {results}"
+
+        results = pmod.invoke_hook(
+            "pre_tool_call",
+            tool_name="browser_navigate",
+            args={"url": "https://elsewhere.example.org/x"},
+        )
+        assert results and results[0].get("action") == "block", results
+        assert "scope" in results[0].get("message", "").lower(), results[0]
