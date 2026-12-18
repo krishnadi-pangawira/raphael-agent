@@ -72,14 +72,16 @@ def decrypt_text(raw: str) -> str:
 
 
 def load_json(path: Path, default: Any) -> Any:
+    """Read a store file. Raises ``ValueError`` when an encrypted payload cannot be decrypted.
+
+    Defaulting on a bad key would let the next ``save_json`` mint a new key and drop the old
+    store, so a decrypt failure surfaces instead.
+    """
     try:
         raw = path.read_text(encoding="utf-8")
     except (FileNotFoundError, OSError):
         return default
-    try:
-        raw = decrypt_text(raw)
-    except ValueError:
-        return default
+    raw = decrypt_text(raw)
     try:
         data = json.loads(raw)
     except ValueError:

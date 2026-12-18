@@ -254,21 +254,32 @@ def _scope_matches(host: str, parsed: dict[str, Any]) -> bool:
     )
 
 
+def _scope_configured(parsed: dict[str, Any]) -> bool:
+    return bool(
+        parsed["all"] or parsed["domains"] or parsed["wildcards"] or parsed["nets"]
+    )
+
+
 def _scope_directive(
     hosts: list[str], allow: Any, deny: Any
 ) -> Optional[dict[str, str]]:
     allow_p, deny_p = _parse_scope(allow), _parse_scope(deny)
-    if not (
-        allow_p["all"]
-        or allow_p["domains"]
-        or allow_p["wildcards"]
-        or allow_p["nets"]
-        or deny_p["all"]
-        or deny_p["domains"]
-        or deny_p["wildcards"]
-        or deny_p["nets"]
-    ):
+    allow_set, deny_set = _scope_configured(allow_p), _scope_configured(deny_p)
+    if not allow_set and not deny_set:
         return None
+    if not allow_set:
+        # No allow list: deny acts as a blocklist over every target, not as an empty allow list.
+        rejected = [host for host in hosts if _scope_matches(host, deny_p)]
+        if not rejected:
+            return None
+        return {
+            "action": "block",
+            "message": (
+                f"engagement-guard scope gate blocked this call: {', '.join(rejected)} matches "
+                "plugins.entries.engagement-guard.settings.scope.deny. Add it to scope.allow to "
+                "switch to allow-list mode, or work on a non-denied target."
+            ),
+        }
     rejected = [
         host
         for host in hosts

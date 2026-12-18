@@ -42,7 +42,8 @@ adds it to `plugins.enabled`).
   `href`/`link`/`uri` arguments of any tool. A call with a target outside the allow list (or inside the
   deny list) is blocked before it runs. A bare domain entry (`example.com`) covers its subdomains;
   `*.example.com` covers subdomains only; CIDR entries match IP literals. An empty scope disables
-  the gate.
+  the gate. A `deny` list with no `allow` list acts as a blocklist over every target; it does not
+  become an empty allow list that blocks everything.
 - **Interception rules** — `regex` rules run against the command/code string (or JSON args) and
   return `approve` (normal human-approval gate, `rule_key` `engagement-guard:rule:<n>`) or `block`.
   `argv` rules match the terminal command only when it is one simple command whose parsed argv starts
@@ -92,12 +93,14 @@ State is JSON under `<raphael home>/engagement-guard/graph.json`.
 - `traffic_record` — store one captured exchange (method, URL, request/response headers and bodies,
   clipped to 256 KiB each).
 - `traffic_list` — list stored exchanges, optionally by exact host.
-- `traffic_replay` — re-issue a stored exchange (method, URL, headers, stored body) and record the
-  new exchange.
+- `traffic_replay` — re-issue a stored exchange and record the new exchange. `method`, `url`,
+  `request_headers` and `request_body` override the recorded values (headers merge over the stored
+  ones), so a captured request can be tampered with and resent.
 - `traffic_import_har` / `traffic_export_har` — import a browser HAR 1.2 file (headers, post body,
   base64 response bodies decoded) or export the store as HAR (covers authenticated HTTPS capture
   from a browser session, like ARTEX's capture extension).
-- CLI: `raphael engagement-guard traffic list|import <file>|export|replay <id>`,
+- CLI: `raphael engagement-guard traffic list|import <file>|export`,
+  `raphael engagement-guard traffic replay <id> [--method M] [--url U] [--header K=V] [--body B]`,
   `raphael engagement-guard report`, `raphael engagement-guard coverage`.
 - Recording proxy: `raphael engagement-guard proxy --port 8788` is a forward proxy that records
   every forwarded HTTP exchange (`proxy capture`) and intercepts HTTPS `CONNECT` traffic
@@ -121,7 +124,9 @@ State is JSON under `<raphael home>/engagement-guard/traffic.json`.
 - The TLS proxy terminates one request per CONNECT tunnel; clients that need keep-alive or HTTP/2
   inside the tunnel reconnect per request.
 - Stores are local JSON files (`encrypt_at_rest: true` wraps them in Fernet with a 0600 key at
-  `<raphael home>/engagement-guard/store.key`; when off they are plaintext). No PostgreSQL; proof
+  `<raphael home>/engagement-guard/store.key`; when off they are plaintext). A store that cannot be
+  decrypted raises instead of returning an empty default, so a missing or replaced `store.key`
+  surfaces rather than silently overwriting the old data. No PostgreSQL; proof
   has to be supplied by the caller from a tool result or file.
 - Asset graph and exploration nodes are the compact single-profile model: no multi-task archives,
   no ScopeSentry sync, no force-directed graph UI.

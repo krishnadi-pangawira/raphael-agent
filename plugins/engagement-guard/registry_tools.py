@@ -135,7 +135,12 @@ def _handle_traffic_replay(args: dict[str, Any], **_: Any) -> str:
     try:
         timeout = float(args.get("timeout_s", 30))
         replay = traffic.replay_exchange(
-            str(args.get("exchange_id", "")), timeout=timeout
+            str(args.get("exchange_id", "")),
+            timeout=timeout,
+            method=args.get("method"),
+            url=args.get("url"),
+            request_headers=args.get("request_headers"),
+            request_body=args.get("request_body"),
         )
     except (ValueError, TypeError) as err:
         return _out({"success": False, "error": str(err)})
@@ -291,6 +296,21 @@ _TRAFFIC_REPLAY_SCHEMA = {
             "type": "number",
             "description": "Request timeout in seconds (default 30).",
         },
+        "method": {
+            "type": "string",
+            "description": "Override the recorded method, e.g. POST.",
+        },
+        "url": {
+            "type": "string",
+            "description": "Override the recorded absolute URL.",
+        },
+        "request_headers": {
+            "type": "object",
+            "description": "Headers merged over the recorded ones (auth token, content type, ...).",
+        },
+        "request_body": {
+            "description": "Replace the recorded request body (tamper and resend).",
+        },
     },
     "required": ["exchange_id"],
 }
@@ -395,6 +415,10 @@ def setup_cli(subparser: argparse.ArgumentParser) -> None:
     tr.add_argument("exchange_id", nargs="?")
     tr.add_argument("--host", default="")
     tr.add_argument("--limit", type=int, default=50)
+    tr.add_argument("--method", default=None)
+    tr.add_argument("--url", default=None)
+    tr.add_argument("--header", action="append", default=[], metavar="KEY=VALUE")
+    tr.add_argument("--body", default=None)
 
 
 def cli_handler(args: argparse.Namespace) -> int:
@@ -450,8 +474,19 @@ def cli_handler(args: argparse.Namespace) -> int:
             if not args.exchange_id:
                 print("usage: engagement-guard traffic replay EXCHANGE_ID")
                 return 2
+            headers = {}
+            for raw in getattr(args, "header", None) or []:
+                key, _, value = str(raw).partition("=")
+                if key:
+                    headers[key] = value
             try:
-                exchange = traffic.replay_exchange(args.exchange_id)
+                exchange = traffic.replay_exchange(
+                    args.exchange_id,
+                    method=getattr(args, "method", None),
+                    url=getattr(args, "url", None),
+                    request_headers=headers or None,
+                    request_body=getattr(args, "body", None),
+                )
             except ValueError as err:
                 print(json.dumps({"success": False, "error": str(err)}))
                 return 2

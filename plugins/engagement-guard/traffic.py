@@ -209,21 +209,34 @@ def _do_request(
         }
 
 
-def replay_exchange(exchange_id: str, timeout: float = 30.0) -> dict[str, Any]:
-    """Re-issue the recorded request (method, URL, headers, stored body) and record the response."""
+def replay_exchange(
+    exchange_id: str,
+    timeout: float = 30.0,
+    *,
+    method: Optional[str] = None,
+    url: Optional[str] = None,
+    request_headers: Optional[dict[str, str]] = None,
+    request_body: Optional[Any] = None,
+) -> dict[str, Any]:
+    """Re-issue a recorded request and record the response.
+
+    ``method`` / ``url`` / ``request_headers`` / ``request_body`` override the stored values, so a
+    captured exchange can be tampered with and resent; headers merge over the recorded ones.
+    """
     original = get_exchange(exchange_id)
-    result = _do_request(
-        original["method"],
-        original["url"],
-        original.get("request_headers"),
-        original.get("request_body"),
-        timeout,
-    )
+    use_method = (method or original["method"] or "GET").upper()
+    use_url = url if url is not None else original["url"]
+    if not isinstance(use_url, str) or not urlparse(use_url).hostname:
+        raise ValueError("a valid absolute url is required")
+    headers = _headers_dict(original.get("request_headers"))
+    headers.update(_headers_dict(request_headers))
+    body = original.get("request_body") if request_body is None else request_body
+    result = _do_request(use_method, use_url, headers, body, timeout)
     return record_exchange(
-        original["method"],
-        original["url"],
-        request_headers=original.get("request_headers"),
-        request_body=original.get("request_body"),
+        use_method,
+        use_url,
+        request_headers=headers,
+        request_body=body,
         status=result["status"],
         response_headers=result["headers"],
         response_body=result["body"],
