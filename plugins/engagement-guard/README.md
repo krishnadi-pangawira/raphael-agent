@@ -90,12 +90,18 @@ State is JSON under `<raphael home>/engagement-guard/graph.json`.
 - `traffic_list` — list stored exchanges, optionally by exact host.
 - `traffic_replay` — re-issue a stored exchange (method, URL, headers, stored body) and record the
   new exchange.
-- CLI: `raphael engagement-guard traffic list|replay <id>`, `raphael engagement-guard report`,
-  `raphael engagement-guard coverage`.
-- Recording proxy: `raphael engagement-guard proxy --port 8788` runs a plain-HTTP forward proxy
-  that records every forwarded exchange as `proxy capture`. Point a tool at it with `http_proxy`
-  or the tool's proxy option. `CONNECT` is refused with 501: TLS interception needs a generated CA
-  which this plugin does not ship.
+- `traffic_import_har` / `traffic_export_har` — import a browser HAR 1.2 file (headers, post body,
+  base64 response bodies decoded) or export the store as HAR (covers authenticated HTTPS capture
+  from a browser session, like ARTEX's capture extension).
+- CLI: `raphael engagement-guard traffic list|import <file>|export|replay <id>`,
+  `raphael engagement-guard report`, `raphael engagement-guard coverage`.
+- Recording proxy: `raphael engagement-guard proxy --port 8788` is a forward proxy that records
+  every forwarded HTTP exchange (`proxy capture`) and intercepts HTTPS `CONNECT` traffic
+  (`tls proxy capture`). On first TLS use it creates a local CA under
+  `<raphael home>/engagement-guard/ca/` (`ca.crt`, `ca.key`, mode 0600) and mints per-host leaf
+  certificates (cached under `ca/hosts/`). Trust `ca.crt` on the client (or pass an SSL context
+  loading it) to capture HTTPS. `CONNECT` returns 501 only when `cryptography` is unavailable.
+  TLS capture handles one request per tunnel and answers `Connection: close`.
 
 State is JSON under `<raphael home>/engagement-guard/traffic.json`.
 
@@ -105,8 +111,11 @@ State is JSON under `<raphael home>/engagement-guard/traffic.json`.
 - Bare hostnames are only extracted from `terminal` commands; use URLs elsewhere.
 - Target extraction is textual heuristic; a host assembled inside a script or resolved by a local
   resolver is not seen by the gate.
-- The recording proxy captures plain HTTP only (no HTTPS MITM, no browser capture extension). Use
-  `traffic_record` or `browser_exec` output for HTTPS exchanges.
+- Installing the recording CA into a client or OS trust store is a manual step; anyone who trusts
+  that CA can be intercepted by the proxy — keep `ca.key` private and remove the trust when the
+  engagement ends. No browser capture extension is shipped; use HAR import instead.
+- The TLS proxy terminates one request per CONNECT tunnel; clients that need keep-alive or HTTP/2
+  inside the tunnel reconnect per request.
 - Stores are local JSON files (no PostgreSQL, no encryption at rest); proof has to be supplied by
   the caller from a tool result or file.
 - Asset graph and exploration nodes are the compact single-profile model: no multi-task archives,

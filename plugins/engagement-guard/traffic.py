@@ -4,16 +4,21 @@ Keeps the captured request/response that justifies a finding. An exchange is sto
 request method, URL, headers and body and the response status, headers and body; bodies are capped
 at 256 KiB like ARTEX's capture extension. ``replay_exchange`` re-issues the recorded request and
 records the new exchange. ``RecordingProxy`` is a small opt-in HTTP forward proxy that records every
-plain-HTTP exchange it forwards; ``CONNECT`` is refused with 501 (TLS interception needs a generated
-CA, which this plugin does not ship — use ``browser_exec`` or an HTTPS-capable capture tool instead).
+plain-HTTP exchange it forwards and mints per-host certificates from a local recording CA to
+intercept HTTPS ``CONNECT`` traffic (the CA is created under ``<raphael home>/engagement-guard/ca``;
+trust ``ca.crt`` on the client to capture TLS). ``import_har``/``export_har`` move exchanges to and
+from browser HAR files.
 
 State lives at ``<raphael home>/engagement-guard/traffic.json`` (atomic replace, process lock).
 """
 
 from __future__ import annotations
 
+import base64
+import http.client
 import json
 import os
+import ssl
 import threading
 import time
 import urllib.error
@@ -23,6 +28,8 @@ from typing import Any, Optional
 from urllib.parse import urlparse
 
 from raphael_constants import get_raphael_home
+
+from . import ca
 
 MAX_BODY_BYTES = 256 * 1024
 _LOCK = threading.Lock()
@@ -166,6 +173,17 @@ def _forward_headers(headers: Any) -> dict[str, str]:
     return out
 
 
+def _tls_context() -> ssl.SSLContext:
+    """Client TLS context: system roots plus the local recording CA when one exists."""
+    ctx = ssl.create_default_context()
+    if ca.AVAILABLE and ca.ca_cert_path().exists():
+        try:
+            ctx.load_verify_locations(cafile=str(ca.ca_cert_path()))
+        except Exception:
+            pass
+    return ctx
+
+
 def _do_request(
     method: str, url: str, headers: Any, body: Any, timeout: float = 30.0
 ) -> dict[str, Any]:
@@ -179,7 +197,10 @@ def _do_request(
         method=(method or "GET").upper(),
         headers=_forward_headers(headers),
     )
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    opener = urllib.request.build_opener(
+        urllib.request.ProxyHandler({}),
+        urllib.request.HTTPSHandler(context=_tls_context()),
+    )
     try:
         with opener.open(req, timeout=timeout) as resp:
             return {
@@ -217,26 +238,125 @@ def replay_exchange(exchange_id: str, timeout: float = 30.0) -> dict[str, Any]:
     )
 
 
+def _read_http_request(rfile: Any) -> Optional[tuple[str, str, dict[str, str], bytes]]:
+    """Parse one request from a file-like stream; None on clean close."""
+    line = rfile.readline(65536)
+    if not line:
+        return None
+    parts = line.decode("latin1").strip().split(" ")
+    if len(parts) < 2:
+        return None
+    method, path = parts[0].upper(), parts[1]
+    headers: dict[str, str] = {}
+    while True:
+        hline = rfile.readline(65536)
+        if not hline or hline in (b"\r\n", b"\n"):
+            break
+        if b":" in hline:
+            key, value = hline.decode("latin1").split(":", 1)
+            headers[key.strip()] = value.strip()
+    try:
+        length = int(headers.get("Content-Length") or 0)
+    except ValueError:
+        length = 0
+    body = rfile.read(length) if length > 0 else b""
+    return method, path, headers, body
+
+
+def _response_bytes(status: int, headers: dict[str, str], body: bytes) -> bytes:
+    reason = http.client.responses.get(status, "OK")
+    lines = [f"HTTP/1.1 {status} {reason}"]
+    for key, value in headers.items():
+        low = key.lower()
+        if low in _HOP_HEADERS or low == "content-encoding":
+            continue
+        lines.append(f"{key}: {value}")
+    lines += [f"Content-Length: {len(body)}", "Connection: close", "", ""]
+    return "\r\n".join(lines).encode("latin1") + body
+
+
 class _ProxyHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
     def log_message(self, *args: Any) -> None:  # quiet
         pass
 
-    def _handle(self) -> None:
-        if self.command == "CONNECT":
-            body = b"HTTPS interception is not supported by the plain-HTTP recording proxy; use browser_exec or replay."
-            self.send_response(501)
-            self.send_header("Content-Type", "text/plain")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
+    def _handle_connect(self) -> None:
+        if not ca.AVAILABLE:
+            self._send_plain(
+                501,
+                b"TLS capture needs the cryptography package; plain HTTP capture works.",
+            )
             return
+        target = self.path
+        host, sep, port_text = target.rpartition(":")
+        if not sep:
+            host, port_text = target, "443"
+        try:
+            port = int(port_text)
+        except ValueError:
+            self._send_plain(400, b"invalid CONNECT target")
+            return
+        ctx = ca.server_ssl_context(host)
+        if ctx is None:
+            self._send_plain(
+                501, b"could not mint a certificate for the CONNECT target"
+            )
+            return
+        self.wfile.write(b"HTTP/1.1 200 Connection Established\r\n\r\n")
+        self.wfile.flush()
+        try:
+            conn = ctx.wrap_socket(self.connection, server_side=True)
+        except Exception:
+            return
+        rfile = conn.makefile("rb")
+        try:
+            req = _read_http_request(rfile)
+            if req is None:
+                return
+            method, path, headers, body = req
+            url = f"https://{host}{'' if port == 443 else f':{port}'}{path}"
+            try:
+                result = _do_request(method, url, headers, body)
+            except Exception as err:
+                result = {
+                    "status": 502,
+                    "headers": {},
+                    "body": f"proxy upstream error: {err}".encode(),
+                }
+            record_exchange(
+                method,
+                url,
+                request_headers=headers,
+                request_body=body,
+                status=result["status"],
+                response_headers=result["headers"],
+                response_body=result["body"],
+                note="tls proxy capture",
+            )
+            conn.sendall(
+                _response_bytes(result["status"], result["headers"], result["body"])
+            )
+        finally:
+            try:
+                rfile.close()
+            finally:
+                conn.close()
+
+    def _send_plain(self, status: int, body: bytes) -> None:
+        self.send_response(status)
+        self.send_header("Content-Type", "text/plain")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_CONNECT(self) -> None:
+        self._handle_connect()
+
+    def _handle(self) -> None:
         url = self.path
         if not url.lower().startswith("http://"):
-            self.send_response(400)
-            self.send_header("Content-Length", "0")
-            self.end_headers()
+            self._send_plain(400, b"absolute http:// URL required")
             return
         length = int(self.headers.get("Content-Length") or 0)
         req_body = self.rfile.read(length) if length > 0 else b""
@@ -270,6 +390,107 @@ class _ProxyHandler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     do_GET = do_POST = do_PUT = do_PATCH = do_DELETE = do_HEAD = do_OPTIONS = _handle
+
+
+def _har_headers(value: Any) -> dict[str, str]:
+    """HAR headers may be a name/value list or a plain dict."""
+    if isinstance(value, dict):
+        return {str(k): str(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return {
+            str(h["name"]): str(h.get("value", ""))
+            for h in value
+            if isinstance(h, dict) and h.get("name")
+        }
+    return {}
+
+
+def import_har(har: Any) -> list[dict[str, Any]]:
+    """Import a HAR 1.2 document (dict or JSON string) as recorded exchanges."""
+    if isinstance(har, str):
+        try:
+            har = json.loads(har)
+        except ValueError as err:
+            raise ValueError(f"invalid HAR JSON: {err}") from err
+    log = har.get("log") if isinstance(har, dict) else None
+    entries = log.get("entries") if isinstance(log, dict) else None
+    if not isinstance(entries, list):
+        raise ValueError("HAR must contain log.entries")
+    created: list[dict[str, Any]] = []
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        request = entry.get("request") or {}
+        response = entry.get("response") or {}
+        url = request.get("url")
+        if not isinstance(url, str) or not url:
+            continue
+        req_headers = _har_headers(request.get("headers"))
+        resp_headers = _har_headers(response.get("headers"))
+        post = request.get("postData") or {}
+        content = response.get("content") or {}
+        resp_body = content.get("text", "")
+        if content.get("encoding") == "base64" and isinstance(resp_body, str):
+            try:
+                resp_body = base64.b64decode(resp_body).decode(
+                    "utf-8", errors="replace"
+                )
+            except Exception:
+                pass
+        created.append(
+            record_exchange(
+                str(request.get("method", "GET")),
+                url,
+                request_headers=req_headers,
+                request_body=post.get("text", ""),
+                status=response.get("status", 0),
+                response_headers=resp_headers,
+                response_body=resp_body,
+                note="har import",
+            )
+        )
+    return created
+
+
+def export_har() -> dict[str, Any]:
+    """Export the traffic store as a minimal HAR 1.2 document."""
+    with _LOCK:
+        exchanges = list(_load()["exchanges"])
+    entries = []
+    for ex in exchanges:
+        entries.append(
+            {
+                "startedDateTime": ex.get("at", ""),
+                "request": {
+                    "method": ex.get("method", "GET"),
+                    "url": ex.get("url", ""),
+                    "headers": [
+                        {"name": k, "value": v}
+                        for k, v in (ex.get("request_headers") or {}).items()
+                    ],
+                    "postData": {"text": ex.get("request_body", "")},
+                },
+                "response": {
+                    "status": ex.get("status", 0),
+                    "headers": [
+                        {"name": k, "value": v}
+                        for k, v in (ex.get("response_headers") or {}).items()
+                    ],
+                    "content": {
+                        "text": ex.get("response_body", ""),
+                        "mimeType": "text/plain",
+                    },
+                },
+                "comment": ex.get("note", ""),
+            }
+        )
+    return {
+        "log": {
+            "version": "1.2",
+            "creator": {"name": "engagement-guard"},
+            "entries": entries,
+        }
+    }
 
 
 class RecordingProxy:

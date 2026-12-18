@@ -1,9 +1,9 @@
 """Tests for the engagement-guard asset graph, coverage ledger and traffic store/proxy."""
 
-import http.client
 import importlib
 import importlib.util
 import json
+import ssl
 import sys
 import threading
 import types
@@ -220,6 +220,24 @@ def target_server():
     server.server_close()
 
 
+@pytest.fixture
+def tls_target_server(env, target_server):
+    """HTTPS echo server presenting a leaf certificate minted by the plugin's recording CA."""
+    ca_mod = importlib.import_module("raphael_plugins.engagement_guard.ca")
+    cert, key = ca_mod.host_cert_paths("127.0.0.1")
+    server = ThreadingHTTPServer(("127.0.0.1", 0), _EchoHandler)
+    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    ctx.load_cert_chain(str(cert), str(key))
+    server.socket = ctx.wrap_socket(server.socket, server_side=True)
+    thread = threading.Thread(
+        target=server.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True
+    )
+    thread.start()
+    yield f"https://127.0.0.1:{server.server_address[1]}"
+    server.shutdown()
+    server.server_close()
+
+
 class TestTrafficStore:
     def test_record_clips_bodies_and_lists(self, env):
         _, _, traffic, _rt = env
@@ -265,6 +283,95 @@ class TestTrafficStore:
             traffic.replay_exchange("T-404")
 
 
+class TestHarImportExport:
+    def test_import_har_records_exchanges_with_headers_and_base64(self, env):
+        _, _, traffic, _ = env
+        import base64
+
+        har = {
+            "log": {
+                "version": "1.2",
+                "entries": [
+                    {
+                        "request": {
+                            "method": "POST",
+                            "url": "https://api.example.com/login",
+                            "headers": [{"name": "X-A", "value": "1"}],
+                            "postData": {"text": "a=1"},
+                        },
+                        "response": {
+                            "status": 200,
+                            "headers": [
+                                {"name": "Content-Type", "value": "text/plain"}
+                            ],
+                            "content": {
+                                "text": base64.b64encode(b"hello").decode(),
+                                "encoding": "base64",
+                            },
+                        },
+                    },
+                    {
+                        "request": {
+                            "method": "GET",
+                            "url": "https://api.example.com/next",
+                        },
+                        "response": {"status": 204},
+                    },
+                ],
+            }
+        }
+        created = traffic.import_har(json.dumps(har))
+        assert len(created) == 2
+        first = created[0]
+        assert first["request_headers"] == {"X-A": "1"}
+        assert first["response_body"] == "hello"
+        assert first["note"] == "har import"
+        assert created[1]["status"] == 204
+
+    def test_import_rejects_bad_har(self, env):
+        _, _, traffic, _ = env
+        with pytest.raises(ValueError):
+            traffic.import_har("{not json")
+        with pytest.raises(ValueError):
+            traffic.import_har({"log": {}})
+
+    def test_export_har_roundtrips(self, env):
+        _, _, traffic, _ = env
+        traffic.record_exchange(
+            "GET", "https://api.example.com/x", status=200, response_body="ok"
+        )
+        har = traffic.export_har()
+        assert har["log"]["entries"][0]["request"]["url"] == "https://api.example.com/x"
+        created = traffic.import_har(har)
+        assert created[0]["status"] == 200 and created[0]["response_body"] == "ok"
+
+    def test_har_tool_handlers(self, env):
+        _, _, _, rt = env
+        har = json.dumps(
+            {
+                "log": {
+                    "entries": [
+                        {
+                            "request": {
+                                "method": "GET",
+                                "url": "https://api.example.com/x",
+                            },
+                            "response": {"status": 200},
+                        }
+                    ]
+                }
+            }
+        )
+        imported = json.loads(rt._handle_traffic_import_har({"har": har}))
+        assert imported["success"] is True and imported["imported"] == 1
+        exported = json.loads(rt._handle_traffic_export_har({}))
+        assert exported["success"] is True
+        assert (
+            exported["har"]["log"]["entries"][0]["request"]["url"]
+            == "https://api.example.com/x"
+        )
+
+
 class TestRecordingProxy:
     def test_proxy_forwards_and_records_exchange(self, env, target_server):
         _, _, traffic, _ = env
@@ -286,16 +393,23 @@ class TestRecordingProxy:
         finally:
             proxy.stop()
 
-    def test_proxy_refuses_connect_with_501(self, env):
+    def test_connect_mitm_captures_https_exchange(self, env, tls_target_server):
         _, _, traffic, _ = env
+        ca_mod = importlib.import_module("raphael_plugins.engagement_guard.ca")
         proxy = traffic.RecordingProxy(port=0)
         proxy.start()
         try:
-            conn = http.client.HTTPConnection(proxy.host, proxy.port, timeout=10)
-            conn.request("CONNECT", "example.com:443")
-            resp = conn.getresponse()
-            assert resp.status == 501
-            conn.close()
+            ctx = ssl.create_default_context(cafile=str(ca_mod.ca_cert_path()))
+            opener = urllib.request.build_opener(
+                urllib.request.ProxyHandler({"https": proxy.url}),
+                urllib.request.HTTPSHandler(context=ctx),
+            )
+            with opener.open(tls_target_server + "/secure?q=1", timeout=10) as resp:
+                assert resp.status == 200
+                assert json.loads(resp.read().decode())["path"] == "/secure?q=1"
+            rows = traffic.list_exchanges("127.0.0.1")
+            assert rows[0]["note"] == "tls proxy capture"
+            assert rows[0]["url"].endswith("/secure?q=1")
         finally:
             proxy.stop()
 

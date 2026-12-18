@@ -225,5 +225,7 @@ class TestRegistrationWithTools:
             "coverage_report",
             "traffic_record",
             "traffic_list",
+            "traffic_import_har",
+            "traffic_export_har",
             "traffic_replay",
         ]

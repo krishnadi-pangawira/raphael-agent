@@ -109,6 +109,20 @@ def _handle_traffic_list(args: dict[str, Any], **_: Any) -> str:
     )
 
 
+def _handle_traffic_import_har(args: dict[str, Any], **_: Any) -> str:
+    try:
+        created = traffic.import_har(args.get("har"))
+    except ValueError as err:
+        return _out({"success": False, "error": str(err)})
+    return _out(
+        {"success": True, "imported": len(created), "ids": [e["id"] for e in created]}
+    )
+
+
+def _handle_traffic_export_har(args: dict[str, Any], **_: Any) -> str:
+    return _out({"success": True, "har": traffic.export_har()})
+
+
 def _handle_traffic_replay(args: dict[str, Any], **_: Any) -> str:
     try:
         timeout = float(args.get("timeout_s", 30))
@@ -235,6 +249,19 @@ _TRAFFIC_LIST_SCHEMA = {
     },
 }
 
+_TRAFFIC_IMPORT_HAR_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "har": {"type": "string", "description": "HAR 1.2 JSON text to import."}
+    },
+    "required": ["har"],
+}
+
+_TRAFFIC_EXPORT_HAR_SCHEMA = {
+    "type": "object",
+    "properties": {},
+}
+
 _TRAFFIC_REPLAY_SCHEMA = {
     "type": "object",
     "properties": {
@@ -302,6 +329,18 @@ def tools() -> tuple[tuple[str, str, dict[str, Any], Callable], ...]:
             _handle_traffic_list,
         ),
         (
+            "traffic_import_har",
+            "Import exchanges from a browser HAR 1.2 file.",
+            _TRAFFIC_IMPORT_HAR_SCHEMA,
+            _handle_traffic_import_har,
+        ),
+        (
+            "traffic_export_har",
+            "Export recorded exchanges as a HAR 1.2 document.",
+            _TRAFFIC_EXPORT_HAR_SCHEMA,
+            _handle_traffic_export_har,
+        ),
+        (
             "traffic_replay",
             "Re-issue a recorded exchange (method, URL, headers, stored body) and record the new response.",
             _TRAFFIC_REPLAY_SCHEMA,
@@ -315,13 +354,20 @@ def tools() -> tuple[tuple[str, str, dict[str, Any], Callable], ...]:
 
 def setup_cli(subparser: argparse.ArgumentParser) -> None:
     subs = subparser.add_subparsers(dest="eg_cmd", required=True)
-    proxy = subs.add_parser("proxy", help="run the plain-HTTP recording proxy")
+    proxy = subs.add_parser(
+        "proxy", help="run the recording proxy (HTTP + TLS capture)"
+    )
     proxy.add_argument("--host", default="127.0.0.1")
     proxy.add_argument("--port", type=int, default=8788)
     subs.add_parser("coverage", help="print asset coverage")
     subs.add_parser("report", help="print the findings report")
     tr = subs.add_parser("traffic", help="list or replay recorded exchanges")
-    tr.add_argument("action", nargs="?", choices=["list", "replay"], default="list")
+    tr.add_argument(
+        "action",
+        nargs="?",
+        choices=["list", "replay", "import", "export"],
+        default="list",
+    )
     tr.add_argument("exchange_id", nargs="?")
     tr.add_argument("--host", default="")
     tr.add_argument("--limit", type=int, default=50)
@@ -350,6 +396,32 @@ def cli_handler(args: argparse.Namespace) -> int:
         print(ledger.report_markdown(), end="")
         return 0
     if cmd == "traffic":
+        if args.action == "import":
+            if not args.exchange_id:
+                print("usage: engagement-guard traffic import FILE")
+                return 2
+            from pathlib import Path
+
+            created = traffic.import_har(
+                Path(args.exchange_id).read_text(encoding="utf-8")
+            )
+            print(
+                json.dumps(
+                    {
+                        "success": True,
+                        "imported": len(created),
+                        "ids": [e["id"] for e in created],
+                    }
+                )
+            )
+            return 0
+        if args.action == "export":
+            print(
+                json.dumps(
+                    {"success": True, "har": traffic.export_har()}, ensure_ascii=False
+                )
+            )
+            return 0
         if args.action == "replay":
             if not args.exchange_id:
                 print("usage: engagement-guard traffic replay EXCHANGE_ID")
